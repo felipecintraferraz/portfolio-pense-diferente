@@ -1,0 +1,884 @@
+{
+  "browser": "Google Chrome 151.0.7922.137",
+  "date": "2026-11-04",
+  "status": "PASS",
+  "errors": [],
+  "results": [
+    {
+      "check": "Quatro projetos iniciais",
+      "passed": true
+    },
+    {
+      "check": "Legenda superior e traço removidos",
+      "passed": true
+    },
+    {
+      "check": "Legenda inferior preservada",
+      "passed": true
+    },
+    {
+      "check": "Ilustração animada preservada",
+      "passed": true
+    },
+    {
+      "layouts": [
+        {
+          "width": 1920,
+          "scrollWidth": 1905,
+          "header": {
+            "x": 344.5,
+            "y": 0,
+            "right": 1560.5,
+            "bottom": 76,
+            "width": 1216,
+            "height": 76
+          },
+          "brand": {
+            "x": 344.5,
+            "y": 20,
+            "right": 542.703125,
+            "bottom": 56,
+            "width": 198.203125,
+            "height": 36
+          },
+          "nav": {
+            "x": 570.703125,
+            "y": 16,
+            "right": 827.8125,
+            "bottom": 60,
+            "width": 257.109375,
+            "height": 44
+          },
+          "cta": {
+            "x": 1368.65625,
+            "y": 16.5,
+            "right": 1560.5,
+            "bottom": 59.5,
+            "width": 191.84375,
+            "height": 43
+          },
+          "footer": {
+            "x": 828.109375,
+            "y": 4946.421875,
+            "right": 1152.40625,
+            "bottom": 4984.796875,
+            "width": 324.296875,
+            "height": 38.375
+          }
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1425,
+          "header": {
+            "x": 104.5,
+            "y": 0,
+            "right": 1320.5,
+            "bottom": 76,
+            "width": 1216,
+            "height": 76
+          },
+          "brand": {
+            "x": 104.5,
+            "y": 20,
+            "right": 302.703125,
+            "bottom": 56,
+            "width": 198.203125,
+            "height": 36
+          },
+          "nav": {
+            "x": 330.703125,
+            "y": 16,
+            "right": 587.8125,
+            "bottom": 60,
+            "width": 257.109375,
+            "height": 44
+          },
+          "cta": {
+            "x": 1128.65625,
+            "y": 16.5,
+            "right": 1320.5,
+            "bottom": 59.5,
+            "width": 191.84375,
+            "height": 43
+          },
+          "footer": {
+            "x": 588.109375,
+            "y": 4892.75,
+            "right": 912.40625,
+            "bottom": 4931.125,
+            "width": 324.296875,
+            "height": 38.375
+          }
+        },
+        {
+          "width": 1280,
+          "scrollWidth": 1265,
+          "header": {
+            "x": 54,
+            "y": 0,
+            "right": 1211,
+            "bottom": 76,
+            "width": 1157,
+            "height": 76
+          },
+          "brand": {
+            "x": 54,
+            "y": 20,
+            "right": 252.203125,
+            "bottom": 56,
+            "width": 198.203125,
+            "height": 36
+          },
+          "nav": {
+            "x": 280.203125,
+            "y": 16,
+            "right": 537.3125,
+            "bottom": 60,
+            "width": 257.109375,
+            "height": 44
+          },
+          "cta": {
+            "x": 1019.15625,
+            "y": 16.5,
+            "right": 1211,
+            "bottom": 59.5,
+            "width": 191.84375,
+            "height": 43
+          },
+          "footer": {
+            "x": 508.109375,
+            "y": 4804.40625,
+            "right": 832.40625,
+            "bottom": 4842.78125,
+            "width": 324.296875,
+            "height": 38.375
+          }
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1009,
+          "header": {
+            "x": 35,
+            "y": 0,
+            "right": 974,
+            "bottom": 76,
+            "width": 939,
+            "height": 76
+          },
+          "brand": {
+            "x": 35,
+            "y": 20,
+            "right": 233.203125,
+            "bottom": 56,
+            "width": 198.203125,
+            "height": 36
+          },
+          "nav": {
+            "x": 261.203125,
+            "y": 16,
+            "right": 518.3125,
+            "bottom": 60,
+            "width": 257.109375,
+            "height": 44
+          },
+          "cta": {
+            "x": 782.15625,
+            "y": 16.5,
+            "right": 974,
+            "bottom": 59.5,
+            "width": 191.84375,
+            "height": 43
+          },
+          "footer": {
+            "x": 380.109375,
+            "y": 4448.0625,
+            "right": 704.40625,
+            "bottom": 4486.4375,
+            "width": 324.296875,
+            "height": 38.375
+          }
+        },
+        {
+          "width": 820,
+          "scrollWidth": 805,
+          "header": {
+            "x": 24,
+            "y": 0,
+            "right": 781,
+            "bottom": 68,
+            "width": 757,
+            "height": 68
+          },
+          "brand": {
+            "x": 24,
+            "y": 18,
+            "right": 205.234375,
+            "bottom": 50,
+            "width": 181.234375,
+            "height": 32
+          },
+          "nav": {
+            "x": 220.234375,
+            "y": 12,
+            "right": 426.8125,
+            "bottom": 56,
+            "width": 206.578125,
+            "height": 44
+          },
+          "cta": {
+            "x": 614.53125,
+            "y": 12.5,
+            "right": 781,
+            "bottom": 55.5,
+            "width": 166.46875,
+            "height": 43
+          },
+          "footer": {
+            "x": 269.625,
+            "y": 4221.015625,
+            "right": 593.921875,
+            "bottom": 4259.390625,
+            "width": 324.296875,
+            "height": 38.375
+          }
+        },
+        {
+          "width": 768,
+          "scrollWidth": 753,
+          "header": {
+            "x": 24,
+            "y": 0,
+            "right": 729,
+            "bottom": 68,
+            "width": 705,
+            "height": 68
+          },
+          "brand": {
+            "x": 24,
+            "y": 18,
+            "right": 205.234375,
+            "bottom": 50,
+            "width": 181.234375,
+            "height": 32
+          },
+          "nav": {
+            "x": 220.234375,
+            "y": 12,
+            "right": 426.8125,
+            "bottom": 56,
+            "width": 206.578125,
+            "height": 44
+          },
+          "cta": {
+            "x": 562.53125,
+            "y": 12.5,
+            "right": 729,
+            "bottom": 55.5,
+            "width": 166.46875,
+            "height": 43
+          },
+          "footer": {
+            "x": 243.625,
+            "y": 4319.953125,
+            "right": 567.921875,
+            "bottom": 4358.328125,
+            "width": 324.296875,
+            "height": 38.375
+          }
+        },
+        {
+          "width": 700,
+          "scrollWidth": 685,
+          "header": {
+            "x": 24,
+            "y": 0,
+            "right": 661,
+            "bottom": 68,
+            "width": 637,
+            "height": 68
+          },
+          "brand": {
+            "x": 24,
+            "y": 18,
+            "right": 205.234375,
+            "bottom": 50,
+            "width": 181.234375,
+            "height": 32
+          },
+          "nav": {
+            "x": 220.234375,
+            "y": 12,
+            "right": 426.8125,
+            "bottom": 56,
+            "width": 206.578125,
+            "height": 44
+          },
+          "cta": {
+            "x": 494.53125,
+            "y": 12.5,
+            "right": 661,
+            "bottom": 55.5,
+            "width": 166.46875,
+            "height": 43
+          },
+          "footer": {
+            "x": 220.234375,
+            "y": 4472.421875,
+            "right": 529.125,
+            "bottom": 4529.984375,
+            "width": 308.890625,
+            "height": 57.5625
+          }
+        },
+        {
+          "width": 641,
+          "scrollWidth": 626,
+          "header": {
+            "x": 24,
+            "y": 0,
+            "right": 602,
+            "bottom": 68,
+            "width": 578,
+            "height": 68
+          },
+          "brand": {
+            "x": 24,
+            "y": 18,
+            "right": 205.234375,
+            "bottom": 50,
+            "width": 181.234375,
+            "height": 32
+          },
+          "nav": {
+            "x": 220.234375,
+            "y": 12,
+            "right": 423.109375,
+            "bottom": 56,
+            "width": 202.875,
+            "height": 44
+          },
+          "cta": {
+            "x": 438.109375,
+            "y": 12.5,
+            "right": 602,
+            "bottom": 55.5,
+            "width": 163.890625,
+            "height": 43
+          },
+          "footer": {
+            "x": 220.234375,
+            "y": 4795.25,
+            "right": 486.328125,
+            "bottom": 4852.8125,
+            "width": 266.09375,
+            "height": 57.5625
+          }
+        },
+        {
+          "width": 640,
+          "scrollWidth": 625,
+          "header": {
+            "x": 18,
+            "y": 0,
+            "right": 607,
+            "bottom": 62,
+            "width": 589,
+            "height": 62
+          },
+          "brand": {
+            "x": 18,
+            "y": 16,
+            "right": 187.765625,
+            "bottom": 46,
+            "width": 169.765625,
+            "height": 30
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cta": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "footer": {
+            "x": 18,
+            "y": 7149.703125,
+            "right": 607,
+            "bottom": 7188.078125,
+            "width": 589,
+            "height": 38.375
+          }
+        },
+        {
+          "width": 430,
+          "scrollWidth": 415,
+          "header": {
+            "x": 18,
+            "y": 0,
+            "right": 397,
+            "bottom": 62,
+            "width": 379,
+            "height": 62
+          },
+          "brand": {
+            "x": 18,
+            "y": 16,
+            "right": 187.765625,
+            "bottom": 46,
+            "width": 169.765625,
+            "height": 30
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cta": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "footer": {
+            "x": 18,
+            "y": 6590.578125,
+            "right": 397,
+            "bottom": 6628.953125,
+            "width": 379,
+            "height": 38.375
+          }
+        },
+        {
+          "width": 390,
+          "scrollWidth": 375,
+          "header": {
+            "x": 18,
+            "y": 0,
+            "right": 357,
+            "bottom": 62,
+            "width": 339,
+            "height": 62
+          },
+          "brand": {
+            "x": 18,
+            "y": 16,
+            "right": 187.765625,
+            "bottom": 46,
+            "width": 169.765625,
+            "height": 30
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cta": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "footer": {
+            "x": 18,
+            "y": 6704.109375,
+            "right": 357,
+            "bottom": 6742.484375,
+            "width": 339,
+            "height": 38.375
+          }
+        },
+        {
+          "width": 375,
+          "scrollWidth": 360,
+          "header": {
+            "x": 18,
+            "y": 0,
+            "right": 342,
+            "bottom": 62,
+            "width": 324,
+            "height": 62
+          },
+          "brand": {
+            "x": 18,
+            "y": 16,
+            "right": 187.765625,
+            "bottom": 46,
+            "width": 169.765625,
+            "height": 30
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cta": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "footer": {
+            "x": 18,
+            "y": 6732.09375,
+            "right": 342,
+            "bottom": 6789.65625,
+            "width": 324,
+            "height": 57.5625
+          }
+        },
+        {
+          "width": 360,
+          "scrollWidth": 345,
+          "header": {
+            "x": 14,
+            "y": 0,
+            "right": 331,
+            "bottom": 62,
+            "width": 317,
+            "height": 62
+          },
+          "brand": {
+            "x": 14,
+            "y": 16,
+            "right": 183.765625,
+            "bottom": 46,
+            "width": 169.765625,
+            "height": 30
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cta": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "footer": {
+            "x": 14,
+            "y": 6748.34375,
+            "right": 331,
+            "bottom": 6805.90625,
+            "width": 317,
+            "height": 57.5625
+          }
+        },
+        {
+          "width": 320,
+          "scrollWidth": 305,
+          "header": {
+            "x": 14,
+            "y": 0,
+            "right": 291,
+            "bottom": 62,
+            "width": 277,
+            "height": 62
+          },
+          "brand": {
+            "x": 14,
+            "y": 16,
+            "right": 183.765625,
+            "bottom": 46,
+            "width": 169.765625,
+            "height": 30
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "cta": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "footer": {
+            "x": 14,
+            "y": 6951.59375,
+            "right": 291,
+            "bottom": 7009.15625,
+            "width": 277,
+            "height": 57.5625
+          }
+        }
+      ]
+    },
+    {
+      "check": "Âncora desktop projetos",
+      "passed": true
+    },
+    {
+      "check": "Âncora desktop servicos",
+      "passed": true
+    },
+    {
+      "check": "Âncora desktop sobre",
+      "passed": true
+    },
+    {
+      "check": "CTA desktop e âncora contato",
+      "passed": true
+    },
+    {
+      "check": "Marca retorna ao início",
+      "passed": true
+    },
+    {
+      "check": "Expansão dos oito projetos",
+      "passed": true
+    },
+    {
+      "check": "Ficha Linave Vieira em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento linave em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Nagomi em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento nagomi em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Ficha AutoKar em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento autokar em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Clube dos Magnatas em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento magnatas em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Rota do Faturamento em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento rota em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Código DPV em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento dpv em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Nautubone em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento nautubone em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Varixly em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento varixly em 1440px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Linave Vieira em 390px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento linave em 390px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Nagomi em 390px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento nagomi em 390px",
+      "passed": true
+    },
+    {
+      "check": "Ficha AutoKar em 390px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento autokar em 390px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Clube dos Magnatas em 390px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento magnatas em 390px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Rota do Faturamento em 390px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento rota em 390px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Código DPV em 390px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento dpv em 390px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Nautubone em 390px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento nautubone em 390px",
+      "passed": true
+    },
+    {
+      "check": "Ficha Varixly em 390px",
+      "passed": true
+    },
+    {
+      "check": "Fechamento varixly em 390px",
+      "passed": true
+    },
+    {
+      "check": "Filtro institucional",
+      "passed": true
+    },
+    {
+      "check": "Filtro vendas",
+      "passed": true
+    },
+    {
+      "check": "Filtro plataforma",
+      "passed": true
+    },
+    {
+      "check": "Filtro todos",
+      "passed": true
+    },
+    {
+      "check": "Abrir menu para projetos",
+      "passed": true
+    },
+    {
+      "check": "Âncora celular projetos",
+      "passed": true
+    },
+    {
+      "check": "Menu fecha após selecionar projetos",
+      "passed": true
+    },
+    {
+      "check": "Abrir menu para servicos",
+      "passed": true
+    },
+    {
+      "check": "Âncora celular servicos",
+      "passed": true
+    },
+    {
+      "check": "Menu fecha após selecionar servicos",
+      "passed": true
+    },
+    {
+      "check": "Abrir menu para sobre",
+      "passed": true
+    },
+    {
+      "check": "Âncora celular sobre",
+      "passed": true
+    },
+    {
+      "check": "Menu fecha após selecionar sobre",
+      "passed": true
+    },
+    {
+      "check": "Menu fecha com Escape",
+      "passed": true
+    },
+    {
+      "check": "Serviço pré-seleciona briefing",
+      "passed": true
+    },
+    {
+      "check": "Briefing local sem WhatsApp",
+      "passed": true
+    },
+    {
+      "check": "Direitos autorais exatos",
+      "passed": true
+    },
+    {
+      "check": "Direitos abaixo da localização",
+      "passed": true
+    },
+    {
+      "check": "Rodapé retorna ao início",
+      "passed": true
+    },
+    {
+      "check": "WhatsApp e depoimentos configuráveis sem dados inventados",
+      "passed": true
+    },
+    {
+      "check": "Todos os destinos das âncoras existem",
+      "passed": true
+    },
+    {
+      "check": "Sem erros JavaScript",
+      "passed": true
+    }
+  ]
+}

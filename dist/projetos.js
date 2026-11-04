@@ -1,0 +1,71 @@
+const siteConfig = {
+  whatsapp: "",
+  testimonials: [],
+};
+
+const projectData = [
+  {
+    id: "linave", category: "institucional", sector: "Saúde · Site institucional",
+    title: "Linave Vieira", domain: "linavevieira.med.br", url: "https://linavevieira.med.br/",
+    summary: "Presença digital para pediatria e oncologia pediátrica.",
+    objective: "Apresentar a profissional, suas áreas de atuação e os caminhos para entrar em contato com o consultório.",
+    approach: "A página combina retrato profissional, especialidades e conteúdo para famílias. As informações de contato e atendimento têm espaço próprio para facilitar a consulta no celular.",
+    cover: { image: "assets/linave.webp", alt: "Retrato profissional da médica Linave Vieira", kicker: "PEDIATRIA E ONCOLOGIA PEDIÁTRICA", line: "Cuidado em cada fase.", caption: "Saúde e informação para famílias" },
+  },
+  {
+    id: "nagomi", category: "plataforma", sector: "Comércio · Loja digital",
+    title: "Nagomi", domain: "nagomi.net.br", url: "https://nagomi.net.br/",
+    summary: "Loja de produtos personalizados, da escolha ao acompanhamento do pedido.",
+    objective: "Dar ao comprador um caminho claro para escolher um produto, entender a personalização e acompanhar o pedido.",
+    approach: "A vitrine aproxima produto e design. A jornada organiza a escolha da caneca, a criação da arte e o acompanhamento em uma sequência fácil de seguir.",
+    cover: { image: "assets/nagomi.webp", alt: "Caneca personalizada exibida pela Nagomi", kicker: "PRODUTOS PERSONALIZADOS", line: "Sua ideia. Feita para ficar.", caption: "Da escolha ao primeiro café" },
+  },
+  {
+    id: "autokar", category: "institucional", sector: "Automotivo · Negócio local",
+    title: "AutoKar", domain: "autokarjf.com.br", url: "https://autokarjf.com.br/",
+    summary: "Uma oficina local com serviços, processo e contato bem definidos.",
+    objective: "Ajudar quem procura uma oficina em Juiz de Fora a entender os serviços e saber como iniciar o atendimento.",
+    approach: "A página apresenta os tipos de serviço, explica as etapas de diagnóstico e usa a fachada da oficina como referência visual. O visitante encontra um caminho claro para entrar em contato.",
+    cover: { image: "assets/autokar.webp", alt: "Fachada da oficina AutoKar, em Juiz de Fora", kicker: "SERVIÇOS AUTOMOTIVOS", line: "AutoKar", caption: "São Mateus · Juiz de Fora" },
+  },
+  {
+    id: "magnatas", category: "plataforma", sector: "Editorial · Comunidade",
+    title: "Clube dos Magnatas", domain: "clubedosmagnatas.com.br", url: "https://clubedosmagnatas.com.br/",
+    summary: "Revista, feed e descoberta de comunidades em uma plataforma.",
+    objective: "Reunir a leitura editorial e a participação em comunidades no mesmo ambiente.",
+    approach: "O feed combina espaço editorial, conversas e atalhos de descoberta. As seções têm papéis próprios para orientar o visitante entre leitura e participação.",
+    cover: { image: "assets/magnatas.webp", alt: "Marca do Clube dos Magnatas", kicker: "REVISTA E COMUNIDADE", line: "Clube dos Magnatas", caption: "Editorial · Feed · Comunidades" },
+  },
+  {
+    id: "rota", category: "vendas", sector: "Consultoria · Página de venda",
+    title: "Rota do Faturamento", domain: "lsmarketingdigital.com.br", url: "https://lsmarketingdigital.com.br/rota-do-faturamento/",
+    summary: "Página para apresentar e vender uma consultoria estratégica individual.",
+    objective: "Tornar compreensível uma oferta de consultoria com escopo, público e próximos passos definidos.",
+    approach: "A página abre com o problema que leva à consultoria, mostra o formato da sessão e detalha o que a pessoa pode esperar antes de avançar para a reserva.",
+    cover: { image: "assets/rota.webp", alt: "Leonardo Santos, responsável pela consultoria Rota do Faturamento", kicker: "CONSULTORIA ESTRATÉGICA", line: "Rota do Faturamento", caption: "Estratégia para a operação comercial" },
+  },
+  {
+    id: "dpv", category: "vendas", sector: "Produto digital · Página de venda",
+    title: "Código DPV", domain: "codigo-dpv.lsmarketingdigital.com.br", url: "https://codigo-dpv.lsmarketingdigital.com.br/",
+    summary: "Página de venda de um livro sobre diagnóstico de marketing.",
+    objective: "Apresentar a proposta do livro e esclarecer para quem o método de descoberta, pesquisa e venda foi pensado.",
+    approach: "A experiência combina capa, contexto de uso, ferramentas do livro e apresentação do autor. O conteúdo acompanha a decisão de compra até as dúvidas finais.",
+    cover: { image: "assets/dpv.webp", alt: "Capa do livro O Código DPV, de Leonardo Santos", kicker: "LIVRO DE MARKETING", line: "Código DPV", caption: "Descoberta, pesquisa e venda" },
+  },
+  {
+    id: "nautubone", category: "vendas", sector: "Internacional · Páginas localizadas",
+    title: "Nautubone", domain: "nautubone.me", url: "https://nautubone.me/",
+    summary: "Seleção de país com páginas de oferta em cinco mercados.",
+    objective: "Direcionar visitantes de mercados diferentes para a oferta correspondente ao seu país.",
+    approach: "Um seletor reúne Sérvia, Bósnia e Herzegovina, Montenegro, Kosovo e Turquia. Cada versão apresenta idioma, moeda e informações de pedido adequados ao mercado.",
+    cover: { image: "assets/nautubone.webp", alt: "Embalagem exibida no site Nautubone", kicker: "EXPERIÊNCIA MULTIMERCADO", line: "Nautubone", caption: "País, idioma e moeda" },
+  },
+  {
+    id: "varixly", category: "vendas", sector: "Internacional · Página localizada",
+    title: "Varixly", domain: "varixly.com", url: "https://varixly.com/",
+    summary: "Página de oferta localizada para o mercado tailandês.",
+    objective: "Apresentar o produto e as condições de pedido a visitantes na Tailândia.",
+    approach: "A página usa tailandês e preço em baht. As condições de confirmação do pedido e pagamento na entrega aparecem ao longo da jornada para esclarecer o processo.",
+    cover: { image: "assets/varixly.webp", alt: "Embalagem de produto exibida na página tailandesa", kicker: "PÁGINA LOCALIZADA", line: "Varixly", caption: "Tailândia · ภาษาไทย" },
+  },
+];

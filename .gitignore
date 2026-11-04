@@ -1,0 +1,10 @@
+# Arquivos locais e temporários
+.DS_Store
+Thumbs.db
+*.log
+core
+core.*
+.env
+.env.*
+!.env.example
+dist/.revisao.html
