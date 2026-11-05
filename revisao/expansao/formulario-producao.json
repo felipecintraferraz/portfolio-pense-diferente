@@ -1,0 +1,76 @@
+{
+  "testedAt": "2026-11-05T10:20:09.624Z",
+  "url": "https://pensediferente.tec.br/",
+  "provider": "Purelymail",
+  "transport": "Authenticated SMTP with certificate-verified implicit TLS on port 465",
+  "reference": "PD-FORM-20261105102005646-c61a66e2",
+  "messageId": "<c5fb5699-4f47-45b7-bc34-56c93077666e@pensediferente.tec.br>",
+  "liveSubmission": {
+    "httpStatus": 200,
+    "response": {
+      "ok": true,
+      "message": "Sua solicitação foi aceita pelo serviço de e-mail. Obrigado pelo contato!"
+    },
+    "uiState": "success",
+    "formResetAfterSuccess": true,
+    "pageErrors": []
+  },
+  "duplicateSubmission": {
+    "status": 200,
+    "response": {
+      "ok": true,
+      "message": "Sua solicitação já foi aceita pelo serviço de e-mail. Não é necessário reenviar."
+    }
+  },
+  "invalidEmailSubmission": {
+    "status": 422,
+    "response": {
+      "ok": false,
+      "message": "Informe seu nome, um e-mail válido, o serviço e a descrição do projeto com pelo menos 10 caracteres."
+    }
+  },
+  "receipt": {
+    "confirmed": true,
+    "folder": "INBOX",
+    "recipient": "contato@pensediferente.tec.br",
+    "copiesFound": 1,
+    "referenceMatchedInBody": true,
+    "date": "Thu, 5 Nov 2026 10:20:08 +0000"
+  },
+  "responsiveForm": [
+    {
+      "width": 390,
+      "overflow": false,
+      "submitEnabled": true,
+      "requiredFields": [
+        "nome",
+        "email",
+        "interesse",
+        "mensagem"
+      ],
+      "phoneOptional": true,
+      "emptyFormInvalid": true
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "submitEnabled": true,
+      "requiredFields": [
+        "nome",
+        "email",
+        "interesse",
+        "mensagem"
+      ],
+      "phoneOptional": true,
+      "emptyFormInvalid": true
+    }
+  ],
+  "security": {
+    "privateConfigurationOutsidePublicRoot": true,
+    "privateDirectoryMode": "0700",
+    "configurationFileMode": "0600",
+    "rateDatabaseMode": "0600",
+    "credentialsCommitted": false
+  },
+  "privacy": "Only a synthetic, owner-authorized message was searched by exact Message-ID. No unrelated mail was read."
+}

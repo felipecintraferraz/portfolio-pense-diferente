@@ -1,12 +1,18 @@
 # Contato institucional e operação
 
-## Infraestrutura e estado
+## Estado atual
+
+**Ativo e verificado em produção em 2026-11-05.** A credencial fornecida pelo responsável foi validada no SMTP Purelymail com TLS e instalada em `.private/contact-config.php`, fora de `public_html`, com modo 0600. A aplicação enviou uma solicitação real de teste pelo domínio; o recebimento foi confirmado por IMAP no INBOX, pelo Message-ID exato e referência no corpo, com uma única cópia. Reenvio retornou confirmação de duplicidade sem nova entrega; e-mail inválido retornou 422. Nenhuma senha principal foi alterada.
+
+Evidência sanitizada: [formulario-producao.json](../revisao/expansao/formulario-producao.json). Credenciais e cookies de teste não são incluídos no relatório nem no Git.
+
+## Infraestrutura
 
 PHP 8.3.36 na Hostinger Business, com OpenSSL, mbstring, PDO/SQLite e HTTPS. Endpoint `/api/contato.php`; biblioteca PHPMailer 7.1.1, dependência fixada em `server/composer.lock`. Sem banco público, fila externa ou serviço residente.
 
 MX do domínio: `mailserver.purelymail.com`. SPF delega a `_spf.purelymail.com`. A senha SMTP e o usuário autorizado não são disponibilizados pelo painel Hostinger. Não alterar registros de e-mail existentes.
 
-Os parâmetros públicos foram conferidos na [documentação oficial Purelymail](https://support.purelymail.com/support/solutions/articles/159000430778-server-settings-imap-smtp-and-pop3): `smtp.purelymail.com`, porta 465 com TLS implícito (`ssl` no PHPMailer), ou 587 com STARTTLS (`tls`). O usuário é o endereço completo da caixa autenticada; é preciso confirmar se o contato institucional é a própria caixa ou um alias autorizado. A senha de aplicação/SMTP e essa vinculação permanecem indisponíveis. Conhecer o hostname público não prova autenticação nem recebimento.
+Os parâmetros públicos foram conferidos na [documentação oficial Purelymail](https://support.purelymail.com/support/solutions/articles/159000430778-server-settings-imap-smtp-and-pop3): `smtp.purelymail.com`, porta 465 com TLS implícito (`ssl` no PHPMailer), ou 587 com STARTTLS (`tls`). O usuário é o endereço completo da caixa autenticada; é preciso confirmar se o contato institucional é a própria caixa ou um alias autorizado. A credencial específica foi fornecida de forma privada e a autenticação e entrega foram comprovadas. O valor da credencial não é registrado nesta documentação.
 
 Sem uma configuração válida, GET/POST retornam 503 com orientação para o e-mail. A interface desabilita o envio e mantém o canal `mailto:` visível. **Isso não é uma entrega comprovada por formulário.**
 

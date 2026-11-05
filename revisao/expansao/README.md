@@ -27,7 +27,7 @@ Formulário: validação nativa, seleção por serviço, telefone opcional, falh
 
 ## Limites
 
-A auditoria automatizada complementa inspeção visual e teclado; não certifica acessibilidade universal. Core Web Vitals de campo requerem tráfego e observação posteriores. O envio real depende de credenciais Purelymail e recebimento confirmado na caixa. Um link externo com problema continua no portfólio e é descrito no relatório, pois seu serviço é independente desta publicação.
+A auditoria automatizada complementa inspeção visual e teclado; não certifica acessibilidade universal. Core Web Vitals de campo requerem tráfego e observação posteriores. A ativação posterior do envio real foi concluída com credencial Purelymail e recebimento confirmado na caixa, documentada em `formulario-producao.json`. Um link externo com problema continua no portfólio e é descrito no relatório, pois seu serviço é independente desta publicação.
 
 ## Resultado final em produção
 
@@ -37,4 +37,4 @@ A injeção de beacon Cloudflare e a reescrita automática de e-mail foram remov
 
 O Clube dos Magnatas apresentou uma falha TLS transitória na primeira consulta e respondeu HTTP 200 na repetição às 09:00:04 UTC. Os oito links terminaram acessíveis. O cliente urllib padrão recebeu Cloudflare 1010; navegador e curl foram aceitos normalmente, sem desativar validação TLS.
 
-O endpoint real retorna **503 JSON controlado** por ausência de autenticação SMTP. A interface desabilita o envio com explicação e exibe o e-mail institucional. Recebimento real permanece pendente. Nenhum envio externo de teste foi realizado, pois não havia credencial legítima disponível.
+Na primeira publicação, o endpoint retornava **503 JSON controlado** por ausência de credencial. Esse registro é histórico. A ativação posterior foi concluída em 2026-11-05: envio HTTP 200, recebimento no INBOX institucional pelo Message-ID exato, uma única cópia após reenvio e rejeição 422 de e-mail inválido. O formulário foi conferido habilitado em 390 e 1440 px, com campos obrigatórios e telefone opcional. A evidência atual está em `formulario-producao.json`, `formulario-envio-real.png` e `formulario-habilitado-mobile.png`. Credenciais, cookies e tokens de sessão permanecem privados.

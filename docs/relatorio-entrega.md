@@ -1,6 +1,6 @@
 # Relatório de entrega — Pense Diferente — 2026-11-05
 
-O site foi atualizado e publicado em **https://pensediferente.tec.br/**. A missão tem uma pendência de aceite: autenticação SMTP e confirmação de recebimento real. O formulário não é apresentado como funcional sem essa evidência. Todo o trabalho ocorreu no contexto principal, sem agentes auxiliares.
+O site foi atualizado e publicado em **https://pensediferente.tec.br/**. A pendência de SMTP foi resolvida em 2026-11-05: o formulário está ativo e o recebimento real na caixa institucional foi comprovado, inclusive sem duplicidade no reenvio. Todo o trabalho ocorreu no contexto principal, sem agentes auxiliares.
 
 ## 1. Alterações realizadas
 
@@ -87,13 +87,15 @@ A relação completa está abaixo. Os arquivos de evidência fazem parte da revi
 | Novo | `server/contact-config.example.php` |
 | Novo | `tests/contact_integration.py` |
 
+Arquivos adicionais da ativação: `revisao/expansao/formulario-producao.json`, `formulario-envio-real.png` e `formulario-habilitado-mobile.png`. A configuração SMTP privada não entra no repositório.
+
 ## 4. Formulário institucional
 
 PHP 8.3 na Hostinger, PHPMailer 7.1.1 instalado fora de `public_html`, SMTP autenticado com TLS, remetente configurável e `Reply-To` do interessado. Destino fixo `contato@pensediferente.tec.br`. Validação de frontend/servidor, limites, prevenção de injeção de cabeçalhos, origem/CSRF, cookie seguro, honeypot, frequência, idempotência e tratamento de resultado incerto. Dados preenchidos são mantidos após falha recuperável.
 
 Oito testes integrados passaram com endpoint real, PHP, PHPMailer, SQLite e SMTP autenticado local com STARTTLS. Cobriram sucesso, validação, origem, sessão, tamanho, antispam, falha de autenticação, retentativa, duplicidade e entrega incerta. Os testes não enviam e-mails externos.
 
-**Estado real:** o domínio usa Purelymail. Falta o usuário/credencial da caixa autorizada e acesso controlado para confirmar recebimento. A sessão administrativa disponível exigia login e não forneceu autenticação. Não foram redefinidas senhas. O endpoint retorna 503 controlado; a interface desabilita o envio e oferece o endereço institucional. Nenhuma entrega real foi comprovada.
+**Estado real atualizado:** o domínio usa Purelymail e o formulário está ativo. A credencial fornecida pelo responsável foi validada por SMTP/TLS e instalada fora de `public_html`, com permissão 0600. Envio pelo formulário público retornou HTTP 200; a mensagem chegou ao INBOX de `contato@pensediferente.tec.br`, confirmada pelo Message-ID e referência no corpo. O reenvio foi reconhecido como duplicado, com uma única cópia recebida. E-mail inválido retornou 422. Não foram redefinidas senhas. Evidência: [formulario-producao.json](../revisao/expansao/formulario-producao.json).
 
 ## 5. Testes
 
@@ -105,7 +107,7 @@ Oito testes integrados passaram com endpoint real, PHP, PHPMailer, SQLite e SMTP
 - Oito URLs externas verificadas; falha transitória do Clube dos Magnatas resolvida na repetição com HTTP 200.
 - Sintaxe PHP e JavaScript, shell, `git diff --check` e auditoria Composer aprovados; nenhum aviso de vulnerabilidade para a dependência fixada.
 
-Correções decorrentes dos testes: overflow de capas nos modais móveis, ciclo de teclado em ficha com um único controle, nomes acessíveis divergentes, convite de grupo visível na captura, comportamento de redirecionamento no LiteSpeed e injeção Cloudflare que causava erro CSP. O HTML público final corresponde à origem e não contém beacon injetado. Console final sem erros críticos; a indisponibilidade 503 do contato é prevista e informada.
+Correções decorrentes dos testes: overflow de capas nos modais móveis, ciclo de teclado em ficha com um único controle, nomes acessíveis divergentes, convite de grupo visível na captura, comportamento de redirecionamento no LiteSpeed e injeção Cloudflare que causava erro CSP. O HTML público final corresponde à origem e não contém beacon injetado. Console final sem erros críticos; o contato agora retorna 200 quando disponível e confirma o envio real; 503 fica reservado às falhas de serviço/configuração.
 
 ## 6. Publicação
 
@@ -117,11 +119,9 @@ Publicação efetivamente verificada em **https://pensediferente.tec.br/**, HTTP
 
 ## 7. Pendências
 
-1. Disponibilizar a autenticação SMTP legítima Purelymail e confirmar a caixa/alias autorizado. Host e portas públicos já foram verificados em documentação oficial; faltam as credenciais específicas da conta.
-2. Instalar a configuração privada e realizar uma solicitação sintética em produção, verificando recebimento na caixa institucional e ausência de duplicidade.
-3. Core Web Vitals de campo dependem de tráfego real posterior; as auditorias desta entrega são de laboratório.
+Não há pendência para ativação, envio e recebimento do formulário. Credencial instalada, envio real, recebimento, validação, duplicidade, responsividade e permissões foram verificados. Os registros da primeira publicação que mostram 503 são históricos, anteriores à ativação.
 
-O formulário entregue e testado localmente não satisfaz ainda o critério de envio e recebimento real em produção. Essa é a pendência que impede declarar a missão integralmente concluída. A cópia antiga de um CSS em `/dist/` pode permanecer no cache da borda até expirar; a regra atual e as URLs usadas pela página estão corretas.
+Core Web Vitals de campo continuam dependendo de tráfego e observação posteriores; as métricas apresentadas são de laboratório. A nota histórica sobre cache do CSS legado não afeta as URLs usadas pela página nem o envio do contato.
 
 ## 8. Versão Git
 

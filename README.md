@@ -1,5 +1,7 @@
 # Pense Diferente · site institucional
 
+**Formulário ativo em produção:** envio SMTP e recebimento em `contato@pensediferente.tec.br` confirmados em 2026-11-05, com teste de duplicidade aprovado. Evidência: [formulario-producao.json](revisao/expansao/formulario-producao.json).
+
 HTML, CSS, JavaScript e um endpoint PHP com SMTP autenticado. A identidade aprovada foi preservada: Manrope/Space Grotesk locais, papel e verde-lima, capa animada, navegação desktop após a marca à esquerda, CTA à direita e menu móvel. Não existe build do frontend.
 
 ## Desenvolvimento
