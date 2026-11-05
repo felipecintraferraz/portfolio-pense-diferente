@@ -67,3 +67,7 @@ Deploy autorizado por SSH: `scripts/deploy.sh`. O script confirma o diretório, 
 Restauração, configuração e evidências ficam em [docs/publicacao.md](docs/publicacao.md) e [revisao/expansao/README.md](revisao/expansao/README.md). O funcionamento real do formulário e qualquer pendência de autenticação devem ser confirmados nesses relatórios; os testes locais não constituem evidência de entrega no provedor real.
 
 As fontes locais Manrope e Space Grotesk mantêm suas licenças SIL OFL em `dist/assets/`.
+
+## Documentação do projeto
+
+O [índice em `docs/`](docs/README.md) reúne contexto, funcionalidades, arquitetura, contrato da API, manutenção e validação. Os problemas potenciais e riscos de operação estão em [um documento separado](docs/problemas-potenciais.md), com evidências e ações sugeridas.
