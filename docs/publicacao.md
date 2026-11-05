@@ -41,3 +41,9 @@ Após restauração, verificar `/`, `/dist/`, assets, HTTPS e o estado do contat
 Conferir HTTP 200 no conteúdo novo, canonical, assets e quatro capturas; HTTP 301 para URLs antigas; bloqueio de `.git`, backups e documentação; respostas JSON do contato; menu, filtros, fichas e galeria no domínio. Comparar hashes dos arquivos remotos com os locais, além do conteúdo visível. O relatório registra a confirmação ou qualquer impedimento.
 
 O recebimento do formulário exige autenticação SMTP legítima e evidência na caixa institucional. Sem isso, reportar pendência, mesmo com o site publicado corretamente.
+
+## Compatibilidade com a borda Cloudflare
+
+A auditoria real identificou injeção automática de Web Analytics e reescrita de endereços de e-mail pela borda, mesmo com CDN Hostinger desligada. O beacon gerava erro de CSP, e o HTML entregue tinha diferenças em relação à origem. Os HTMLs passam a enviar `Cache-Control: public, max-age=0, no-transform`, preservando o conteúdo e evitando a injeção automática. A [documentação oficial Cloudflare](https://developers.cloudflare.com/web-analytics/get-started/) confirma esse comportamento. A correção é verificada por comparação de hashes do HTML público e nova auditoria de console. Não foi necessário ampliar a CSP para scripts de analytics.
+
+O caminho de desafios ACME também permanece permitido para renovação de certificado, sem liberar outras pastas ocultas.

@@ -1,6 +1,11 @@
 Options -Indexes
 DirectoryIndex index.html
 RewriteEngine On
+# LiteSpeed selects this child configuration for direct legacy URLs.
+RewriteCond %{REQUEST_URI} ^/dist(?:/|$) [NC]
+RewriteRule ^(?:index\.html)?$ / [R=301,L]
+RewriteCond %{REQUEST_URI} ^/dist/ [NC]
+RewriteRule ^(.+)$ /$1 [R=301,L,NE]
 # Canonical public domain, HTTPS and legacy entrypoints.
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^pensediferente\.tec\.br$ [NC]
@@ -9,11 +14,17 @@ RewriteRule ^dist/(?:index\.html)?$ / [R=301,L]
 RewriteRule ^index\.html$ / [R=301,L]
 # Legacy deployment copies and repository metadata must never be served.
 RewriteRule ^(?:dist|revisao|server|docs|tests|scripts)(?:/|$) - [F,L]
+# Preserve certificate renewal challenges; other dot paths remain blocked.
+RewriteRule ^\.well-known/acme-challenge/[A-Za-z0-9_-]+$ - [END]
 RewriteRule (^|/)\. - [F,L]
 <FilesMatch "(?i)^(?:README\.md|composer\.(?:json|lock)|.*\.(?:env|ini|log|sqlite|db|bak|zip)|.*config.*\.php)$">
   Require all denied
 </FilesMatch>
 <IfModule mod_headers.c>
+  # Keep public HTML unchanged: no injected analytics or rewritten email links.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, no-transform"
+  </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"

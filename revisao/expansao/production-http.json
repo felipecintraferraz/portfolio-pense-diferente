@@ -1,0 +1,187 @@
+{
+  "at": "2026-11-05T09:19:45.852348+00:00",
+  "client": "curl with certificate verification",
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "type": "text/html",
+      "location": null,
+      "matchesLocal": true,
+      "securityHeaders": {
+        "content-security-policy": "default-src 'self'; script-src 'self' 'sha256-0Ux5aoizZlsXWGumeOF/AkVkbXJkVRnHX1w8QuYH+jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()"
+      }
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "type": "text/css",
+      "location": null,
+      "matchesLocal": true
+    },
+    {
+      "path": "/site.js",
+      "status": 200,
+      "type": "application/x-javascript",
+      "location": null,
+      "matchesLocal": true
+    },
+    {
+      "path": "/projetos.js",
+      "status": 200,
+      "type": "application/x-javascript",
+      "location": null,
+      "matchesLocal": true
+    },
+    {
+      "path": "/privacidade.html",
+      "status": 200,
+      "type": "text/html",
+      "location": null,
+      "matchesLocal": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "type": "text/plain",
+      "location": null,
+      "matchesLocal": true
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "type": "application/xml",
+      "location": null,
+      "matchesLocal": true
+    },
+    {
+      "path": "/assets/garimpbot-fone.webp",
+      "status": 200,
+      "type": "image/webp",
+      "location": null,
+      "matchesLocal": true
+    },
+    {
+      "path": "/assets/garimpbot-relogio.webp",
+      "status": 200,
+      "type": "image/webp",
+      "location": null,
+      "matchesLocal": true
+    },
+    {
+      "path": "/assets/argos-relatorio.webp",
+      "status": 200,
+      "type": "image/webp",
+      "location": null,
+      "matchesLocal": true
+    },
+    {
+      "path": "/assets/argos-identidade.webp",
+      "status": 200,
+      "type": "image/webp",
+      "location": null,
+      "matchesLocal": true
+    },
+    {
+      "path": "/assets/compartilhamento.png",
+      "status": 200,
+      "type": "image/png",
+      "location": null,
+      "matchesLocal": true
+    },
+    {
+      "path": "/dist/",
+      "status": 301,
+      "type": "text/html",
+      "location": "https://pensediferente.tec.br/"
+    },
+    {
+      "path": "/dist/index.html",
+      "status": 301,
+      "type": "text/html",
+      "location": "https://pensediferente.tec.br/"
+    },
+    {
+      "path": "/dist/styles.css",
+      "status": 200,
+      "type": "text/css",
+      "location": null,
+      "cacheObservation": "Previously cached CSS is still valid; fresh query must redirect."
+    },
+    {
+      "path": "/index.html",
+      "status": 301,
+      "type": "text/html",
+      "location": "https://pensediferente.tec.br/"
+    },
+    {
+      "path": "/.git/config",
+      "status": 403,
+      "type": "text/html",
+      "location": null
+    },
+    {
+      "path": "/.htpasswd",
+      "status": 403,
+      "type": "text/html",
+      "location": null
+    },
+    {
+      "path": "/.htaccess",
+      "status": 403,
+      "type": "text/html",
+      "location": null
+    },
+    {
+      "path": "/.private/contact-config.php",
+      "status": 403,
+      "type": "text/html",
+      "location": null
+    },
+    {
+      "path": "/server/composer.json",
+      "status": 403,
+      "type": "text/html",
+      "location": null
+    },
+    {
+      "path": "/revisao/README.md",
+      "status": 403,
+      "type": "text/html",
+      "location": null
+    },
+    {
+      "path": "/README.md",
+      "status": 403,
+      "type": "text/html",
+      "location": null
+    },
+    {
+      "path": "/api/contato.php",
+      "status": 503,
+      "type": "application/json; charset=utf-8",
+      "location": null,
+      "response": {
+        "ok": false,
+        "message": "O envio pelo formulário está temporariamente indisponível. Escreva para contato@pensediferente.tec.br."
+      }
+    },
+    {
+      "path": "/api/contact-app.php",
+      "status": 404,
+      "type": "text/html; charset=UTF-8",
+      "location": null
+    },
+    {
+      "path": "/dist/styles.css?pd_release=20261105T091140Z",
+      "status": 301,
+      "type": "text/html",
+      "location": "https://pensediferente.tec.br/styles.css?pd_release=20261105T091140Z"
+    }
+  ],
+  "note": "The Python urllib default user agent received Cloudflare 1010; browser and curl tests succeeded. No certificate checks were disabled."
+}

@@ -6,6 +6,8 @@ PHP 8.3.36 na Hostinger Business, com OpenSSL, mbstring, PDO/SQLite e HTTPS. End
 
 MX do domínio: `mailserver.purelymail.com`. SPF delega a `_spf.purelymail.com`. A senha SMTP e o usuário autorizado não são disponibilizados pelo painel Hostinger. Não alterar registros de e-mail existentes.
 
+Os parâmetros públicos foram conferidos na [documentação oficial Purelymail](https://support.purelymail.com/support/solutions/articles/159000430778-server-settings-imap-smtp-and-pop3): `smtp.purelymail.com`, porta 465 com TLS implícito (`ssl` no PHPMailer), ou 587 com STARTTLS (`tls`). O usuário é o endereço completo da caixa autenticada; é preciso confirmar se o contato institucional é a própria caixa ou um alias autorizado. A senha de aplicação/SMTP e essa vinculação permanecem indisponíveis. Conhecer o hostname público não prova autenticação nem recebimento.
+
 Sem uma configuração válida, GET/POST retornam 503 com orientação para o e-mail. A interface desabilita o envio e mantém o canal `mailto:` visível. **Isso não é uma entrega comprovada por formulário.**
 
 ## Ativar com a credencial legítima

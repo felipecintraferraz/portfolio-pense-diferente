@@ -19,9 +19,15 @@
   },
   {
     "url": "https://clubedosmagnatas.com.br",
-    "result": "000 https://clubedosmagnatas.com.br/",
-    "exitCode": 35,
-    "error": "curl: (35) TLS connect error: error:0A000458:SSL routines::tlsv1 unrecognized name\n"
+    "result": "200 https://clubedosmagnatas.com.br/",
+    "exitCode": 0,
+    "error": "",
+    "firstAttempt": {
+      "result": "000 https://clubedosmagnatas.com.br/",
+      "exitCode": 35,
+      "error": "curl: (35) TLS connect error: error:0A000458:SSL routines::tlsv1 unrecognized name\n"
+    },
+    "retryConfirmedAt": "2026-11-05T09:00:04Z"
   },
   {
     "url": "https://lsmarketingdigital.com.br/rota-do-faturamento/",

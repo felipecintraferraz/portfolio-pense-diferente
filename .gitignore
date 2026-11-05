@@ -16,3 +16,5 @@ dist/.revisao.html
 vendor/
 node_modules/
 revisao/expansao/requests-private*
+
+!revisao/expansao/deploy.log

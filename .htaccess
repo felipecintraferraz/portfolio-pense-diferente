@@ -6,12 +6,12 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^pensediferente\.tec\.br$ [NC]
 RewriteRule ^ https://pensediferente.tec.br%{REQUEST_URI} [R=301,L,NE]
 # Redirect direct legacy requests, while preserving the Git repository's dist layout.
-RewriteCond %{THE_REQUEST} \s/+dist/(?:index\.html)?(?:[?\s]) [NC]
 RewriteRule ^dist/(?:index\.html)?$ / [R=301,L]
-RewriteCond %{THE_REQUEST} \s/+dist/ [NC]
 RewriteRule ^dist/(.*)$ /$1 [R=301,L,NE]
 RewriteRule ^index\.html$ / [R=301,L]
 RewriteRule ^(?:revisao|server|docs|tests|scripts)(?:/|$) - [F,L]
+# Preserve certificate renewal challenges; other dot paths remain blocked.
+RewriteRule ^\.well-known/acme-challenge/[A-Za-z0-9_-]+$ - [END]
 RewriteRule (^|/)\. - [F,L]
 # Only the public application is routed into dist. Git, docs and backups stay closed.
 RewriteRule ^$ dist/index.html [END]
@@ -20,6 +20,10 @@ RewriteRule ^((?:assets|api)/.*|styles\.css|site\.js|projetos\.js|privacidade\.h
   Require all denied
 </FilesMatch>
 <IfModule mod_headers.c>
+  # Keep public HTML unchanged: no injected analytics or rewritten email links.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, no-transform"
+  </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"

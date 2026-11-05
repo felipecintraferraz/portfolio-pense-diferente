@@ -28,3 +28,13 @@ Formulário: validação nativa, seleção por serviço, telefone opcional, falh
 ## Limites
 
 A auditoria automatizada complementa inspeção visual e teclado; não certifica acessibilidade universal. Core Web Vitals de campo requerem tráfego e observação posteriores. O envio real depende de credenciais Purelymail e recebimento confirmado na caixa. Um link externo com problema continua no portfólio e é descrito no relatório, pois seu serviço é independente desta publicação.
+
+## Resultado final em produção
+
+Em 2026-11-05: 43 verificações de navegador aprovadas no domínio; auditoria axe sem violações nas regras executadas; Lighthouse móvel de laboratório **100 desempenho / 100 acessibilidade / 100 boas práticas / 100 SEO**, LCP 1,1 s, CLS 0 e TBT 60 ms. A medição é uma amostra sintética, não uma garantia de Core Web Vitals de campo.
+
+A injeção de beacon Cloudflare e a reescrita automática de e-mail foram removidas da resposta por `no-transform`. HTML, CSS, JS, metadados e quatro imagens foram comparados com hashes locais: 12 correspondências públicas. A URL `/dist/` redireciona para `/`; arquivos internos retornam 403/404. Uma resposta antiga do CSS em `/dist/styles.css` permanecia no cache da borda; consulta com versão confirmou o redirecionamento novo, e os assets usados pela página já vêm das URLs corretas.
+
+O Clube dos Magnatas apresentou uma falha TLS transitória na primeira consulta e respondeu HTTP 200 na repetição às 09:00:04 UTC. Os oito links terminaram acessíveis. O cliente urllib padrão recebeu Cloudflare 1010; navegador e curl foram aceitos normalmente, sem desativar validação TLS.
+
+O endpoint real retorna **503 JSON controlado** por ausência de autenticação SMTP. A interface desabilita o envio com explicação e exibe o e-mail institucional. Recebimento real permanece pendente. Nenhum envio externo de teste foi realizado, pois não havia credencial legítima disponível.
