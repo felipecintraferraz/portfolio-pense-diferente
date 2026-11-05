@@ -1,66 +1,67 @@
 # Pense Diferente · site institucional
 
-Site implementado a partir do protótipo aprovado, preservando arquitetura, identidade visual, oito projetos, fichas, filtros, transições e responsividade. O projeto usa HTML, CSS e JavaScript, com fontes e imagens locais. Não precisa de instalação nem de build.
+HTML, CSS, JavaScript e um endpoint PHP com SMTP autenticado. A identidade aprovada foi preservada: Manrope/Space Grotesk locais, papel e verde-lima, capa animada, navegação desktop após a marca à esquerda, CTA à direita e menu móvel. Não existe build do frontend.
 
-## Abrir e editar
-
-Abra `dist/index.html` no navegador. Para trabalhar com um servidor local, execute na raiz do projeto:
+## Desenvolvimento
 
 ```sh
-python3 -m http.server 8081 --bind 127.0.0.1 --directory dist
+php -S 127.0.0.1:8081 -t dist
 ```
 
-Acesse `http://127.0.0.1:8081`. Se a porta estiver ocupada, escolha outra porta livre.
+Acesse `http://127.0.0.1:8081`. Python `http.server` também serve a parte visual, mas não executa o formulário. Sem configuração SMTP, o envio fica desabilitado com uma explicação e o e-mail institucional continua disponível.
 
-| Arquivo | Conteúdo |
+| Arquivo | Papel |
 | --- | --- |
-| `dist/index.html` | Página, seções, navegação, contato e estrutura das fichas |
-| `dist/styles.css` | Cores, tipografia, composição, responsividade e movimento |
-| `dist/projetos.js` | Oito projetos, dados de contato e depoimentos |
-| `dist/site.js` | Filtros, fichas, menu móvel e geração da mensagem |
-| `dist/assets/` | Imagens, marca provisória, fontes e licenças |
+| `dist/index.html` | Página institucional, demonstrações de IA, serviços, contato e dialogs |
+| `dist/styles.css` | Design system aprovado, capas, evidências e responsividade |
+| `dist/projetos.js` | Oito projetos web e seis sistemas, estágio, capacidades e limites |
+| `dist/site.js` | Filtros, fichas, galerias, menu e envio assíncrono do formulário |
+| `dist/api/contato.php`, `contact-app.php` | Validação, sessão/CSRF, antispam, idempotência e PHPMailer |
+| `server/composer.json`, `composer.lock` | Dependência SMTP fixa; vendor instalado fora da pasta pública |
+| `server/contact-config.example.php` | Exemplo sem segredos, para configurar somente fora da raiz pública |
+| `.htaccess` | Roteamento na raiz da implantação Git existente, HTTPS e proteção de metadados |
+| `dist/.htaccess` | Configuração para eventual publicação direta do conteúdo de dist |
+| `dist/privacidade.html`, `robots.txt`, `sitemap.xml` | Privacidade, indexação e URLs canônicas |
+| `scripts/`, `tests/` | Deploy e testes repetíveis, sem dependências de navegador no frontend |
 
-## Validação e capturas
+## Conteúdo e maturidade
 
-Validação em Google Chrome 151, com 64 verificações aprovadas de navegação, fichas, filtros, formulário, menu móvel e conteúdo. Layout conferido em 14 larguras, de 320 a 1920 px. As telas de celular foram simuladas no navegador.
+Os oito projetos web permanecem. Linave apresenta a competência em saúde de forma ampla, mantendo a descrição factual da especialidade na ficha. Filtros incluem sites, páginas de venda, plataformas/sistemas, automações e IA. O portfólio começa com quatro sites e permite abrir os 14 projetos.
 
-O relatório e as capturas estão em [`revisao/`](revisao/README.md). Os dados dos oito projetos e o JavaScript de comportamento foram preservados do protótipo.
+GarimpBot e Argos.base possuem demonstrações próprias e as quatro capturas reais fornecidas pelo proprietário. As imagens podem ser ampliadas, inclusive dentro das fichas. Não há links para os sistemas ou canais particulares: a ausência de acesso público é explicada na página e nas fichas.
 
-## Ajustes da implementação
+- **Demonstráveis:** GarimpBot, Argos.base.
+- **Funcionalidades implementadas:** AdCombo Sales Bot.
+- **Núcleo implementado e validado:** IDEIABASE Data Gateway; expansão de fontes condicionada a gates.
+- **Em validação progressiva:** GATC Intelligence; amostras reais validadas, teto e etapas opcionais com limites explícitos.
+- **Em desenvolvimento:** Argos Platform; núcleo existente separado da evolução multiusuário.
+- Sistemas Modulares não aparece porque o repositório está vazio.
 
-- Rodapé com “© 2026 Pense Diferente Ltda. Todos os direitos reservados.” abaixo da localização, mantendo a marca e o link de retorno.
-- Capa sem a legenda superior “FIG. 01 — PENSE DIFERENTE” e seu traço. Ilustração animada e legenda inferior preservadas.
-- Cabeçalho desktop com navegação imediatamente após a marca e botão comercial à direita. Menu recolhível no celular, com fechamento após selecionar um link.
-- Destino `#topo` no início do documento para o retorno pela marca e pelo rodapé.
+A geração atual do GarimpBot permite **até três** candidatas, confirmadas no código vigente, em vez das cinco mencionadas no escopo inicial. GPT-5.6 Terra/xhigh gera e GPT-5.6 Sol/high edita e avalia. Fatos e estrutura são obrigatórios; a pontuação editorial é consultiva e o fallback tem condições restritas. Detalhes e versões de origem: [docs/diagnostico-e-fontes.md](docs/diagnostico-e-fontes.md).
 
-## Arquitetura preservada
+Não há estatísticas de faturamento, conversão, depoimentos fictícios, número de WhatsApp inventado nem razão social presumida. O rodapé usa “© 2026 Pense Diferente. Todos os direitos reservados.”
 
-- A capa posiciona a criação de sites para pequenos negócios como porta de entrada.
-- O portfólio apresenta quatro projetos primeiro e permite abrir todos os oito. Os filtros separam sites institucionais, páginas de venda e lojas/plataformas. Cada ficha traz objetivo, abordagem e link público.
-- A oferta apresenta três frentes. Presença cobre site, campanha e Perfil da Empresa no Google. Operação cobre sistemas e plataformas. Integrações cobre automações e conexão entre ferramentas. Os exemplos por setor contemplam serviços, comércio e alimentação.
-- Quem somos apresenta o estúdio, as três etapas do processo e o espaço dos depoimentos.
-- Os atalhos de serviço pré-selecionam o assunto do briefing. Durante a revisão, o formulário prepara um texto no navegador para copiar.
+## Formulário
 
-## Pontos para decidir antes da publicação
+Nome, e-mail, telefone opcional, serviço e descrição. `GET /api/contato.php` inicia uma sessão protegida e fornece token CSRF somente quando o SMTP está configurado. `POST` valida JSON, origem, campos e identificador; envia por SMTP com TLS, remetente autorizado e `Reply-To` do interessado. O destino é fixo: `contato@pensediferente.tec.br`.
 
-- **Marca e voz.** O símbolo, a arte vetorial, a paleta e a chamada da capa seguem o protótipo aprovado.
-- **Casos.** As capas são composições editoriais com imagens das páginas de origem. Os textos descrevem o que se observa nos sites públicos. Confirme a participação exata da Pense Diferente em cada projeto, o uso das imagens e qualquer resultado que se queira documentar. Os endereços fornecidos responderam durante a revisão, incluindo o Clube dos Magnatas.
-- **Prova social.** Substitua o espaço reservado por relatos autorizados. Em `siteConfig.testimonials`, cada item recebe `quote`, `name` e `company`. Se a página for publicada antes disso, oculte o bloco vazio.
-- **Canal comercial.** Preencha `siteConfig.whatsapp` com o número comercial em formato internacional, incluindo o código do país e o DDD. A ação passa a abrir uma conversa com texto preenchido para revisão. Confirme a mensagem e o destino em produção.
-- **Preço.** A faixa discutida de R$ 500–700 ficou fora da página institucional nesta rodada. A decisão sobre preço público e escopo do pacote de entrada fica para a aprovação comercial.
-- **Publicação.** A página está marcada com `noindex,nofollow` para revisão. Remova a marcação quando o domínio e o conteúdo forem aprovados para indexação. Planeje privacidade e medição conforme os canais adotados na versão pública.
+PHPMailer 7.1.1 é instalado pelo Composer. Credenciais, biblioteca e SQLite de proteção ficam em `DOMAIN_ROOT/.private/`, fora de `public_html`. O site não armazena texto de mensagens no banco. Limites: cinco tentativas/IP/hora e 60 globais/hora; honeypot; verificação de tempo; limite de corpo; hashes HMAC; deduplicação por solicitação e conteúdo durante 24h; estados incertos impedem reenvio automático. A interface conserva os dados em falhas e informa apenas aceitação pelo SMTP, sem prometer leitura ou entrega à caixa de entrada.
 
-## Imagens usadas nas capas
+Veja [docs/contato-e-operacao.md](docs/contato-e-operacao.md). O provedor do domínio é **Purelymail**, confirmado por DNS; não usar credenciais presumidas da Hostinger. Nunca commitar `.private`, `.env`, vendor, tokens ou backups.
 
-| Projeto | Origem da imagem |
-| --- | --- |
-| Linave Vieira | https://www.linavevieira.med.br/images/responsive/doctor-portrait-800.webp |
-| Nagomi | https://nagomi.net.br/assets/brand/15_mockup_caneca.webp |
-| AutoKar | https://autokarjf.com.br/assets/images/fachada-autokar-960.png |
-| Clube dos Magnatas | https://clubedosmagnatas.com.br/profile.jpg |
-| Rota do Faturamento | https://lsmarketingdigital.com.br/rota-do-faturamento/assets/leonardo-santos-recorte.png |
-| Código DPV | https://codigo-dpv.lsmarketingdigital.com.br/assets/codigo-dpv-capa.png |
-| Nautubone | https://nautubone.me/assets/nautubone-front.png |
-| Varixly | https://varixly.com/assets/varix-pack.png |
+## Testes e publicação
 
-As fontes Manrope e Space Grotesk incluem os termos SIL Open Font License junto aos arquivos.
+```sh
+composer install --working-dir=server --no-dev --prefer-dist
+python3 tests/contact_integration.py
+# Playwright deve estar instalado fora do frontend:
+PD_PLAYWRIGHT_MODULE=/caminho/@playwright/test node scripts/browser-qa.cjs
+```
+
+Os testes SMTP utilizam PHP real, PHPMailer, SQLite e um servidor TLS local, com dados sintéticos, sem e-mails externos. `PD_BASE_URL` permite validar a produção e `PD_AXE_PATH` permite adicionar axe-core. Ferramentas de navegador podem ser instaladas em `/tmp`; não são dependências do site.
+
+Deploy autorizado por SSH: `scripts/deploy.sh`. O script confirma o diretório, faz backup remoto verificável, prepara a release, instala vendor privado, valida PHP e transfere somente a aplicação, sem `--delete`. A `.htaccess` entra por último, por rename. O checkout Git e os arquivos estranhos ao projeto são preservados. A integração GitHub existente também é preservada.
+
+Restauração, configuração e evidências ficam em [docs/publicacao.md](docs/publicacao.md) e [revisao/expansao/README.md](revisao/expansao/README.md). O funcionamento real do formulário e qualquer pendência de autenticação devem ser confirmados nesses relatórios; os testes locais não constituem evidência de entrega no provedor real.
+
+As fontes locais Manrope e Space Grotesk mantêm suas licenças SIL OFL em `dist/assets/`.

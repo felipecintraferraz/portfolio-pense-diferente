@@ -1,0 +1,32 @@
+Options -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+# Canonical public domain, HTTPS and legacy entrypoints.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^pensediferente\.tec\.br$ [NC]
+RewriteRule ^ https://pensediferente.tec.br%{REQUEST_URI} [R=301,L,NE]
+RewriteRule ^dist/(?:index\.html)?$ / [R=301,L]
+RewriteRule ^index\.html$ / [R=301,L]
+# Legacy deployment copies and repository metadata must never be served.
+RewriteRule ^(?:dist|revisao|server|docs|tests|scripts)(?:/|$) - [F,L]
+RewriteRule (^|/)\. - [F,L]
+<FilesMatch "(?i)^(?:README\.md|composer\.(?:json|lock)|.*\.(?:env|ini|log|sqlite|db|bak|zip)|.*config.*\.php)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-0Ux5aoizZlsXWGumeOF/AkVkbXJkVRnHX1w8QuYH+jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

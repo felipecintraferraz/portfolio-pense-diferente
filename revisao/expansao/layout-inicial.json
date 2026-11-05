@@ -1,0 +1,152 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "scroll": 305,
+      "brand": {
+        "x": 14,
+        "right": 183.765625,
+        "width": 169.765625
+      },
+      "nav": {
+        "x": 0,
+        "right": 0,
+        "width": 0
+      },
+      "cta": {
+        "x": 0,
+        "right": 0,
+        "width": 0
+      },
+      "services": 4,
+      "overflows": []
+    },
+    {
+      "width": 375,
+      "scroll": 360,
+      "brand": {
+        "x": 18,
+        "right": 187.765625,
+        "width": 169.765625
+      },
+      "nav": {
+        "x": 0,
+        "right": 0,
+        "width": 0
+      },
+      "cta": {
+        "x": 0,
+        "right": 0,
+        "width": 0
+      },
+      "services": 4,
+      "overflows": []
+    },
+    {
+      "width": 390,
+      "scroll": 375,
+      "brand": {
+        "x": 18,
+        "right": 187.765625,
+        "width": 169.765625
+      },
+      "nav": {
+        "x": 0,
+        "right": 0,
+        "width": 0
+      },
+      "cta": {
+        "x": 0,
+        "right": 0,
+        "width": 0
+      },
+      "services": 4,
+      "overflows": []
+    },
+    {
+      "width": 768,
+      "scroll": 753,
+      "brand": {
+        "x": 24,
+        "right": 195.765625,
+        "width": 171.765625
+      },
+      "nav": {
+        "x": 213.765625,
+        "right": 480.09375,
+        "width": 266.328125
+      },
+      "cta": {
+        "x": 573.90625,
+        "right": 729,
+        "width": 155.09375
+      },
+      "services": 4,
+      "overflows": []
+    },
+    {
+      "width": 1024,
+      "scroll": 1009,
+      "brand": {
+        "x": 35,
+        "right": 233.203125,
+        "width": 198.203125
+      },
+      "nav": {
+        "x": 261.203125,
+        "right": 598.828125,
+        "width": 337.625
+      },
+      "cta": {
+        "x": 782.15625,
+        "right": 974,
+        "width": 191.84375
+      },
+      "services": 4,
+      "overflows": []
+    },
+    {
+      "width": 1440,
+      "scroll": 1425,
+      "brand": {
+        "x": 104.5,
+        "right": 302.703125,
+        "width": 198.203125
+      },
+      "nav": {
+        "x": 330.703125,
+        "right": 668.328125,
+        "width": 337.625
+      },
+      "cta": {
+        "x": 1128.65625,
+        "right": 1320.5,
+        "width": 191.84375
+      },
+      "services": 4,
+      "overflows": []
+    },
+    {
+      "width": 1920,
+      "scroll": 1905,
+      "brand": {
+        "x": 344.5,
+        "right": 542.703125,
+        "width": 198.203125
+      },
+      "nav": {
+        "x": 570.703125,
+        "right": 908.328125,
+        "width": 337.625
+      },
+      "cta": {
+        "x": 1368.65625,
+        "right": 1560.5,
+        "width": 191.84375
+      },
+      "services": 4,
+      "overflows": []
+    }
+  ],
+  "errors": []
+}

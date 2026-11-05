@@ -8,3 +8,11 @@ core.*
 .env.*
 !.env.example
 dist/.revisao.html
+
+# Recuperação e configurações privadas
+.backups/
+.private/
+.hostinger/upload*.json
+vendor/
+node_modules/
+revisao/expansao/requests-private*

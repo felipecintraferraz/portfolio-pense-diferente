@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://linavevieira.med.br",
+    "result": "200 https://www.linavevieira.med.br/",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "url": "https://nagomi.net.br",
+    "result": "200 https://nagomi.net.br/",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "url": "https://autokarjf.com.br",
+    "result": "200 https://autokarjf.com.br/",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "url": "https://clubedosmagnatas.com.br",
+    "result": "000 https://clubedosmagnatas.com.br/",
+    "exitCode": 35,
+    "error": "curl: (35) TLS connect error: error:0A000458:SSL routines::tlsv1 unrecognized name\n"
+  },
+  {
+    "url": "https://lsmarketingdigital.com.br/rota-do-faturamento/",
+    "result": "200 https://lsmarketingdigital.com.br/rota-do-faturamento/",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "url": "https://codigo-dpv.lsmarketingdigital.com.br/",
+    "result": "200 https://codigo-dpv.lsmarketingdigital.com.br/",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "url": "https://nautubone.me",
+    "result": "200 https://nautubone.me/",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "url": "https://varixly.com",
+    "result": "200 https://varixly.com/th/",
+    "exitCode": 0,
+    "error": ""
+  }
+]

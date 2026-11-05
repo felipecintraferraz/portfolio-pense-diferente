@@ -1,0 +1,7 @@
+{
+  "name": "pense-diferente/contact",
+  "description": "SMTP autenticado do formulário institucional",
+  "type": "project",
+  "require": {"php": ">=8.2", "phpmailer/phpmailer": "^7.0"},
+  "config": {"sort-packages": true, "allow-plugins": false}
+}
