@@ -24,6 +24,11 @@ RewriteRule ^((?:assets|api)/.*|styles\.css|site\.js|projetos\.js|privacidade\.h
   <FilesMatch "\.html$">
     Header set Cache-Control "public, max-age=0, no-transform"
   </FilesMatch>
+  # Editorial visibility must follow the latest catalog after a flag change.
+  <Files "projetos.js">
+    Header unset Cache-Control
+    Header always set Cache-Control "no-store, max-age=0"
+  </Files>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"

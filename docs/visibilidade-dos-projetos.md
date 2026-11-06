@@ -27,4 +27,4 @@ O site continua com 14 registros e 13 projetos visíveis, sendo três páginas d
 - Nenhum e-mail externo é enviado por essas verificações. As mudanças temporárias de dados acontecem apenas em contextos isolados do navegador.
 - Resultados locais e de produção em `revisao/visibilidade/`.
 
-Os assets e o registro da Rota permanecem no repositório. As URLs dos scripts recebem versão para que a política nova seja aplicada mesmo em navegadores que tenham guardado o catálogo anterior no cache. A publicação mantém o processo de backup e preserva as configurações privadas do contato.
+Os assets e o registro da Rota permanecem no repositório. As URLs dos scripts recebem versão para que a política nova seja aplicada mesmo em navegadores que tenham guardado o catálogo anterior no cache. Além disso, `projetos.js` usa `Cache-Control: no-store, max-age=0`, permitindo que futuras alterações de flag entrem em vigor após a publicação sem depender de uma limpeza manual de cache. A publicação mantém o processo de backup e preserva as configurações privadas do contato.
