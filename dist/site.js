@@ -182,27 +182,113 @@ let sending = false;
 let contactToken = "";
 let requestId = "";
 let lastPayload = "";
+let contactReady = false;
+let securityRequired = false;
+let securityToken = "";
+let securityWidget = null;
+let securityScript = null;
+const securityBlock = document.getElementById("contact-security");
+const securityStatus = document.getElementById("security-status");
+const securityRetry = document.getElementById("security-retry");
+
+function updateSubmit() {
+  briefSubmit.disabled = sending || !contactReady || (securityRequired && !securityToken);
+  briefSubmit.innerHTML = sending ? "Enviando…" : `Enviar solicitação ${icon("up")}`;
+}
+
+function securityNotice(message, failed = false) {
+  securityStatus.textContent = message;
+  securityStatus.dataset.state = failed ? "error" : "pending";
+  securityRetry.hidden = !failed;
+}
+
+function loadSecurityScript() {
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  if (securityScript) return securityScript;
+  securityScript = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    const timer = setTimeout(() => { script.remove(); reject(new Error("security_timeout")); }, 15000);
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.onload = () => {
+      clearTimeout(timer);
+      if (window.turnstile) resolve(window.turnstile);
+      else reject(new Error("security_unavailable"));
+    };
+    script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error("security_unavailable")); };
+    document.head.append(script);
+  }).catch(error => { securityScript = null; throw error; });
+  return securityScript;
+}
 
 async function prepareContact() {
-  briefSubmit.disabled = true;
+  contactReady = false;
+  securityToken = "";
+  updateSubmit();
   try {
     const response = await fetch(form.action, {headers: {Accept: "application/json"}, credentials: "same-origin", cache: "no-store"});
     const data = await response.json();
-    if (!response.ok || !data.token) throw new Error(data.message || "Formulário indisponível no momento.");
+    if (!response.ok || !data.token) throw new Error("contact_unavailable");
     contactToken = data.token;
-    briefSubmit.disabled = false;
+    contactReady = true;
+    securityRequired = data.turnstile?.enabled === true;
+    securityBlock.hidden = !securityRequired;
     document.getElementById("form-note").textContent = "Sua solicitação será enviada ao e-mail institucional. Você verá a confirmação após a aceitação pelo serviço de e-mail.";
+    if (securityRequired) {
+      securityNotice("Preparando a verificação de segurança…");
+      const api = await loadSecurityScript();
+      if (securityWidget !== null) api.remove(securityWidget);
+      securityWidget = api.render("#turnstile-widget", {
+        sitekey: data.turnstile.siteKey, action: data.turnstile.action,
+        theme: "dark", size: "compact", language: "pt-br", "response-field": false,
+        callback: token => {
+          securityToken = token;
+          securityNotice("Verificação concluída. Você pode enviar sua solicitação.");
+          updateSubmit();
+        },
+        "expired-callback": () => {
+          securityToken = "";
+          securityNotice("A verificação expirou. Conclua novamente para enviar.", true);
+          updateSubmit();
+        },
+        "error-callback": () => {
+          securityToken = "";
+          securityNotice("Não foi possível verificar agora. Tente novamente ou use nosso e-mail.", true);
+          updateSubmit();
+          return true;
+        },
+        "timeout-callback": () => {
+          securityToken = "";
+          securityNotice("A verificação demorou. Tente novamente; seus dados continuam preenchidos.", true);
+          updateSubmit();
+        }
+      });
+    }
+    updateSubmit();
   } catch {
-    // The institutional mail link remains available even without SMTP configured.
-    document.getElementById("form-note").textContent = "O envio pelo formulário está temporariamente indisponível. Fale conosco pelo e-mail exibido ao lado; os campos continuam disponíveis para preparar sua solicitação.";
-    briefSubmit.textContent = "Envio indisponível no momento";
+    if (contactReady && securityRequired) {
+      securityNotice("A verificação não carregou. Tente novamente ou escreva para nosso e-mail.", true);
+    } else {
+      contactReady = false;
+      document.getElementById("form-note").textContent = "O envio pelo formulário está temporariamente indisponível. Fale conosco pelo e-mail exibido ao lado; seus dados continuam disponíveis.";
+      securityBlock.hidden = false;
+      securityNotice("Você pode tentar carregar o formulário novamente.", true);
+    }
+    updateSubmit();
   }
 }
+securityRetry.addEventListener("click", () => { if (!sending) prepareContact(); });
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (sending || !form.reportValidity() || !contactToken) return;
+  if (sending || !form.reportValidity() || !contactToken || !contactReady) return;
+  if (securityRequired && !securityToken) {
+    securityNotice("Conclua a verificação de segurança antes de enviar.", true);
+    updateSubmit();
+    return;
+  }
   const fields = Object.fromEntries(new FormData(form));
+  delete fields["cf-turnstile-response"];
   for (const key of Object.keys(fields)) fields[key] = fields[key].trim();
   if (fields.nome.length < 2 || fields.mensagem.length < 10) {
     briefStatus.textContent = "Informe seu nome e descreva o projeto com pelo menos 10 caracteres.";
@@ -215,14 +301,14 @@ form.addEventListener("submit", async (event) => {
     form.reportValidity();
     return;
   }
+  // Challenge renewal never changes the commercial request's idempotency key.
   const payload = JSON.stringify(fields);
   if (payload !== lastPayload) {
     requestId = crypto.randomUUID();
     lastPayload = payload;
   }
   sending = true;
-  briefSubmit.disabled = true;
-  briefSubmit.textContent = "Enviando…";
+  updateSubmit();
   briefStatus.textContent = "Processando sua solicitação…";
   briefStatus.dataset.state = "pending";
   const abort = new AbortController();
@@ -231,7 +317,7 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch(form.action, {
       method: "POST", credentials: "same-origin", signal: abort.signal,
       headers: {"Content-Type": "application/json", Accept: "application/json", "X-CSRF-Token": contactToken, "X-Request-ID": requestId},
-      body: payload
+      body: JSON.stringify({...fields, ...(securityRequired ? {turnstileToken: securityToken} : {})})
     });
     const data = await response.json();
     if (!response.ok || data.ok !== true) throw new Error(data.message || "Não foi possível enviar agora. Tente novamente ou use nosso e-mail.");
@@ -246,13 +332,17 @@ form.addEventListener("submit", async (event) => {
   } finally {
     clearTimeout(timeout);
     sending = false;
-    briefSubmit.disabled = false;
-    briefSubmit.innerHTML = `Enviar solicitação ${icon("up")}`;
+    if (securityRequired) {
+      securityToken = "";
+      securityNotice("Preparando uma nova verificação…");
+      try { window.turnstile.reset(securityWidget); }
+      catch { securityNotice("Tente a verificação novamente antes de reenviar.", true); }
+    }
+    updateSubmit();
     briefStatus.focus({preventScroll: true});
   }
 });
 document.getElementById("telefone").addEventListener("input", (event) => event.target.setCustomValidity(""));
-// Initialize only when the form approaches the viewport, without an early session cookie.
 if ("IntersectionObserver" in window) {
   const contactObserver = new IntersectionObserver((entries, observer) => {
     if (entries.some(entry => entry.isIntersecting)) {

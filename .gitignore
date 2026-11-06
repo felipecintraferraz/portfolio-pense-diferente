@@ -18,3 +18,7 @@ node_modules/
 revisao/expansao/requests-private*
 
 !revisao/expansao/deploy.log
+
+# Imported dotenv files remain private even if accidentally renamed.
+env
+*.env

@@ -1,0 +1,69 @@
+{
+  "at": "2026-11-06T01:13:32.308Z",
+  "url": "https://pensediferente.tec.br/",
+  "liveTurnstile": true,
+  "providerTestKeys": false,
+  "submissionStatus": 200,
+  "formResetAfterSuccess": true,
+  "uiState": "success",
+  "pageErrors": [],
+  "reference": "PD-FORM-20261106011328214-7f278a92",
+  "messageId": "<78f11415-1ba2-4d7b-affa-243999b1c06b@pensediferente.tec.br>",
+  "receipt": {
+    "confirmed": true,
+    "folder": "INBOX",
+    "recipient": "contato@pensediferente.tec.br",
+    "copiesFound": 1,
+    "referenceFoundInBody": true
+  },
+  "duplicateRequest": {
+    "status": 200,
+    "response": {
+      "ok": true,
+      "message": "Sua solicitação já foi aceita pelo serviço de e-mail. Não é necessário reenviar."
+    }
+  },
+  "invalidEmail": {
+    "status": 422,
+    "response": {
+      "ok": false,
+      "message": "Informe seu nome, um e-mail válido, o serviço e a descrição do projeto com pelo menos 10 caracteres."
+    }
+  },
+  "reusedToken": {
+    "status": 422,
+    "response": {
+      "ok": false,
+      "message": "Essa verificação já foi utilizada. Conclua uma nova verificação para enviar. Seus dados foram mantidos."
+    }
+  },
+  "privateConfig": {
+    "location": ".private/turnstile.env outside public_html",
+    "mode": "0600",
+    "trackedByGit": false
+  },
+  "tests": {
+    "verificationPolicyChecks": 27,
+    "smtpEndpointIntegrationTests": 12,
+    "isolatedWidgetBrowserChecks": 12,
+    "siteBrowserChecks": 43,
+    "responsiveWidths": [
+      320,
+      375,
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "darkThemeContrastViolations": 0
+  },
+  "note": "Only an owner-authorized synthetic message was searched by its exact Message-ID. No real credentials or challenge tokens are included.",
+  "testRateCleanup": {
+    "testClientRateCounterRestored": true,
+    "attemptRowsRemoved": 5,
+    "commercialSubmissionsRemoved": 0,
+    "challengeClaimsRemoved": 0,
+    "privateBackupCreated": true
+  }
+}

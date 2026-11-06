@@ -22,10 +22,27 @@ tar -tzf "$pd_root/.backups/public_html-$pd_release.tar.gz" >/dev/null
 if [[ -f "$pd_root/.private/contact-config.php" ]]; then
   cp -p "$pd_root/.private/contact-config.php" "$pd_root/.backups/contact-config-$pd_release.php"
 fi
+if [[ -f "$pd_root/.private/turnstile.env" ]]; then
+  cp -p "$pd_root/.private/turnstile.env" "$pd_root/.backups/turnstile-$pd_release.env"
+fi
+if [[ -f "$pd_root/.private/state/contact.sqlite" ]]; then
+  php -r '$source = new SQLite3($argv[1], SQLITE3_OPEN_READONLY); $destination = new SQLite3($argv[2]); if (!$source->backup($destination)) exit(1);' "$pd_root/.private/state/contact.sqlite" "$pd_root/.backups/contact-state-$pd_release.sqlite"
+fi
 printf 'Backup verified: %s\n' "$pd_root/.backups/public_html-$pd_release.tar.gz"
 REMOTE
 rsync -az -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -p $pd_port" dist/ "$pd_remote:$pd_root/.releases/$pd_release/dist/"
 rsync -az -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -p $pd_port" .htaccess "$pd_remote:$pd_root/.releases/$pd_release/.htaccess"
+# Private keys are uploaded separately, never bundled into the public release.
+if [[ -f .private/turnstile.env ]]; then
+  scp -q -P "$pd_port" -o BatchMode=yes -o StrictHostKeyChecking=yes .private/turnstile.env "$pd_remote:$pd_root/.private/turnstile.next.env"
+  "${pd_ssh[@]}" "$pd_remote" bash -s -- "$pd_root" <<'PRIVATE'
+set -euo pipefail
+pd_root="$1"
+chmod 600 "$pd_root/.private/turnstile.next.env"
+mv "$pd_root/.private/turnstile.next.env" "$pd_root/.private/turnstile.env"
+PRIVATE
+fi
+"${pd_ssh[@]}" "$pd_remote" test -s "$pd_root/.private/turnstile.env"
 rsync -az --chmod=D700,F600 -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -p $pd_port" server/vendor/ "$pd_remote:$pd_root/.private/vendor/"
 "${pd_ssh[@]}" "$pd_remote" bash -s -- "$pd_root" "$pd_release" <<'REMOTE'
 set -euo pipefail

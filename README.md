@@ -2,7 +2,7 @@
 
 **Formulário ativo em produção:** envio SMTP e recebimento em `contato@pensediferente.tec.br` confirmados em 2026-11-05, com teste de duplicidade aprovado. Evidência: [formulario-producao.json](revisao/expansao/formulario-producao.json).
 
-HTML, CSS, JavaScript e um endpoint PHP com SMTP autenticado. A identidade aprovada foi preservada: Manrope/Space Grotesk locais, papel e verde-lima, capa animada, navegação desktop após a marca à esquerda, CTA à direita e menu móvel. Não existe build do frontend.
+HTML, CSS, JavaScript e um endpoint PHP com SMTP autenticado. A identidade usa Manrope/Space Grotesk locais, fundos pretos com acentos verde-lima, capa animada, navegação desktop após a marca à esquerda, CTA à direita e menu móvel. Não existe build do frontend.
 
 ## Desenvolvimento
 
@@ -18,7 +18,7 @@ Acesse `http://127.0.0.1:8081`. Python `http.server` também serve a parte visua
 | `dist/styles.css` | Design system aprovado, capas, evidências e responsividade |
 | `dist/projetos.js` | Oito projetos web e seis sistemas, estágio, capacidades e limites |
 | `dist/site.js` | Filtros, fichas, galerias, menu e envio assíncrono do formulário |
-| `dist/api/contato.php`, `contact-app.php` | Validação, sessão/CSRF, antispam, idempotência e PHPMailer |
+| `dist/api/contato.php`, `contact-app.php`, `turnstile.php` | Validação, sessão/CSRF, Turnstile, limites, idempotência e PHPMailer |
 | `server/composer.json`, `composer.lock` | Dependência SMTP fixa; vendor instalado fora da pasta pública |
 | `server/contact-config.example.php` | Exemplo sem segredos, para configurar somente fora da raiz pública |
 | `.htaccess` | Roteamento na raiz da implantação Git existente, HTTPS e proteção de metadados |
@@ -51,11 +51,22 @@ PHPMailer 7.1.1 é instalado pelo Composer. Credenciais, biblioteca e SQLite de 
 
 Veja [docs/contato-e-operacao.md](docs/contato-e-operacao.md). O provedor do domínio é **Purelymail**, confirmado por DNS; não usar credenciais presumidas da Hostinger. Nunca commitar `.private`, `.env`, vendor, tokens ou backups.
 
+## Turnstile e configuração privada
+
+O arquivo `env` fornecido foi movido para `.private/turnstile.env`, com permissão 0600. Ele contém `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`, fica fora do Git e é instalado fora de `public_html`. O exemplo versionado sem valores é `server/turnstile.env.example`. Nunca envie o arquivo real para uma pasta pública.
+
+O widget carrega quando o visitante se aproxima do contato. A interface trata expiração e falha de carregamento com retentativa e preservação de campos. Em produção, o servidor exige verificação do token pela Cloudflare, do domínio e da ação `contact` antes do SMTP. Erros do provedor não liberam envio. Uma nova verificação preserva o identificador da solicitação comercial; reenvios já confirmados não exigem consumir o token outra vez nem duplicam e-mail.
+
+Todas as seções, cards e fichas usam fundos pretos; as capturas reais continuam como evidência do conteúdo dos sistemas.
+
+Relatório da integração e do tema preto: [docs/turnstile-e-tema-preto.md](docs/turnstile-e-tema-preto.md).
+
 ## Testes e publicação
 
 ```sh
 composer install --working-dir=server --no-dev --prefer-dist
 python3 tests/contact_integration.py
+php tests/turnstile.php
 # Playwright deve estar instalado fora do frontend:
 PD_PLAYWRIGHT_MODULE=/caminho/@playwright/test node scripts/browser-qa.cjs
 ```

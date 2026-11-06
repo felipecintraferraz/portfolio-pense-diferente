@@ -2,7 +2,7 @@
 No external email is sent. All credentials and contact data are synthetic.
 """
 from __future__ import annotations
-import concurrent.futures, email, http.cookiejar, json, os, pathlib, shutil, socket, socketserver, ssl, subprocess, tempfile, threading, time, unittest, urllib.error, urllib.request, uuid
+import hashlib, hmac, sqlite3, concurrent.futures, email, http.cookiejar, json, os, pathlib, shutil, socket, socketserver, ssl, subprocess, tempfile, threading, time, unittest, urllib.error, urllib.request, uuid
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 class SMTPServer(socketserver.ThreadingTCPServer):
@@ -71,6 +71,7 @@ class ContactIntegration(unittest.TestCase):
         cls.php.terminate();cls.php.wait();cls.smtp.shutdown();cls.smtp.server_close();cls.log.close();cls.tmp_obj.cleanup()
     def setUp(self):
         self.smtp.mode='normal';self.smtp.messages.clear()
+        (self.private/'turnstile.env').unlink(missing_ok=True)
         shutil.rmtree(self.private/'state',ignore_errors=True)
         self.write_config()
         status,data=self.request(method='GET');self.assertEqual(status,200);self.token=data['token']
@@ -118,6 +119,33 @@ class ContactIntegration(unittest.TestCase):
     def test_uncertain_delivery_blocks_retry(self):
         time.sleep(2.1);self.smtp.mode='uncertain'
         self.assertEqual(self.request(self.payload)[0],409);self.assertEqual(self.request(self.payload)[0],409);self.assertEqual(len(self.smtp.messages),1)
+    def test_turnstile_missing_token_blocks_email(self):
+        (self.private/'turnstile.env').write_text('TURNSTILE_SITE_KEY=synthetic-site-key\nTURNSTILE_SECRET_KEY=synthetic-secret-key\n')
+        status,data=self.request(method='GET');self.assertEqual(status,200)
+        self.assertTrue(data['turnstile']['enabled']);self.assertEqual(data['turnstile']['siteKey'],'synthetic-site-key')
+        self.assertNotIn('synthetic-secret-key',json.dumps(data));self.assertEqual(data['turnstile']['action'],'contact')
+        time.sleep(2.1)
+        self.assertEqual(self.request(self.payload)[0],422);self.assertEqual(len(self.smtp.messages),0)
+    def test_confirmed_duplicate_does_not_redeem_turnstile_twice(self):
+        time.sleep(2.1);self.assertEqual(self.request(self.payload)[0],200)
+        (self.private/'turnstile.env').write_text('TURNSTILE_SITE_KEY=synthetic-site-key\nTURNSTILE_SECRET_KEY=synthetic-secret-key\n')
+        self.assertEqual(self.request(self.payload|{'turnstileToken':'previously-used-token'})[0],200)
+        self.assertEqual(len(self.smtp.messages),1)
+    def test_incomplete_turnstile_configuration_fails_closed(self):
+        (self.private/'turnstile.env').write_text('TURNSTILE_SITE_KEY=synthetic-site-key\n')
+        self.assertEqual(self.request(method='GET')[0],503);self.assertFalse(self.smtp.messages)
+    def test_security_token_replay_is_rejected_before_provider_or_smtp(self):
+        (self.private/'turnstile.env').write_text('TURNSTILE_SITE_KEY=synthetic-site-key\nTURNSTILE_SECRET_KEY=synthetic-secret-key\n')
+        time.sleep(2.1)
+        # First rejection creates the private schema without calling an external provider.
+        self.assertEqual(self.request(self.payload)[0],422)
+        token='already-claimed-synthetic-token'
+        token_hash=hmac.new(self.config['rate_secret'].encode(),token.encode(),hashlib.sha256).hexdigest()
+        with sqlite3.connect(self.private/'state/contact.sqlite') as db:
+            db.execute('INSERT INTO security_tokens (token_hash, request_id, at) VALUES (?, ?, ?)',(token_hash,str(uuid.uuid4()),int(time.time())))
+        self.rid=str(uuid.uuid4())
+        status,data=self.request(self.payload|{'turnstileToken':token})
+        self.assertEqual(status,422);self.assertIn('já foi utilizada',data['message']);self.assertEqual(len(self.smtp.messages),0)
     def test_rate_limit(self):
         time.sleep(2.1);self.smtp.mode='fail'
         for i in range(5):

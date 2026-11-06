@@ -1,0 +1,55 @@
+{
+  "at": "2026-11-06T01:00:31.270Z",
+  "externalEmails": 0,
+  "mode": "Synthetic provider and endpoint in isolated browser context",
+  "checks": [
+    {
+      "name": "No submission before security validation",
+      "passed": true
+    },
+    {
+      "name": "Challenge enables valid form",
+      "passed": true
+    },
+    {
+      "name": "SMTP/provider failure preserves all fields",
+      "passed": true
+    },
+    {
+      "name": "New challenge retains the commercial idempotency UUID",
+      "passed": true
+    },
+    {
+      "name": "Reset fields only after success",
+      "passed": true
+    },
+    {
+      "name": "Expired token disables send with accessible retry",
+      "passed": true
+    },
+    {
+      "name": "Manual retry restores security",
+      "passed": true
+    },
+    {
+      "name": "Provider client error never bypasses verification",
+      "passed": true
+    },
+    {
+      "name": "Repeated clicks produce one POST",
+      "passed": true
+    },
+    {
+      "name": "All seven required widths remain free of overflow",
+      "passed": true
+    },
+    {
+      "name": "Blocked script fails closed and offers retry",
+      "passed": true
+    },
+    {
+      "name": "Script loader recovers after a network error",
+      "passed": true
+    }
+  ]
+}

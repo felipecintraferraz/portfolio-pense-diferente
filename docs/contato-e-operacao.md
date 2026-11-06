@@ -42,3 +42,15 @@ No desenvolvimento, `PD_PRIVATE_DIR` pode apontar para uma pasta de teste. O mod
 `python3 tests/contact_integration.py` testa o endpoint real com PHPMailer, PHP, SQLite e SMTP local com STARTTLS autenticado: campos inválidos, CSRF, origem, honeypot, tamanho, formato, configuração ausente, sucesso, remetente/Reply-To, duplicidade, autenticação rejeitada, retry, entrega incerta e rate limit. Nenhum contato externo é enviado nessa suíte.
 
 O teste de navegador cobre envio simulado para avaliar a interface, inclusive múltiplos cliques e preservação dos campos. O relatório distingue essa simulação do estado real da produção. Somente recebimento na caixa institucional comprova entrega final.
+
+## Proteção Turnstile e recuperação de disponibilidade
+
+O arquivo recebido `env` foi movido da Área de trabalho para `.private/turnstile.env`, modo 0600. Seu par de chaves é lido como dados, sem executar conteúdo do arquivo. A chave secreta não é exposta no frontend, nos relatórios, nos comandos registrados nem no Git. O servidor envia apenas a chave pública na preparação da sessão.
+
+A aplicação de produção exige ambas as chaves e cURL disponível. O token é verificado exclusivamente no servidor, em `https://challenges.cloudflare.com/turnstile/v0/siteverify`, com TLS validado, timeout, corpo limitado e sem redirecionamento. Confere sucesso booleano, hostname da origem e ação `contact`. Ausência, fraude, expiração ou reutilização do token impedem novos envios; falha de rede/serviço preserva campos e permite nova tentativa segura. A requisição comercial conserva seu UUID quando o desafio é renovado.
+
+O limite de frequência e a reivindicação transacional precedem a chamada externa, evitando chamadas de verificação sem controle. O bloqueio do banco é liberado antes da rede. O HMAC do token também é reivindicado uma única vez no SQLite, para impedir sua reutilização em solicitações diferentes, e é eliminado após 24 horas durante requisições posteriores. Tokens não são armazenados em texto. Duplicatas já confirmadas retornam confirmação sem nova chamada SMTP ou reutilização de token. A política de privacidade e a CSP foram ajustadas para o serviço de verificação.
+
+A interface oferece “Tentar verificação novamente”, inclusive quando falha a preparação do formulário, para evitar que um erro transitório deixe a página permanentemente indisponível. O SMTP já validado foi preservado. O arquivo privado não faz parte do deploy público; `scripts/deploy.sh` faz backup e o transfere separadamente quando presente, mantendo a configuração SMTP existente.
+
+Referências oficiais: [validação no servidor](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/), [CSP](https://developers.cloudflare.com/turnstile/reference/content-security-policy/), [ciclo do widget](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/).
