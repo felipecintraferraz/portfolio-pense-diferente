@@ -15,7 +15,7 @@ let lastCaseTrigger = null;
 // The portfolio is editorial content from projetos.js. Visitor input is handled
 // separately and never inserted into HTML.
 function coverMarkup(project, lazy = true) {
-  const number = String(projectData.indexOf(project) + 1).padStart(2, "0");
+  const number = String(getVisibleProjects().indexOf(project) + 1).padStart(2, "0");
   const { cover } = project;
   if (project.private) {
     return `<span class="project-visual technical-visual visual-${project.id}">
@@ -44,10 +44,21 @@ function coverMarkup(project, lazy = true) {
   </span>`;
 }
 
+function syncProjectVisibility() {
+  for (const element of document.querySelectorAll("[data-project-feature]")) {
+    element.hidden = !isProjectVisible(projectData.find(project => project.id === element.dataset.projectFeature));
+  }
+  const hasFeaturedProjects = Array.from(document.querySelectorAll("[data-project-feature]")).some(element => !element.hidden);
+  document.getElementById("automacoes").hidden = !hasFeaturedProjects;
+  for (const link of document.querySelectorAll('.site-nav a[href="#automacoes"]')) link.hidden = !hasFeaturedProjects;
+  if (caseDialog.open && !isProjectVisible(projectData.find(project => project.id === caseDialog.dataset.project))) caseDialog.close();
+}
+
 function renderProjects(animate = false) {
+  const visibleProjects = getVisibleProjects();
   const matching = currentFilter === "todos"
-    ? projectData
-    : projectData.filter((project) => (project.categories || [project.category]).includes(currentFilter));
+    ? visibleProjects
+    : visibleProjects.filter((project) => (project.categories || [project.category]).includes(currentFilter));
   const shown = currentFilter === "todos" && !expanded ? matching.slice(0, firstPageSize) : matching;
 
   grid.innerHTML = shown.map((project, index) => `
@@ -63,9 +74,11 @@ function renderProjects(animate = false) {
     </article>`).join("");
   count.textContent = shown.length < matching.length
     ? `${shown.length} de ${matching.length} projetos`
-    : `${matching.length} projetos`;
-  showMore.innerHTML = `Ver os ${projectData.length} projetos ${icon("down")}`;
-  showMore.hidden = currentFilter !== "todos" || expanded;
+    : `${matching.length} ${matching.length === 1 ? "projeto" : "projetos"}`;
+  showMore.innerHTML = `Ver os ${matching.length} projetos ${icon("down")}`;
+  showMore.hidden = currentFilter !== "todos" || expanded || matching.length <= firstPageSize;
+  document.getElementById("project-empty").hidden = matching.length > 0;
+  syncProjectVisibility();
   for (const button of filterButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.filter === currentFilter));
   }
@@ -93,6 +106,8 @@ document.addEventListener("click", (event) => {
   const trigger = event.target.closest("button[data-project]");
   if (!trigger) return;
   const project = projectData.find(({ id }) => id === trigger.dataset.project);
+  if (!isProjectVisible(project)) return;
+  caseDialog.dataset.project = project.id;
   lastCaseTrigger = trigger;
 
   document.getElementById("case-cover").innerHTML = coverMarkup(project, false);

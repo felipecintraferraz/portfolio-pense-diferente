@@ -28,7 +28,7 @@ Acesse `http://127.0.0.1:8081`. Python `http.server` também serve a parte visua
 
 ## Conteúdo e maturidade
 
-Os oito projetos web permanecem. Linave apresenta a competência em saúde de forma ampla, mantendo a descrição factual da especialidade na ficha. Filtros incluem sites, páginas de venda, plataformas/sistemas, automações e IA. O portfólio começa com quatro sites e permite abrir os 14 projetos.
+Os oito projetos web permanecem cadastrados; a Rota do Faturamento está temporariamente oculta. Linave apresenta a competência em saúde de forma ampla, mantendo a descrição factual da especialidade na ficha. Filtros incluem sites, páginas de venda, plataformas/sistemas, automações e IA. O portfólio começa com quatro sites e permite abrir os 13 projetos visíveis, entre 14 cadastrados.
 
 GarimpBot e Argos.base possuem demonstrações próprias e as quatro capturas reais fornecidas pelo proprietário. As imagens podem ser ampliadas, inclusive dentro das fichas. Não há links para os sistemas ou canais particulares: a ausência de acesso público é explicada na página e nas fichas.
 
@@ -42,6 +42,16 @@ GarimpBot e Argos.base possuem demonstrações próprias e as quatro capturas re
 A geração atual do GarimpBot permite **até três** candidatas, confirmadas no código vigente, em vez das cinco mencionadas no escopo inicial. GPT-5.6 Terra/xhigh gera e GPT-5.6 Sol/high edita e avalia. Fatos e estrutura são obrigatórios; a pontuação editorial é consultiva e o fallback tem condições restritas. Detalhes e versões de origem: [docs/diagnostico-e-fontes.md](docs/diagnostico-e-fontes.md).
 
 Não há estatísticas de faturamento, conversão, depoimentos fictícios, número de WhatsApp inventado nem razão social presumida. O rodapé usa “© 2026 Pense Diferente. Todos os direitos reservados.”
+
+## Ocultar e reativar projetos
+
+Cada registro de `dist/projetos.js` tem a flag `visible`. Use `visible: false` para ocultar e `visible: true` para reativar. O projeto, seus textos, imagens e endereço permanecem no repositório. Registros futuros sem a flag são visíveis por padrão.
+
+A Rota do Faturamento (`id: "rota"`) está com `visible: false`. Para reativar, basta mudar essa flag para `true` e publicar. O mesmo controle se aplica a todos os projetos existentes e futuros. Filtros, contadores, expansão e abertura de fichas consideram somente os registros visíveis.
+
+Destaques editoriais também respeitam a flag. Ao criar um destaque em HTML, marque seu contêiner com `data-project-feature="id-do-projeto"` e `hidden`; o JavaScript exibe o bloco apenas quando esse projeto estiver visível. Sem JavaScript, o site oferece o canal institucional sem uma lista paralela de projetos que poderia expor entradas ocultas.
+
+É um controle editorial de exibição, não uma restrição de acesso aos dados no arquivo JavaScript. Após alterar a flag, faça commit e publique a versão atualizada.
 
 ## Formulário
 
