@@ -26,6 +26,8 @@ function database(string $privateDir): PDO {
     $db->exec('CREATE INDEX IF NOT EXISTS attempts_at ON attempts(at)');
     $db->exec('CREATE TABLE IF NOT EXISTS submissions (id TEXT PRIMARY KEY, payload_hash TEXT NOT NULL, ip_hash TEXT NOT NULL, status TEXT NOT NULL, at INTEGER NOT NULL)');
     $db->exec('CREATE INDEX IF NOT EXISTS submissions_at ON submissions(at)');
+    $db->exec('CREATE TABLE IF NOT EXISTS security_tokens (token_hash TEXT PRIMARY KEY, request_id TEXT NOT NULL, at INTEGER NOT NULL)');
+    $db->exec('CREATE INDEX IF NOT EXISTS security_tokens_at ON security_tokens(at)');
     return $db;
 }
 
@@ -55,6 +57,10 @@ $ready = !empty($config['smtp_host']) && !empty($config['smtp_user']) && !empty(
     && is_file($privateDir . '/vendor/autoload.php');
 if (!$ready) reply(503, 'O envio pelo formulário está temporariamente indisponível. Escreva para contato@pensediferente.tec.br.');
 
+require __DIR__ . '/turnstile.php';
+try { $turnstile = pdTurnstileSettings($privateDir, !$local); }
+catch (Throwable) { reply(503, 'A verificação de segurança está indisponível. Tente novamente mais tarde ou use nosso e-mail.'); }
+
 session_name('pd_contact');
 session_start(['use_strict_mode' => 1, 'use_only_cookies' => 1, 'cookie_secure' => !$local, 'cookie_httponly' => true, 'cookie_samesite' => 'Strict', 'cookie_lifetime' => 0]);
 if ($method === 'GET') {
@@ -63,7 +69,7 @@ if ($method === 'GET') {
     $_SESSION['issued'] ??= time();
     $token = $_SESSION['csrf'];
     session_write_close();
-    reply(200, 'Formulário disponível.', ['token' => $token]);
+    reply(200, 'Formulário disponível.', ['token' => $token, 'turnstile' => ['enabled' => $turnstile['enabled'], 'siteKey' => $turnstile['siteKey'], 'action' => $turnstile['action']]]);
 }
 $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
 $issued = $_SESSION['issued'] ?? 0;
@@ -98,6 +104,7 @@ try {
     $db->exec('BEGIN IMMEDIATE');
     $delete = $db->prepare('DELETE FROM attempts WHERE at < ?'); $delete->execute([$now - 3600]);
     $delete = $db->prepare('DELETE FROM submissions WHERE at < ?'); $delete->execute([$now - 86400]);
+    $delete = $db->prepare('DELETE FROM security_tokens WHERE at < ?'); $delete->execute([$now - 86400]);
     $lookup = $db->prepare('SELECT * FROM submissions WHERE id = ? OR (payload_hash = ? AND ip_hash = ?) ORDER BY at DESC LIMIT 1');
     $lookup->execute([$requestId, $hash, $ipHash]);
     $previous = $lookup->fetch(PDO::FETCH_ASSOC);
@@ -110,6 +117,22 @@ try {
     // Count attempts even if SMTP fails or the timing signal rejects a bot.
     $attempt = $db->prepare('INSERT INTO attempts (ip_hash, at) VALUES (?, ?)'); $attempt->execute([$ipHash, $now]);
     if ($now - $issued < 2) { $db->exec('COMMIT'); reply(429, 'Aguarde alguns segundos antes de enviar.'); }
+    if ($turnstile['enabled']) {
+        $challenge = $input['turnstileToken'] ?? null;
+        if (!is_string($challenge) || $challenge === '' || strlen($challenge) > 2048 || preg_match('/[\x00-\x20\x7F]/', $challenge)) {
+            $db->exec('COMMIT');
+            reply(422, 'Conclua novamente a verificação de segurança antes de enviar. Seus dados foram mantidos.');
+        }
+        // Claim each challenge once locally as well as checking the provider.
+        // No raw token is stored; confirmed commercial duplicates already returned above.
+        $tokenHash = hash_hmac('sha256', $challenge, $config['rate_secret']);
+        $claim = $db->prepare('INSERT OR IGNORE INTO security_tokens (token_hash, request_id, at) VALUES (?, ?, ?)');
+        $claim->execute([$tokenHash, $requestId, $now]);
+        if ($claim->rowCount() !== 1) {
+            $db->exec('COMMIT');
+            reply(422, 'Essa verificação já foi utilizada. Conclua uma nova verificação para enviar. Seus dados foram mantidos.');
+        }
+    }
     $insert = $db->prepare('INSERT OR REPLACE INTO submissions (id, payload_hash, ip_hash, status, at) VALUES (?, ?, ?, ?, ?)');
     $insert->execute([$requestId, $hash, $ipHash, 'pending', $now]);
     $db->exec('COMMIT');
@@ -117,6 +140,17 @@ try {
     if (isset($db) && $db->inTransaction()) $db->rollBack();
     error_log('pd_contact state_failure');
     reply(503, 'Não foi possível processar agora. Seus dados foram mantidos; tente novamente mais tarde.');
+}
+
+// Rate limiting and the pending claim happen before the external check, outside the DB lock.
+// Already-confirmed duplicates returned above, so single-use challenge tokens never duplicate mail.
+$verification = pdVerifyTurnstile($input['turnstileToken'] ?? null, $turnstile, (string) parse_url($origin, PHP_URL_HOST), $_SERVER['REMOTE_ADDR'] ?? '', $requestId);
+if (!$verification['ok']) {
+    try { $update = $db->prepare('UPDATE submissions SET status = ? WHERE id = ?'); $update->execute(['failed', $requestId]); }
+    catch (Throwable) { /* Keep pending fail-closed if recording failure is unavailable. */ }
+    reply($verification['retryable'] ? 503 : 422, $verification['retryable']
+        ? 'Não foi possível concluir a verificação de segurança. Seus dados foram mantidos; tente novamente.'
+        : 'Conclua novamente a verificação de segurança antes de enviar. Seus dados foram mantidos.');
 }
 
 try {

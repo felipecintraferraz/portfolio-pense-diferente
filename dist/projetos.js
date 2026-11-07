@@ -1,3 +1,13 @@
+// Editorial visibility: false hides a project without deleting its record or assets.
+// Existing and future records without this flag are visible by default.
+function isProjectVisible(project) {
+  return Boolean(project) && project.visible !== false;
+}
+
+function getVisibleProjects() {
+  return projectData.filter(isProjectVisible);
+}
+
 const siteConfig = {
   email: "contato@pensediferente.tec.br",
   whatsapp: "",
@@ -6,7 +16,7 @@ const siteConfig = {
 
 const projectData = [
   {
-    id: "linave", category: "institucional", sector: "Saúde · Site institucional",
+    id: "linave", visible: true, category: "institucional", sector: "Saúde · Site institucional",
     title: "Linave Vieira", domain: "linavevieira.med.br", url: "https://linavevieira.med.br/",
     summary: "Presença digital para médicos e profissionais da saúde.",
     objective: "Apresentar a profissional, suas áreas de atuação e os caminhos para entrar em contato com o consultório.",
@@ -14,7 +24,7 @@ const projectData = [
     cover: { image: "assets/linave.webp", alt: "Retrato profissional da médica Linave Vieira", kicker: "PEDIATRIA E ONCOLOGIA PEDIÁTRICA", line: "Cuidado em cada fase.", caption: "Saúde e informação para famílias" },
   },
   {
-    id: "nagomi", category: "plataforma", sector: "Comércio · Loja digital",
+    id: "nagomi", visible: true, category: "plataforma", sector: "Comércio · Loja digital",
     title: "Nagomi", domain: "nagomi.net.br", url: "https://nagomi.net.br/",
     summary: "Soluções digitais para comércio e produtos personalizados.",
     objective: "Dar ao comprador um caminho claro para escolher um produto, entender a personalização e acompanhar o pedido.",
@@ -22,7 +32,7 @@ const projectData = [
     cover: { image: "assets/nagomi.webp", alt: "Caneca personalizada exibida pela Nagomi", kicker: "PRODUTOS PERSONALIZADOS", line: "Sua ideia. Feita para ficar.", caption: "Da escolha ao primeiro café" },
   },
   {
-    id: "autokar", category: "institucional", sector: "Automotivo · Negócio local",
+    id: "autokar", visible: true, category: "institucional", sector: "Automotivo · Negócio local",
     title: "AutoKar", domain: "autokarjf.com.br", url: "https://autokarjf.com.br/",
     summary: "Presença digital para oficinas e serviços automotivos.",
     objective: "Ajudar quem procura uma oficina em Juiz de Fora a entender os serviços e saber como iniciar o atendimento.",
@@ -30,7 +40,7 @@ const projectData = [
     cover: { image: "assets/autokar.webp", alt: "Fachada da oficina AutoKar, em Juiz de Fora", kicker: "SERVIÇOS AUTOMOTIVOS", line: "AutoKar", caption: "São Mateus · Juiz de Fora" },
   },
   {
-    id: "magnatas", category: "plataforma", sector: "Editorial · Comunidade",
+    id: "magnatas", visible: true, category: "plataforma", sector: "Editorial · Comunidade",
     title: "Clube dos Magnatas", domain: "clubedosmagnatas.com.br", url: "https://clubedosmagnatas.com.br/",
     summary: "Experiências digitais para conteúdo editorial e comunidades.",
     objective: "Reunir a leitura editorial e a participação em comunidades no mesmo ambiente.",
@@ -38,7 +48,7 @@ const projectData = [
     cover: { image: "assets/magnatas.webp", alt: "Marca do Clube dos Magnatas", kicker: "REVISTA E COMUNIDADE", line: "Clube dos Magnatas", caption: "Editorial · Feed · Comunidades" },
   },
   {
-    id: "rota", category: "vendas", sector: "Consultoria · Página de venda",
+    id: "rota", visible: false, category: "vendas", sector: "Consultoria · Página de venda",
     title: "Rota do Faturamento", domain: "lsmarketingdigital.com.br", url: "https://lsmarketingdigital.com.br/rota-do-faturamento/",
     summary: "Páginas de venda para especialistas e consultores.",
     objective: "Tornar compreensível uma oferta de consultoria com escopo, público e próximos passos definidos.",
@@ -46,7 +56,7 @@ const projectData = [
     cover: { image: "assets/rota.webp", alt: "Leonardo Santos, responsável pela consultoria Rota do Faturamento", kicker: "CONSULTORIA ESTRATÉGICA", line: "Rota do Faturamento", caption: "Estratégia para a operação comercial" },
   },
   {
-    id: "dpv", category: "vendas", sector: "Produto digital · Página de venda",
+    id: "dpv", visible: true, category: "vendas", sector: "Produto digital · Página de venda",
     title: "Código DPV", domain: "codigo-dpv.lsmarketingdigital.com.br", url: "https://codigo-dpv.lsmarketingdigital.com.br/",
     summary: "Páginas comerciais para autores e produtos digitais.",
     objective: "Apresentar a proposta do livro e esclarecer para quem o método de descoberta, pesquisa e venda foi pensado.",
@@ -54,7 +64,7 @@ const projectData = [
     cover: { image: "assets/dpv.webp", alt: "Capa do livro O Código DPV, de Leonardo Santos", kicker: "LIVRO DE MARKETING", line: "Código DPV", caption: "Descoberta, pesquisa e venda" },
   },
   {
-    id: "nautubone", category: "vendas", sector: "Internacional · Páginas localizadas",
+    id: "nautubone", visible: true, category: "vendas", sector: "Internacional · Páginas localizadas",
     title: "Nautubone", domain: "nautubone.me", url: "https://nautubone.me/",
     summary: "Páginas comerciais adaptadas a diferentes idiomas, moedas e mercados.",
     objective: "Direcionar visitantes de mercados diferentes para a oferta correspondente ao seu país.",
@@ -62,7 +72,7 @@ const projectData = [
     cover: { image: "assets/nautubone.webp", alt: "Embalagem exibida no site Nautubone", kicker: "EXPERIÊNCIA MULTIMERCADO", line: "Nautubone", caption: "País, idioma e moeda" },
   },
   {
-    id: "varixly", category: "vendas", sector: "Internacional · Página localizada",
+    id: "varixly", visible: true, category: "vendas", sector: "Internacional · Página localizada",
     title: "Varixly", domain: "varixly.com", url: "https://varixly.com/",
     summary: "Experiência de venda adaptada ao idioma e à moeda do público.",
     objective: "Apresentar o produto e as condições de pedido a visitantes na Tailândia.",
@@ -74,7 +84,7 @@ const projectData = [
 // Sistemas particulares: as fichas demonstram a implementação, sem links de acesso.
 projectData.push(
   {
-    id: "garimpbot", category: "ia", categories: ["ia", "automacao"], sector: "IA aplicada · Curadoria e publicação",
+    id: "garimpbot", visible: true, category: "ia", categories: ["ia", "automacao"], sector: "IA aplicada · Curadoria e publicação",
     title: "GarimpBot", domain: "Curadoria → IA → WhatsApp", maturity: "Solução demonstrável", private: true,
     summary: "Produtos verificados, headlines criadas e avaliadas por IA e publicações no WhatsApp.",
     objective: "Reduzir a rotina manual de selecionar ofertas da Amazon Brasil e preparar conteúdo comercial para um canal de afiliados.",
@@ -91,7 +101,7 @@ projectData.push(
     cover: {image: "assets/garimpbot-fone.webp", alt: "Exemplo de publicação comercial do GarimpBot no WhatsApp", kicker: "CURADORIA + IA GENERATIVA", line: "Do produto à publicação.", caption: "Geração · Validação · Distribuição"}
   },
   {
-    id: "argosbase", category: "ia", categories: ["ia", "automacao"], sector: "Inteligência de mercado · Relatórios",
+    id: "argosbase", visible: true, category: "ia", categories: ["ia", "automacao"], sector: "Inteligência de mercado · Relatórios",
     title: "Argos.base", domain: "Dados → Análise → Telegram", maturity: "Solução demonstrável", private: true,
     summary: "Indicadores de mercado transformados em análises e relatórios recorrentes no Telegram.",
     objective: "Acompanhar sinais de interesse de busca e entregar uma leitura gerencial recorrente, com histórico e evidências.",
@@ -108,7 +118,7 @@ projectData.push(
     cover: {image: "assets/argos-identidade.webp", alt: "Identidade da solução Argos.base", kicker: "INTELIGÊNCIA DE MERCADO", line: "Dados que viram leitura.", caption: "Histórico · IA · Relatórios"}
   },
   {
-    id: "adcombo", category: "automacao", sector: "Operação comercial · Integrações",
+    id: "adcombo", visible: true, category: "automacao", sector: "Operação comercial · Integrações",
     title: "AdCombo Sales Bot", domain: "Pedido → Status → Telegram", maturity: "Funcionalidades implementadas", private: true,
     summary: "Pedidos, mudanças de status e relatórios comerciais conectados ao Telegram.",
     objective: "Centralizar o acompanhamento de pedidos recebidos por landing pages e avisar quando uma venda é aprovada.",
@@ -118,7 +128,7 @@ projectData.push(
     cover: {kicker: "VENDAS + AUTOMAÇÃO", line: "Acompanhar sem consultar toda hora.", caption: "Pedidos · Status · Relatórios"}
   },
   {
-    id: "ideiabase", category: "plataforma", sector: "Infraestrutura de dados · APIs",
+    id: "ideiabase", visible: true, category: "plataforma", sector: "Infraestrutura de dados · APIs",
     title: "IDEIABASE Data Gateway", domain: "Fontes → Dados → API", maturity: "Núcleo implementado e validado", private: true,
     summary: "Uma camada de dados com origem, histórico e atualização rastreáveis.",
     objective: "Reunir e normalizar informações operacionais para consulta por aplicações e ferramentas de análise.",
@@ -128,7 +138,7 @@ projectData.push(
     cover: {kicker: "DADOS COM PROCEDÊNCIA", line: "Uma base para conectar decisões.", caption: "Integração · Origem · Atualização"}
   },
   {
-    id: "gatc", category: "ia", categories: ["ia", "automacao"], sector: "Análise publicitária · Engenharia de dados",
+    id: "gatc", visible: true, category: "ia", categories: ["ia", "automacao"], sector: "Análise publicitária · Engenharia de dados",
     title: "GATC Intelligence", domain: "Criativos → Análise → PDF", maturity: "Em validação progressiva", private: true,
     summary: "Organização e análise de informações publicitárias, com relatórios em PDF.",
     objective: "Transformar informações públicas do Google Ads Transparency Center em uma base organizada para análise.",
@@ -138,7 +148,7 @@ projectData.push(
     cover: {kicker: "ANÁLISE PUBLICITÁRIA", line: "Informação organizada para investigar.", caption: "Coleta · Classificação · Relatório"}
   },
   {
-    id: "argosplatform", category: "plataforma", sector: "Plataforma · Em desenvolvimento",
+    id: "argosplatform", visible: true, category: "plataforma", sector: "Plataforma · Em desenvolvimento",
     title: "Argos Platform", domain: "Núcleo → Gateway → Interface", maturity: "Em desenvolvimento", private: true,
     summary: "Evolução da inteligência de mercado para uma plataforma multiusuário.",
     objective: "Permitir que diferentes usuários organizem suas fontes e acompanhem análises em uma plataforma própria.",

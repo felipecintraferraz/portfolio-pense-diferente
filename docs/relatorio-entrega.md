@@ -2,6 +2,10 @@
 
 O site foi atualizado e publicado em **https://pensediferente.tec.br/**. A pendência de SMTP foi resolvida em 2026-11-05: o formulário está ativo e o recebimento real na caixa institucional foi comprovado, inclusive sem duplicidade no reenvio. Todo o trabalho ocorreu no contexto principal, sem agentes auxiliares.
 
+## Atualização posterior: tema preto e Turnstile
+
+O arquivo dotenv fornecido foi integrado de forma privada ao Turnstile. O tema de todas as seções foi alterado para preto, conforme solicitação posterior, com contraste revisado. O formulário foi novamente testado com desafio real e recebimento comprovado na caixa institucional. Detalhes e evidências atuais: [turnstile-e-tema-preto.md](turnstile-e-tema-preto.md).
+
 ## 1. Alterações realizadas
 
 Identidade visual aprovada preservada, navegação desktop à esquerda após a marca, CTA à direita, menu móvel, animações e rodapé com direitos reservados sem `Ltda.`. Capa continua priorizando sites para pequenos negócios. Os oito projetos web foram preservados, com comunicação setorial ampliada; Linave usa exatamente “Presença digital para médicos e profissionais da saúde.”

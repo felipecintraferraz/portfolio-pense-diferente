@@ -5,7 +5,7 @@
   <title>Privacidade — Pense Diferente</title>
   <meta name="description" content="Como a Pense Diferente trata os dados enviados em solicitações comerciais e protege o formulário de contato.">
   <meta name="robots" content="index,follow"><link rel="canonical" href="https://pensediferente.tec.br/privacidade.html">
-  <meta name="theme-color" content="#10110f"><link rel="icon" type="image/svg+xml" href="assets/marca.svg"><link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#10110f"><link rel="icon" type="image/svg+xml" href="assets/marca.svg"><link rel="stylesheet" href="styles.css?v=20261105-turnstile">
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -22,11 +22,12 @@
     <p>Quando o envio está disponível, o servidor valida os campos e encaminha a mensagem ao e-mail institucional por SMTP autenticado e conexão criptografada. A confirmação na tela indica aceitação pelo serviço de e-mail, não comprova leitura ou chegada à caixa de entrada.</p>
     <p>A hospedagem e o provedor de e-mail participam desse processamento. O conteúdo não é enviado a modelos de inteligência artificial nem usado para treinamento pela aplicação. Não comercializamos seus dados.</p>
     <h2>Registros e retenção</h2>
-    <p>O conteúdo do formulário não é salvo em banco no site. A proteção antispam armazena uma impressão criptográfica do IP por até uma hora e identificadores, impressões criptográficas e estado de envio por até 24 horas. Esses registros são removidos durante solicitações posteriores. Em períodos sem novos envios, a limpeza ocorre na próxima solicitação. Eles não contêm o texto da mensagem.</p>
+    <p>O conteúdo do formulário não é salvo em banco no site. A proteção antispam armazena uma impressão criptográfica do IP por até uma hora e identificadores, impressões criptográficas do conteúdo e dos tokens de segurança e estado de envio por até 24 horas. Esses registros são removidos durante solicitações posteriores. Em períodos sem novos envios, a limpeza ocorre na próxima solicitação. Eles não contêm o texto da mensagem.</p>
     <p>Solicitações enviadas ficam no e-mail institucional para atendimento e eventual acompanhamento da proposta. A retenção depende da continuidade do contato e de obrigações aplicáveis. Você pode solicitar avaliação de exclusão a qualquer momento; não é prometido um prazo automático de eliminação que o sistema não execute.</p>
     <p>A infraestrutura de hospedagem pode manter registros técnicos de acesso e segurança segundo suas configurações. A aplicação registra categorias de falha sem incluir o conteúdo dos campos nem credenciais.</p>
     <h2>Cookies e serviços externos</h2>
     <p>O site não instala ferramentas de publicidade ou analytics. Ao se aproximar do formulário, quando o envio está configurado, um cookie de sessão essencial e temporário protege a solicitação contra uso indevido. Ele é restrito ao site, não é acessível por JavaScript e é transmitido por HTTPS em produção. A infraestrutura de proteção da hospedagem também pode usar cookies técnicos.</p>
+    <p>O formulário utiliza Cloudflare Turnstile para reduzir envios automatizados. A verificação é carregada quando você se aproxima do formulário e pode processar IP, características técnicas do navegador e um token de segurança. O servidor envia esse token à Cloudflare para validação; não envia nome, e-mail, telefone nem descrição do projeto a esse serviço. A verificação pode exigir interação e, se falhar, os campos preenchidos são preservados. Consulte também a <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">política de privacidade da Cloudflare</a>.</p>
     <p>Fontes e imagens são servidas localmente. Links para os sites do portfólio levam a ambientes independentes, com suas próprias práticas de privacidade. Os sistemas particulares são demonstrados por capturas locais, sem acesso aos canais privados.</p>
     <h2>Seus direitos e contato</h2>
     <p>Você pode solicitar informações sobre seus dados, acesso, correção e exclusão, observadas as hipóteses de conservação aplicáveis. Escreva para <a href="mailto:contato@pensediferente.tec.br">contato@pensediferente.tec.br</a>. Podemos pedir informações mínimas para verificar a titularidade com segurança.</p>

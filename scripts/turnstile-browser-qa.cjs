@@ -1,0 +1,40 @@
+// Isolated browser tests: synthetic provider/API only; never sends an external email.
+const fs=require('node:fs');const assert=require('node:assert/strict');
+const {chromium}=require(process.env.PD_PLAYWRIGHT_MODULE||'@playwright/test');
+const checks=[];const passed=name=>checks.push({name,passed:true});
+const stub=`window.__challengeCount=0;window.turnstile={render:(selector,options)=>{window.__securityOptions=options;document.querySelector(selector).innerHTML='<div style="width:150px;height:140px">Verificação de teste</div>';return 'test-widget'},remove:()=>{},reset:()=>{queueMicrotask(()=>window.__securityOptions.callback('fresh-token-'+(++window.__challengeCount)))}};`;
+(async()=>{
+ const browser=await chromium.connectOverCDP(process.env.PD_CDP_URL||'http://127.0.0.1:9239');
+ const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ const page=await context.newPage();await page.addInitScript(stub);
+ let mode='failure';const posts=[];
+ await page.route('**/api/contato.php',async route=>{
+  if(route.request().method()==='GET')return route.fulfill({status:200,json:{ok:true,token:'synthetic-csrf',turnstile:{enabled:true,siteKey:'synthetic-site-key',action:'contact'}}});
+  posts.push({headers:route.request().headers(),body:JSON.parse(route.request().postData())});
+  await new Promise(r=>setTimeout(r,120));
+  return route.fulfill({status:mode==='failure'?503:200,json:{ok:mode==='success',message:mode==='success'?'Envio de teste aceito.':'Falha temporária simulada.'}});
+ });
+ await page.goto('http://127.0.0.1:8081/',{waitUntil:'networkidle'});await page.locator('#brief-form').scrollIntoViewIfNeeded();await page.waitForFunction(()=>!!window.__securityOptions);
+ assert.ok(await page.locator('#brief-submit').isDisabled());passed('No submission before security validation');
+ await page.locator('#nome').fill('Pessoa de teste');await page.locator('#email').fill('pessoa@example.com');await page.locator('#interesse').selectOption({label:'Automação ou integração'});await page.locator('#mensagem').fill('Mensagem sintética para verificar segurança e retentativas.');
+ await page.evaluate(()=>window.__securityOptions.callback('initial-token'));
+ assert.ok(await page.locator('#brief-submit').isEnabled());passed('Challenge enables valid form');
+ await page.locator('#brief-submit').click();await page.locator('#brief-status[data-state=error]').waitFor();await page.waitForFunction(()=>!document.querySelector('#brief-submit').disabled);
+ assert.equal(await page.locator('#nome').inputValue(),'Pessoa de teste');assert.ok((await page.locator('#mensagem').inputValue()).includes('sintética'));passed('SMTP/provider failure preserves all fields');
+ mode='success';await page.locator('#brief-submit').click();await page.locator('#brief-status[data-state=success]').waitFor();await page.waitForFunction(()=>!document.querySelector('#brief-submit').disabled);
+ assert.equal(posts[0].headers['x-request-id'],posts[1].headers['x-request-id']);assert.notEqual(posts[0].body.turnstileToken,posts[1].body.turnstileToken);passed('New challenge retains the commercial idempotency UUID');
+ assert.equal(await page.locator('#nome').inputValue(),'');passed('Reset fields only after success');
+ await page.evaluate(()=>window.__securityOptions['expired-callback']());assert.ok(await page.locator('#brief-submit').isDisabled());assert.ok(await page.locator('#security-retry').isVisible());passed('Expired token disables send with accessible retry');
+ await page.locator('#security-retry').click();await page.waitForFunction(()=>!!window.__securityOptions);await page.evaluate(()=>window.__securityOptions.callback('recovered-token'));assert.ok(await page.locator('#brief-submit').isEnabled());passed('Manual retry restores security');
+ await page.evaluate(()=>window.__securityOptions['error-callback']('synthetic'));assert.ok(await page.locator('#brief-submit').isDisabled());passed('Provider client error never bypasses verification');
+ await page.evaluate(()=>window.__securityOptions.callback('third-token'));
+ await page.locator('#nome').fill('Teste de clique');await page.locator('#email').fill('teste@example.com');await page.locator('#interesse').selectOption({label:'Site profissional'});await page.locator('#mensagem').fill('Mensagem para verificação de múltiplos cliques.');
+ const before=posts.length;await page.locator('#brief-submit').evaluate(e=>{e.click();e.click();e.click()});await page.locator('#brief-status[data-state=success]').waitFor();assert.equal(posts.length,before+1);passed('Repeated clicks produce one POST');
+ for(const width of [320,375,390,768,1024,1440,1920]){await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}passed('All seven required widths remain free of overflow');
+ const blocked=await context.newPage();await blocked.route('**/api/contato.php',route=>route.fulfill({status:200,json:{ok:true,token:'synthetic-csrf',turnstile:{enabled:true,siteKey:'synthetic-site-key',action:'contact'}}}));await blocked.addInitScript(()=>{delete window.turnstile;});
+ await blocked.route('https://challenges.cloudflare.com/**',route=>route.abort('failed'));
+ await blocked.goto('http://127.0.0.1:8081/',{waitUntil:'networkidle'});await blocked.locator('#brief-form').scrollIntoViewIfNeeded();await blocked.locator('#security-retry').waitFor();assert.ok(await blocked.locator('#brief-submit').isDisabled());passed('Blocked script fails closed and offers retry');
+ await blocked.unroute('https://challenges.cloudflare.com/**');await blocked.route('https://challenges.cloudflare.com/**',route=>route.fulfill({contentType:'application/javascript',body:stub+"queueMicrotask(()=>{});"}));
+ await blocked.locator('#security-retry').click();await blocked.waitForFunction(()=>!!window.__securityOptions);await blocked.evaluate(()=>window.__securityOptions.callback('restored-after-network-error'));assert.ok(await blocked.locator('#brief-submit').isEnabled());passed('Script loader recovers after a network error');
+ const report={at:new Date().toISOString(),externalEmails:0,mode:'Synthetic provider and endpoint in isolated browser context',checks};fs.mkdirSync('revisao/turnstile',{recursive:true});fs.writeFileSync('revisao/turnstile/browser-isolated.json',JSON.stringify(report,null,2));console.log(JSON.stringify({checks:checks.length,result:'passed',externalEmails:0}));await context.close();await browser.close();
+})().catch(e=>{console.error(e.stack);process.exit(1)});

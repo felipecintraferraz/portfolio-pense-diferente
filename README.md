@@ -2,7 +2,7 @@
 
 **Formulário ativo em produção:** envio SMTP e recebimento em `contato@pensediferente.tec.br` confirmados em 2026-11-05, com teste de duplicidade aprovado. Evidência: [formulario-producao.json](revisao/expansao/formulario-producao.json).
 
-HTML, CSS, JavaScript e um endpoint PHP com SMTP autenticado. A identidade aprovada foi preservada: Manrope/Space Grotesk locais, papel e verde-lima, capa animada, navegação desktop após a marca à esquerda, CTA à direita e menu móvel. Não existe build do frontend.
+HTML, CSS, JavaScript e um endpoint PHP com SMTP autenticado. A identidade usa Manrope/Space Grotesk locais, fundos pretos com acentos verde-lima, capa animada, navegação desktop após a marca à esquerda, CTA à direita e menu móvel. Não existe build do frontend.
 
 ## Desenvolvimento
 
@@ -18,7 +18,7 @@ Acesse `http://127.0.0.1:8081`. Python `http.server` também serve a parte visua
 | `dist/styles.css` | Design system aprovado, capas, evidências e responsividade |
 | `dist/projetos.js` | Oito projetos web e seis sistemas, estágio, capacidades e limites |
 | `dist/site.js` | Filtros, fichas, galerias, menu e envio assíncrono do formulário |
-| `dist/api/contato.php`, `contact-app.php` | Validação, sessão/CSRF, antispam, idempotência e PHPMailer |
+| `dist/api/contato.php`, `contact-app.php`, `turnstile.php` | Validação, sessão/CSRF, Turnstile, limites, idempotência e PHPMailer |
 | `server/composer.json`, `composer.lock` | Dependência SMTP fixa; vendor instalado fora da pasta pública |
 | `server/contact-config.example.php` | Exemplo sem segredos, para configurar somente fora da raiz pública |
 | `.htaccess` | Roteamento na raiz da implantação Git existente, HTTPS e proteção de metadados |
@@ -28,7 +28,7 @@ Acesse `http://127.0.0.1:8081`. Python `http.server` também serve a parte visua
 
 ## Conteúdo e maturidade
 
-Os oito projetos web permanecem. Linave apresenta a competência em saúde de forma ampla, mantendo a descrição factual da especialidade na ficha. Filtros incluem sites, páginas de venda, plataformas/sistemas, automações e IA. O portfólio começa com quatro sites e permite abrir os 14 projetos.
+Os oito projetos web permanecem cadastrados; a Rota do Faturamento está temporariamente oculta. Linave apresenta a competência em saúde de forma ampla, mantendo a descrição factual da especialidade na ficha. Filtros incluem sites, páginas de venda, plataformas/sistemas, automações e IA. O portfólio começa com quatro sites e permite abrir os 13 projetos visíveis, entre 14 cadastrados.
 
 GarimpBot e Argos.base possuem demonstrações próprias e as quatro capturas reais fornecidas pelo proprietário. As imagens podem ser ampliadas, inclusive dentro das fichas. Não há links para os sistemas ou canais particulares: a ausência de acesso público é explicada na página e nas fichas.
 
@@ -43,6 +43,16 @@ A geração atual do GarimpBot permite **até três** candidatas, confirmadas no
 
 Não há estatísticas de faturamento, conversão, depoimentos fictícios, número de WhatsApp inventado nem razão social presumida. O rodapé usa “© 2026 Pense Diferente. Todos os direitos reservados.”
 
+## Ocultar e reativar projetos
+
+Cada registro de `dist/projetos.js` tem a flag `visible`. Use `visible: false` para ocultar e `visible: true` para reativar. O projeto, seus textos, imagens e endereço permanecem no repositório. Registros futuros sem a flag são visíveis por padrão.
+
+A Rota do Faturamento (`id: "rota"`) está com `visible: false`. Para reativar, basta mudar essa flag para `true` e publicar. O mesmo controle se aplica a todos os projetos existentes e futuros. Filtros, contadores, expansão e abertura de fichas consideram somente os registros visíveis.
+
+Destaques editoriais também respeitam a flag. Ao criar um destaque em HTML, marque seu contêiner com `data-project-feature="id-do-projeto"` e `hidden`; o JavaScript exibe o bloco apenas quando esse projeto estiver visível. Sem JavaScript, o site oferece o canal institucional sem uma lista paralela de projetos que poderia expor entradas ocultas.
+
+É um controle editorial de exibição, não uma restrição de acesso aos dados no arquivo JavaScript. Após alterar a flag, faça commit e publique a versão atualizada.
+
 ## Formulário
 
 Nome, e-mail, telefone opcional, serviço e descrição. `GET /api/contato.php` inicia uma sessão protegida e fornece token CSRF somente quando o SMTP está configurado. `POST` valida JSON, origem, campos e identificador; envia por SMTP com TLS, remetente autorizado e `Reply-To` do interessado. O destino é fixo: `contato@pensediferente.tec.br`.
@@ -51,11 +61,22 @@ PHPMailer 7.1.1 é instalado pelo Composer. Credenciais, biblioteca e SQLite de 
 
 Veja [docs/contato-e-operacao.md](docs/contato-e-operacao.md). O provedor do domínio é **Purelymail**, confirmado por DNS; não usar credenciais presumidas da Hostinger. Nunca commitar `.private`, `.env`, vendor, tokens ou backups.
 
+## Turnstile e configuração privada
+
+O arquivo `env` fornecido foi movido para `.private/turnstile.env`, com permissão 0600. Ele contém `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`, fica fora do Git e é instalado fora de `public_html`. O exemplo versionado sem valores é `server/turnstile.env.example`. Nunca envie o arquivo real para uma pasta pública.
+
+O widget carrega quando o visitante se aproxima do contato. A interface trata expiração e falha de carregamento com retentativa e preservação de campos. Em produção, o servidor exige verificação do token pela Cloudflare, do domínio e da ação `contact` antes do SMTP. Erros do provedor não liberam envio. Uma nova verificação preserva o identificador da solicitação comercial; reenvios já confirmados não exigem consumir o token outra vez nem duplicam e-mail.
+
+Todas as seções, cards e fichas usam fundos pretos; as capturas reais continuam como evidência do conteúdo dos sistemas.
+
+Relatório da integração e do tema preto: [docs/turnstile-e-tema-preto.md](docs/turnstile-e-tema-preto.md).
+
 ## Testes e publicação
 
 ```sh
 composer install --working-dir=server --no-dev --prefer-dist
 python3 tests/contact_integration.py
+php tests/turnstile.php
 # Playwright deve estar instalado fora do frontend:
 PD_PLAYWRIGHT_MODULE=/caminho/@playwright/test node scripts/browser-qa.cjs
 ```

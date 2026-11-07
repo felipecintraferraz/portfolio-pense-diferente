@@ -1,0 +1,72 @@
+{
+  "at": "2026-11-06T02:08:23.087Z",
+  "base": "https://pensediferente.tec.br",
+  "checks": [
+    {
+      "name": "All 14 records preserved, visibility flags present, only Rota hidden",
+      "passed": true
+    },
+    {
+      "name": "Initial count excludes hidden project",
+      "passed": true
+    },
+    {
+      "name": "Expansion excludes hidden card and keeps remaining 13 projects",
+      "passed": true
+    },
+    {
+      "name": "Category and public links exclude Rota",
+      "passed": true
+    },
+    {
+      "name": "Reactivation restores the original card, content and URL",
+      "passed": true
+    },
+    {
+      "name": "Hiding an open project closes its case",
+      "passed": true
+    },
+    {
+      "name": "Stale hidden-project triggers cannot open a case",
+      "passed": true
+    },
+    {
+      "name": "Featured project uses the same visibility flag as the catalog",
+      "passed": true
+    },
+    {
+      "name": "No empty featured section or navigation target when both featured cases are hidden",
+      "passed": true
+    },
+    {
+      "name": "Future entries without a flag remain visible by default",
+      "passed": true
+    },
+    {
+      "name": "Future entries can be hidden with the same flag",
+      "passed": true
+    },
+    {
+      "name": "Empty catalog has an accessible state, no expansion button and no mobile overflow",
+      "passed": true
+    },
+    {
+      "name": "Small catalogs have correct singular count and no empty expansion",
+      "passed": true
+    },
+    {
+      "name": "Restoring flags restores featured section and catalog",
+      "passed": true
+    },
+    {
+      "name": "Visibility changes preserve responsive layout",
+      "passed": true
+    },
+    {
+      "name": "No-JavaScript fallback never exposes a hidden project",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "note": "Temporary flags and the future fixture exist only in the isolated browser context. No SMTP email sent."
+}

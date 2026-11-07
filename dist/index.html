@@ -21,9 +21,9 @@
   <meta name="theme-color" content="#10110f">
   <title>Pense Diferente — Sites, automações e IA aplicada</title>
   <link rel="icon" type="image/svg+xml" href="assets/marca.svg">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="projetos.js"></script>
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261105-turnstile">
+  <script defer src="projetos.js?v=visibility-2"></script>
+  <script defer src="site.js?v=visibility-1"></script>
 </head>
 <body id="topo">
   <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -45,7 +45,7 @@
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg><use href="#i-menu"/></svg></button>
       <nav id="menu" class="site-nav" aria-label="Principal">
-        <a href="#projetos">Projetos</a><a href="#automacoes">Automações</a><a href="#servicos">Serviços</a><a href="#sobre">Quem somos</a>
+        <a href="#projetos">Projetos</a><a href="#automacoes" hidden>Automações</a><a href="#servicos">Serviços</a><a href="#sobre">Quem somos</a>
       </nav>
       <a class="button button-header" href="#contato">Falar de um projeto <svg><use href="#i-up"/></svg></a>
     </div>
@@ -120,20 +120,21 @@
           <p class="project-count" id="project-count" aria-live="polite"></p>
         </div>
         <div class="project-grid" id="project-grid"></div>
+        <p class="card-summary" id="project-empty" hidden>Nenhum projeto disponível nesta categoria. Experimente outro filtro.</p>
         <div class="show-more-wrap"><button type="button" class="button button-outline" id="show-more">Ver todos os projetos <svg><use href="#i-down"/></svg></button></div>
-        <noscript><p>Projetos disponíveis diretamente nos links: <a href="https://linavevieira.med.br">Linave Vieira</a>, <a href="https://nagomi.net.br">Nagomi</a>, <a href="https://autokarjf.com.br">AutoKar</a>, <a href="https://clubedosmagnatas.com.br">Clube dos Magnatas</a>, <a href="https://lsmarketingdigital.com.br/rota-do-faturamento/">Rota do Faturamento</a>, <a href="https://codigo-dpv.lsmarketingdigital.com.br/">Código DPV</a>, <a href="https://nautubone.me">Nautubone</a> e <a href="https://varixly.com">Varixly</a>.</p></noscript>
+        <noscript><p>Ative o JavaScript para explorar os projetos disponíveis no catálogo. Você também pode solicitar exemplos pelo <a href="mailto:contato@pensediferente.tec.br">e-mail institucional</a>.</p></noscript>
       </div>
     </section>
 
-    <section id="automacoes" class="section automation" aria-labelledby="automation-title">
+    <section id="automacoes" class="section automation" aria-labelledby="automation-title" hidden>
       <div class="shell">
         <p class="eyebrow section-label"><span>02</span> / AUTOMAÇÕES &amp; IA APLICADA</p>
         <div class="section-intro">
           <h2 id="automation-title">Menos repetição.<br>Mais possibilidade<span>.</span></h2>
-          <p>Coletar, conferir, interpretar e entregar. Dois projetos particulares mostram como conectamos essas etapas na prática.</p>
+          <p>Coletar, conferir, interpretar e entregar. Projetos particulares mostram como conectamos essas etapas na prática.</p>
         </div>
         <p class="private-notice">Projetos particulares, sem acesso público. As capturas demonstram os sistemas reais; você pode ampliá-las para ver os detalhes.</p>
-        <article class="feature-case garimp-feature" aria-labelledby="garimp-title">
+        <article class="feature-case garimp-feature" data-project-feature="garimpbot" aria-labelledby="garimp-title" hidden>
           <div class="feature-heading">
             <div><p class="eyebrow">CURADORIA + CONTEÚDO COMERCIAL</p><h3 id="garimp-title">GarimpBot<span>.</span></h3></div>
             <span class="maturity">Solução demonstrável</span>
@@ -164,7 +165,7 @@
           </div>
           <p class="application-note"><strong>Possibilidades para outros negócios:</strong> curadoria de catálogos, produção de conteúdo comercial, operação de afiliados e integração entre sistemas e canais, com validações de qualidade.</p>
         </article>
-        <article class="feature-case argos-feature" aria-labelledby="argos-title">
+        <article class="feature-case argos-feature" data-project-feature="argosbase" aria-labelledby="argos-title" hidden>
           <div class="feature-heading">
             <div><p class="eyebrow">MONITORAMENTO + INTELIGÊNCIA DE MERCADO</p><h3 id="argos-title">Argos.base<span>.</span></h3></div>
             <span class="maturity">Solução demonstrável</span>
@@ -286,6 +287,12 @@
             <label for="mensagem">O que você quer resolver?</label>
             <textarea id="mensagem" name="mensagem" rows="4" minlength="10" maxlength="3000" required placeholder="Conte sobre seu negócio e o que precisa construir ou melhorar."></textarea>
             <div class="honeypot" aria-hidden="true"><label for="website">Deixe este campo vazio</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+            <div class="contact-security" id="contact-security" hidden>
+              <p class="security-label">Verificação de segurança</p>
+              <div id="turnstile-widget"></div>
+              <p class="form-note" id="security-status" role="status" aria-live="polite"></p>
+              <button type="button" class="text-link light security-retry" id="security-retry" hidden>Tentar verificação novamente</button>
+            </div>
             <p class="form-note">Usaremos seus dados para responder à solicitação. <a href="privacidade.html">Leia a política de privacidade.</a></p>
             <button class="button button-lime" type="submit" id="brief-submit" disabled>Enviar solicitação <svg><use href="#i-up"/></svg></button>
             <p class="form-note" id="form-note">Se preferir, escreva diretamente para <a href="mailto:contato@pensediferente.tec.br">nosso e-mail</a>.</p>

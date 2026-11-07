@@ -1,6 +1,7 @@
 {
   "base": "https://pensediferente.tec.br",
-  "at": "2026-11-05T09:18:59.463Z",
+  "securityProvider": "Synthetic widget in isolated browser; no external email sent",
+  "at": "2026-11-06T01:12:04.293Z",
   "checks": [
     {
       "name": "Four web projects initially",
@@ -285,8 +286,9 @@
     },
     {
       "name": "Actual form configuration state",
-      "disabled": true,
-      "note": "O envio pelo formulário está temporariamente indisponível. Fale conosco pelo e-mail exibido ao lado; os campos continuam disponíveis para preparar sua solicitação.",
+      "disabled": false,
+      "note": "Sua solicitação será enviada ao e-mail institucional. Você verá a confirmação após a aceitação pelo serviço de e-mail.",
+      "securityStatus": "Verificação concluída. Você pode enviar sua solicitação.",
       "passed": true
     },
     {
@@ -304,8 +306,9 @@
   ],
   "errors": [],
   "resources": [],
+  "providerDiagnostics": [],
   "labMetrics": {
-    "cls": 0,
-    "lcp": 2396
+    "cls": 0.022841574294527673,
+    "lcp": 2032
   }
 }

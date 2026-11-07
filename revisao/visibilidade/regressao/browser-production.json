@@ -1,0 +1,310 @@
+{
+  "base": "https://pensediferente.tec.br",
+  "securityProvider": "Synthetic widget in isolated browser; no external email sent",
+  "at": "2026-11-06T02:04:36.432Z",
+  "checks": [
+    {
+      "name": "Visible first-page projects",
+      "passed": true
+    },
+    {
+      "name": "Expansion matches visible catalog",
+      "passed": true
+    },
+    {
+      "name": "Responsive layout 320",
+      "viewport": 320,
+      "content": 305,
+      "brand": {
+        "x": 14,
+        "right": 183.765625,
+        "width": 169.765625
+      },
+      "nav": {
+        "x": 0,
+        "right": 0,
+        "width": 0
+      },
+      "cta": {
+        "x": 0,
+        "right": 0,
+        "width": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "Responsive layout 375",
+      "viewport": 375,
+      "content": 360,
+      "brand": {
+        "x": 18,
+        "right": 187.765625,
+        "width": 169.765625
+      },
+      "nav": {
+        "x": 0,
+        "right": 0,
+        "width": 0
+      },
+      "cta": {
+        "x": 0,
+        "right": 0,
+        "width": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "Responsive layout 390",
+      "viewport": 390,
+      "content": 375,
+      "brand": {
+        "x": 18,
+        "right": 187.765625,
+        "width": 169.765625
+      },
+      "nav": {
+        "x": 0,
+        "right": 0,
+        "width": 0
+      },
+      "cta": {
+        "x": 0,
+        "right": 0,
+        "width": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "Responsive layout 768",
+      "viewport": 768,
+      "content": 753,
+      "brand": {
+        "x": 24,
+        "right": 195.765625,
+        "width": 171.765625
+      },
+      "nav": {
+        "x": 213.765625,
+        "right": 480.09375,
+        "width": 266.328125
+      },
+      "cta": {
+        "x": 573.90625,
+        "right": 729,
+        "width": 155.09375
+      },
+      "passed": true
+    },
+    {
+      "name": "Responsive layout 1024",
+      "viewport": 1024,
+      "content": 1009,
+      "brand": {
+        "x": 35,
+        "right": 233.203125,
+        "width": 198.203125
+      },
+      "nav": {
+        "x": 261.203125,
+        "right": 598.828125,
+        "width": 337.625
+      },
+      "cta": {
+        "x": 782.15625,
+        "right": 974,
+        "width": 191.84375
+      },
+      "passed": true
+    },
+    {
+      "name": "Responsive layout 1440",
+      "viewport": 1440,
+      "content": 1425,
+      "brand": {
+        "x": 104.5,
+        "right": 302.703125,
+        "width": 198.203125
+      },
+      "nav": {
+        "x": 330.703125,
+        "right": 668.328125,
+        "width": 337.625
+      },
+      "cta": {
+        "x": 1128.65625,
+        "right": 1320.5,
+        "width": 191.84375
+      },
+      "passed": true
+    },
+    {
+      "name": "Responsive layout 1920",
+      "viewport": 1920,
+      "content": 1905,
+      "brand": {
+        "x": 344.5,
+        "right": 542.703125,
+        "width": 198.203125
+      },
+      "nav": {
+        "x": 570.703125,
+        "right": 908.328125,
+        "width": 337.625
+      },
+      "cta": {
+        "x": 1368.65625,
+        "right": 1560.5,
+        "width": 191.84375
+      },
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: Linave Vieira",
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: Nagomi",
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: AutoKar",
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: Clube dos Magnatas",
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: Código DPV",
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: Nautubone",
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: Varixly",
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: GarimpBot",
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: Argos.base",
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: AdCombo Sales Bot",
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: IDEIABASE Data Gateway",
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: GATC Intelligence",
+      "passed": true
+    },
+    {
+      "name": "Case, keyboard and external access: Argos Platform",
+      "passed": true
+    },
+    {
+      "name": "Filter institucional",
+      "count": 2,
+      "passed": true
+    },
+    {
+      "name": "Filter vendas",
+      "count": 3,
+      "passed": true
+    },
+    {
+      "name": "Filter plataforma",
+      "count": 4,
+      "passed": true
+    },
+    {
+      "name": "Filter automacao",
+      "count": 4,
+      "passed": true
+    },
+    {
+      "name": "Filter ia",
+      "count": 3,
+      "passed": true
+    },
+    {
+      "name": "Filter todos",
+      "count": 13,
+      "passed": true
+    },
+    {
+      "name": "Image enlargement garimpbot-fone",
+      "passed": true
+    },
+    {
+      "name": "Image enlargement garimpbot-relogio",
+      "passed": true
+    },
+    {
+      "name": "Image enlargement argos-relatorio",
+      "passed": true
+    },
+    {
+      "name": "Image enlargement argos-identidade",
+      "passed": true
+    },
+    {
+      "name": "Nested dialogs",
+      "passed": true
+    },
+    {
+      "name": "Mobile menu link and Escape",
+      "passed": true
+    },
+    {
+      "name": "Service preselection",
+      "passed": true
+    },
+    {
+      "name": "Form required fields and optional phone",
+      "passed": true
+    },
+    {
+      "name": "Recoverable error preserves form",
+      "passed": true
+    },
+    {
+      "name": "Single request on repeated clicks and form reset only after success",
+      "passed": true
+    },
+    {
+      "name": "Actual form configuration state",
+      "disabled": false,
+      "note": "Sua solicitação será enviada ao e-mail institucional. Você verá a confirmação após a aceitação pelo serviço de e-mail.",
+      "securityStatus": "Verificação concluída. Você pode enviar sua solicitação.",
+      "passed": true
+    },
+    {
+      "name": "Editorial, metadata, footer and genuine contact channels",
+      "passed": true
+    },
+    {
+      "name": "Automated WCAG A/AA audit",
+      "passed": true
+    },
+    {
+      "name": "No critical JS errors or broken resources",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "resources": [],
+  "providerDiagnostics": [],
+  "labMetrics": {
+    "cls": 0.02632445971189626,
+    "lcp": 1816
+  }
+}

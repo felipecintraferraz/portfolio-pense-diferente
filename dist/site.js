@@ -15,7 +15,7 @@ let lastCaseTrigger = null;
 // The portfolio is editorial content from projetos.js. Visitor input is handled
 // separately and never inserted into HTML.
 function coverMarkup(project, lazy = true) {
-  const number = String(projectData.indexOf(project) + 1).padStart(2, "0");
+  const number = String(getVisibleProjects().indexOf(project) + 1).padStart(2, "0");
   const { cover } = project;
   if (project.private) {
     return `<span class="project-visual technical-visual visual-${project.id}">
@@ -44,10 +44,21 @@ function coverMarkup(project, lazy = true) {
   </span>`;
 }
 
+function syncProjectVisibility() {
+  for (const element of document.querySelectorAll("[data-project-feature]")) {
+    element.hidden = !isProjectVisible(projectData.find(project => project.id === element.dataset.projectFeature));
+  }
+  const hasFeaturedProjects = Array.from(document.querySelectorAll("[data-project-feature]")).some(element => !element.hidden);
+  document.getElementById("automacoes").hidden = !hasFeaturedProjects;
+  for (const link of document.querySelectorAll('.site-nav a[href="#automacoes"]')) link.hidden = !hasFeaturedProjects;
+  if (caseDialog.open && !isProjectVisible(projectData.find(project => project.id === caseDialog.dataset.project))) caseDialog.close();
+}
+
 function renderProjects(animate = false) {
+  const visibleProjects = getVisibleProjects();
   const matching = currentFilter === "todos"
-    ? projectData
-    : projectData.filter((project) => (project.categories || [project.category]).includes(currentFilter));
+    ? visibleProjects
+    : visibleProjects.filter((project) => (project.categories || [project.category]).includes(currentFilter));
   const shown = currentFilter === "todos" && !expanded ? matching.slice(0, firstPageSize) : matching;
 
   grid.innerHTML = shown.map((project, index) => `
@@ -63,9 +74,11 @@ function renderProjects(animate = false) {
     </article>`).join("");
   count.textContent = shown.length < matching.length
     ? `${shown.length} de ${matching.length} projetos`
-    : `${matching.length} projetos`;
-  showMore.innerHTML = `Ver os ${projectData.length} projetos ${icon("down")}`;
-  showMore.hidden = currentFilter !== "todos" || expanded;
+    : `${matching.length} ${matching.length === 1 ? "projeto" : "projetos"}`;
+  showMore.innerHTML = `Ver os ${matching.length} projetos ${icon("down")}`;
+  showMore.hidden = currentFilter !== "todos" || expanded || matching.length <= firstPageSize;
+  document.getElementById("project-empty").hidden = matching.length > 0;
+  syncProjectVisibility();
   for (const button of filterButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.filter === currentFilter));
   }
@@ -93,6 +106,8 @@ document.addEventListener("click", (event) => {
   const trigger = event.target.closest("button[data-project]");
   if (!trigger) return;
   const project = projectData.find(({ id }) => id === trigger.dataset.project);
+  if (!isProjectVisible(project)) return;
+  caseDialog.dataset.project = project.id;
   lastCaseTrigger = trigger;
 
   document.getElementById("case-cover").innerHTML = coverMarkup(project, false);
@@ -182,27 +197,113 @@ let sending = false;
 let contactToken = "";
 let requestId = "";
 let lastPayload = "";
+let contactReady = false;
+let securityRequired = false;
+let securityToken = "";
+let securityWidget = null;
+let securityScript = null;
+const securityBlock = document.getElementById("contact-security");
+const securityStatus = document.getElementById("security-status");
+const securityRetry = document.getElementById("security-retry");
+
+function updateSubmit() {
+  briefSubmit.disabled = sending || !contactReady || (securityRequired && !securityToken);
+  briefSubmit.innerHTML = sending ? "Enviando…" : `Enviar solicitação ${icon("up")}`;
+}
+
+function securityNotice(message, failed = false) {
+  securityStatus.textContent = message;
+  securityStatus.dataset.state = failed ? "error" : "pending";
+  securityRetry.hidden = !failed;
+}
+
+function loadSecurityScript() {
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  if (securityScript) return securityScript;
+  securityScript = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    const timer = setTimeout(() => { script.remove(); reject(new Error("security_timeout")); }, 15000);
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.onload = () => {
+      clearTimeout(timer);
+      if (window.turnstile) resolve(window.turnstile);
+      else reject(new Error("security_unavailable"));
+    };
+    script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error("security_unavailable")); };
+    document.head.append(script);
+  }).catch(error => { securityScript = null; throw error; });
+  return securityScript;
+}
 
 async function prepareContact() {
-  briefSubmit.disabled = true;
+  contactReady = false;
+  securityToken = "";
+  updateSubmit();
   try {
     const response = await fetch(form.action, {headers: {Accept: "application/json"}, credentials: "same-origin", cache: "no-store"});
     const data = await response.json();
-    if (!response.ok || !data.token) throw new Error(data.message || "Formulário indisponível no momento.");
+    if (!response.ok || !data.token) throw new Error("contact_unavailable");
     contactToken = data.token;
-    briefSubmit.disabled = false;
+    contactReady = true;
+    securityRequired = data.turnstile?.enabled === true;
+    securityBlock.hidden = !securityRequired;
     document.getElementById("form-note").textContent = "Sua solicitação será enviada ao e-mail institucional. Você verá a confirmação após a aceitação pelo serviço de e-mail.";
+    if (securityRequired) {
+      securityNotice("Preparando a verificação de segurança…");
+      const api = await loadSecurityScript();
+      if (securityWidget !== null) api.remove(securityWidget);
+      securityWidget = api.render("#turnstile-widget", {
+        sitekey: data.turnstile.siteKey, action: data.turnstile.action,
+        theme: "dark", size: "compact", language: "pt-br", "response-field": false,
+        callback: token => {
+          securityToken = token;
+          securityNotice("Verificação concluída. Você pode enviar sua solicitação.");
+          updateSubmit();
+        },
+        "expired-callback": () => {
+          securityToken = "";
+          securityNotice("A verificação expirou. Conclua novamente para enviar.", true);
+          updateSubmit();
+        },
+        "error-callback": () => {
+          securityToken = "";
+          securityNotice("Não foi possível verificar agora. Tente novamente ou use nosso e-mail.", true);
+          updateSubmit();
+          return true;
+        },
+        "timeout-callback": () => {
+          securityToken = "";
+          securityNotice("A verificação demorou. Tente novamente; seus dados continuam preenchidos.", true);
+          updateSubmit();
+        }
+      });
+    }
+    updateSubmit();
   } catch {
-    // The institutional mail link remains available even without SMTP configured.
-    document.getElementById("form-note").textContent = "O envio pelo formulário está temporariamente indisponível. Fale conosco pelo e-mail exibido ao lado; os campos continuam disponíveis para preparar sua solicitação.";
-    briefSubmit.textContent = "Envio indisponível no momento";
+    if (contactReady && securityRequired) {
+      securityNotice("A verificação não carregou. Tente novamente ou escreva para nosso e-mail.", true);
+    } else {
+      contactReady = false;
+      document.getElementById("form-note").textContent = "O envio pelo formulário está temporariamente indisponível. Fale conosco pelo e-mail exibido ao lado; seus dados continuam disponíveis.";
+      securityBlock.hidden = false;
+      securityNotice("Você pode tentar carregar o formulário novamente.", true);
+    }
+    updateSubmit();
   }
 }
+securityRetry.addEventListener("click", () => { if (!sending) prepareContact(); });
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (sending || !form.reportValidity() || !contactToken) return;
+  if (sending || !form.reportValidity() || !contactToken || !contactReady) return;
+  if (securityRequired && !securityToken) {
+    securityNotice("Conclua a verificação de segurança antes de enviar.", true);
+    updateSubmit();
+    return;
+  }
   const fields = Object.fromEntries(new FormData(form));
+  delete fields["cf-turnstile-response"];
   for (const key of Object.keys(fields)) fields[key] = fields[key].trim();
   if (fields.nome.length < 2 || fields.mensagem.length < 10) {
     briefStatus.textContent = "Informe seu nome e descreva o projeto com pelo menos 10 caracteres.";
@@ -215,14 +316,14 @@ form.addEventListener("submit", async (event) => {
     form.reportValidity();
     return;
   }
+  // Challenge renewal never changes the commercial request's idempotency key.
   const payload = JSON.stringify(fields);
   if (payload !== lastPayload) {
     requestId = crypto.randomUUID();
     lastPayload = payload;
   }
   sending = true;
-  briefSubmit.disabled = true;
-  briefSubmit.textContent = "Enviando…";
+  updateSubmit();
   briefStatus.textContent = "Processando sua solicitação…";
   briefStatus.dataset.state = "pending";
   const abort = new AbortController();
@@ -231,7 +332,7 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch(form.action, {
       method: "POST", credentials: "same-origin", signal: abort.signal,
       headers: {"Content-Type": "application/json", Accept: "application/json", "X-CSRF-Token": contactToken, "X-Request-ID": requestId},
-      body: payload
+      body: JSON.stringify({...fields, ...(securityRequired ? {turnstileToken: securityToken} : {})})
     });
     const data = await response.json();
     if (!response.ok || data.ok !== true) throw new Error(data.message || "Não foi possível enviar agora. Tente novamente ou use nosso e-mail.");
@@ -246,13 +347,17 @@ form.addEventListener("submit", async (event) => {
   } finally {
     clearTimeout(timeout);
     sending = false;
-    briefSubmit.disabled = false;
-    briefSubmit.innerHTML = `Enviar solicitação ${icon("up")}`;
+    if (securityRequired) {
+      securityToken = "";
+      securityNotice("Preparando uma nova verificação…");
+      try { window.turnstile.reset(securityWidget); }
+      catch { securityNotice("Tente a verificação novamente antes de reenviar.", true); }
+    }
+    updateSubmit();
     briefStatus.focus({preventScroll: true});
   }
 });
 document.getElementById("telefone").addEventListener("input", (event) => event.target.setCustomValidity(""));
-// Initialize only when the form approaches the viewport, without an early session cookie.
 if ("IntersectionObserver" in window) {
   const contactObserver = new IntersectionObserver((entries, observer) => {
     if (entries.some(entry => entry.isIntersecting)) {

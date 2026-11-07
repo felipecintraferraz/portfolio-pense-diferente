@@ -1,0 +1,215 @@
+{
+  "views": [
+    {
+      "width": 320,
+      "overflow": false,
+      "backgrounds": [
+        {
+          "id": "hero",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "projetos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "automacoes",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "servicos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "sobre",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "contato",
+          "color": "rgb(9, 9, 9)"
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "overflow": false,
+      "backgrounds": [
+        {
+          "id": "hero",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "projetos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "automacoes",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "servicos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "sobre",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "contato",
+          "color": "rgb(9, 9, 9)"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "backgrounds": [
+        {
+          "id": "hero",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "projetos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "automacoes",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "servicos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "sobre",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "contato",
+          "color": "rgb(9, 9, 9)"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "backgrounds": [
+        {
+          "id": "hero",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "projetos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "automacoes",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "servicos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "sobre",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "contato",
+          "color": "rgb(9, 9, 9)"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "backgrounds": [
+        {
+          "id": "hero",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "projetos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "automacoes",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "servicos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "sobre",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "contato",
+          "color": "rgb(9, 9, 9)"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "backgrounds": [
+        {
+          "id": "hero",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "projetos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "automacoes",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "servicos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "sobre",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "contato",
+          "color": "rgb(9, 9, 9)"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "overflow": false,
+      "backgrounds": [
+        {
+          "id": "hero",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "projetos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "automacoes",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "servicos",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "sobre",
+          "color": "rgb(9, 9, 9)"
+        },
+        {
+          "id": "contato",
+          "color": "rgb(9, 9, 9)"
+        }
+      ]
+    }
+  ],
+  "issues": []
+}
