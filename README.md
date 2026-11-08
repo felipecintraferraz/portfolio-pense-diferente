@@ -2,15 +2,29 @@
 
 **Formulário ativo em produção:** envio SMTP e recebimento em `contato@pensediferente.tec.br` confirmados em 2026-11-05, com teste de duplicidade aprovado. Evidência: [formulario-producao.json](revisao/expansao/formulario-producao.json).
 
-HTML, CSS, JavaScript e um endpoint PHP com SMTP autenticado. A identidade usa Manrope/Space Grotesk locais, fundos pretos com acentos verde-lima, capa animada, navegação desktop após a marca à esquerda, CTA à direita e menu móvel. Não existe build do frontend.
+HTML, CSS, JavaScript e um endpoint PHP com SMTP autenticado. A identidade usa Manrope/Space Grotesk locais, fundos pretos com acentos verde-lima, capa animada, navegação desktop após a marca à esquerda, CTA à direita e menu móvel. A geração estática usa Node sem dependências, apenas durante desenvolvimento/publicação; não há servidor Node em produção.
 
 ## Desenvolvimento
 
 ```sh
+node scripts/build-site.mjs
+python3 scripts/seo-check.py
 php -S 127.0.0.1:8081 -t dist
 ```
 
 Acesse `http://127.0.0.1:8081`. Python `http.server` também serve a parte visual, mas não executa o formulário. Sem configuração SMTP, o envio fica desabilitado com uma explicação e o e-mail institucional continua disponível.
+
+## Fonte e SEO
+
+Edite `site/home.html` para a home, `site/privacidade.html` para o texto da política, `site/content.mjs` para serviços, cases e guias e `scripts/build-site.mjs` para templates, metadados, sitemap e regras Apache. Os HTMLs de `dist/`, a cópia `404.html` da raiz, sitemap, robots e as duas `.htaccess` são gerados: regenere antes de publicar. O catálogo `dist/projetos.js`, CSS, assets, JavaScript e backend PHP continuam sendo fontes manuais. `site/generated.json` controla apenas as saídas geradas e suas datas editoriais. Não atualize datas artificialmente.
+
+As 25 páginas indexáveis incluem cinco serviços, 13 cases, dois guias e seus índices, além de home e privacidade. O índice de projetos funciona sem JavaScript. A home mantém filtros e modais com links reais para os cases. O deploy regenera e verifica os arquivos antes de enviar. Plano, matriz, mensuração e evidências: [docs/seo/plano-seo.md](docs/seo/plano-seo.md), [mapa-de-paginas.csv](docs/seo/mapa-de-paginas.csv), [medicao.md](docs/seo/medicao.md) e [validacao.md](docs/seo/validacao.md).
+
+O tracker próprio conta comportamento agregado sem cookies de analytics ou identificadores de visitantes. O painel `/metricas/` exige senha; configure com `php scripts/setup-metrics.php`. O acesso fica apenas em `.private/metricas-acesso.txt`; o deploy instala a configuração inicial fora da pasta pública e preserva credenciais existentes. Não publique esse arquivo. A política permite desativação e documenta retenção e limites de interpretação. Sucesso de contato é contado no backend após nova aceitação SMTP, sem armazenar os campos em métricas. Testes: `python3 tests/metrics_integration.py` e `scripts/metrics-browser-qa.cjs` com API interceptada.
+
+A hospedagem mantém o certificado ativo; o HTTPS é forçado pelas regras do projeto, com a opção duplicada da Hostinger desligada. O painel também possui um redirect exato de `/dist` para a raiz para contornar a normalização do LiteSpeed. Não reative a regra duplicada sem repetir a matriz HTTP. O cache externo da Cloudflare é uma configuração separada.
+
+`php -S` serve as páginas para desenvolvimento, mas não reproduz `.htaccess`. Use o teste Apache documentado para validar redirects, bloqueios e 404. `python3 scripts/seo-http-check.py` verifica todas as páginas em produção sem enviar formulários.
 
 | Arquivo | Papel |
 | --- | --- |
@@ -49,7 +63,7 @@ Cada registro de `dist/projetos.js` tem a flag `visible`. Use `visible: false` p
 
 A Rota do Faturamento (`id: "rota"`) está com `visible: false`. Para reativar, basta mudar essa flag para `true` e publicar. O mesmo controle se aplica a todos os projetos existentes e futuros. Filtros, contadores, expansão e abertura de fichas consideram somente os registros visíveis.
 
-Destaques editoriais também respeitam a flag. Ao criar um destaque em HTML, marque seu contêiner com `data-project-feature="id-do-projeto"` e `hidden`; o JavaScript exibe o bloco apenas quando esse projeto estiver visível. Sem JavaScript, o site oferece o canal institucional sem uma lista paralela de projetos que poderia expor entradas ocultas.
+Destaques editoriais também respeitam a flag. Ao criar um destaque em HTML, marque seu contêiner com `data-project-feature="id-do-projeto"` e `hidden`; o JavaScript exibe o bloco apenas quando esse projeto estiver visível. O build usa a mesma flag para gerar cards, destaques, índice e páginas dos cases; sem JavaScript, os projetos visíveis continuam acessíveis por links reais. Após mudar uma flag, execute `node scripts/build-site.mjs` e publique os arquivos gerados.
 
 É um controle editorial de exibição, não uma restrição de acesso aos dados no arquivo JavaScript. Após alterar a flag, faça commit e publique a versão atualizada.
 

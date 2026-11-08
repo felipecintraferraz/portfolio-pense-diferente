@@ -2,8 +2,15 @@
 No external email is sent. All credentials and contact data are synthetic.
 """
 from __future__ import annotations
-import hashlib, hmac, sqlite3, concurrent.futures, email, http.cookiejar, json, os, pathlib, shutil, socket, socketserver, ssl, subprocess, tempfile, threading, time, unittest, urllib.error, urllib.request, uuid
+import contextlib, hashlib, hmac, sqlite3, concurrent.futures, email, http.cookiejar, json, os, pathlib, shutil, socket, socketserver, ssl, subprocess, tempfile, threading, time, unittest, urllib.error, urllib.request, uuid
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+@contextlib.contextmanager
+def managed_sqlite(file):
+    db=sqlite3.connect(file)
+    try:
+        with db: yield db
+    finally: db.close()
 
 class SMTPServer(socketserver.ThreadingTCPServer):
     allow_reuse_address = True
@@ -73,6 +80,8 @@ class ContactIntegration(unittest.TestCase):
         self.smtp.mode='normal';self.smtp.messages.clear()
         (self.private/'turnstile.env').unlink(missing_ok=True)
         shutil.rmtree(self.private/'state',ignore_errors=True)
+        shutil.rmtree(self.private/'metrics',ignore_errors=True)
+        (self.private/'metrics-config.php').write_text("<?php return ['origin'=>"+repr(self.base)+", 'rate_secret'=>'"+'m'*64+"', 'dashboard_user'=>'synthetic', 'dashboard_password_hash'=>'unused-in-contact-test'];")
         self.write_config()
         status,data=self.request(method='GET');self.assertEqual(status,200);self.token=data['token']
         self.payload={'nome':'Pessoa de teste','email':'interessado@example.com','telefone':'(32) 99999-0000','interesse':'Automação ou integração','mensagem':'Mensagem sintética de integração do formulário.','website':''}
@@ -112,6 +121,23 @@ class ContactIntegration(unittest.TestCase):
         self.assertEqual(len(self.smtp.messages),1)
         parsed=email.message_from_bytes(self.smtp.messages[0]);self.assertIn('contato@pensediferente.tec.br',parsed['To']);self.assertIn('contato@pensediferente.tec.br',parsed['From']);self.assertIn('interessado@example.com',parsed['Reply-To'])
         self.assertIn('Mensagem sintética',parsed.get_payload(decode=True).decode())
+    def test_metrics_count_only_new_accepted_delivery(self):
+        time.sleep(2.1);self.smtp.mode='fail'
+        headers={'X-PD-Metrics':'1'}
+        self.assertEqual(self.request(self.payload,headers=headers)[0],503)
+        self.assertFalse((self.private/'metrics/aggregate.sqlite').exists())
+        self.smtp.mode='normal'
+        self.assertEqual(self.request(self.payload,headers=headers)[0],200)
+        self.assertEqual(self.request(self.payload,headers=headers)[0],200)
+        with managed_sqlite(self.private/'metrics/aggregate.sqlite') as db:
+            self.assertEqual(db.execute("SELECT SUM(total) FROM totals WHERE event='form_accepted'").fetchone()[0],1)
+            self.assertEqual(db.execute("SELECT page FROM totals").fetchone()[0],'/')
+        self.assertEqual(len(self.smtp.messages),1)
+    def test_metrics_optout_never_changes_contact_delivery(self):
+        time.sleep(2.1)
+        self.assertEqual(self.request(self.payload,headers={'X-PD-Metrics':'1','DNT':'1'})[0],200)
+        self.assertEqual(len(self.smtp.messages),1)
+        self.assertFalse((self.private/'metrics/aggregate.sqlite').exists())
     def test_auth_failure_preserves_retry(self):
         time.sleep(2.1);self.smtp.mode='fail'
         self.assertEqual(self.request(self.payload)[0],503);self.assertFalse(self.smtp.messages)
@@ -141,7 +167,7 @@ class ContactIntegration(unittest.TestCase):
         self.assertEqual(self.request(self.payload)[0],422)
         token='already-claimed-synthetic-token'
         token_hash=hmac.new(self.config['rate_secret'].encode(),token.encode(),hashlib.sha256).hexdigest()
-        with sqlite3.connect(self.private/'state/contact.sqlite') as db:
+        with managed_sqlite(self.private/'state/contact.sqlite') as db:
             db.execute('INSERT INTO security_tokens (token_hash, request_id, at) VALUES (?, ?, ?)',(token_hash,str(uuid.uuid4()),int(time.time())))
         self.rid=str(uuid.uuid4())
         status,data=self.request(self.payload|{'turnstileToken':token})

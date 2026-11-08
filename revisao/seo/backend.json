@@ -1,0 +1,19 @@
+{
+  "contactIntegration": {
+    "tests": 14,
+    "passed": true,
+    "transport": "local TLS SMTP sink"
+  },
+  "turnstile": {
+    "checks": 27,
+    "passed": true,
+    "externalRequests": 0
+  },
+  "metricsIntegration": {
+    "tests": 5,
+    "passed": true,
+    "storage": "temporary SQLite",
+    "ninetyDayBoundaryVerified": true
+  },
+  "externalEmails": 0
+}

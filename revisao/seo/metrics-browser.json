@@ -1,0 +1,45 @@
+{
+  "at": "2026-11-06T23:06:00.074Z",
+  "base": "http://127.0.0.1:8086",
+  "checks": [
+    {
+      "name": "Page views strip query/hash, omit credentials and referrer",
+      "passed": true
+    },
+    {
+      "name": "Content scroll milestones",
+      "passed": true
+    },
+    {
+      "name": "Form start captures no values and never synthesizes acceptance",
+      "passed": true
+    },
+    {
+      "name": "Contextual service clicks",
+      "passed": true
+    },
+    {
+      "name": "Opt-out persists across navigation",
+      "passed": true
+    },
+    {
+      "name": "Visitor can enable aggregate metrics again",
+      "passed": true
+    },
+    {
+      "name": "Privacy respected: dnt",
+      "passed": true
+    },
+    {
+      "name": "Privacy respected: gpc",
+      "passed": true
+    },
+    {
+      "name": "Privacy respected: storage-blocked",
+      "passed": true
+    }
+  ],
+  "syntheticBatches": 6,
+  "externalEmails": 0,
+  "note": "No payload values or visitor data included in report. All telemetry intercepted."
+}

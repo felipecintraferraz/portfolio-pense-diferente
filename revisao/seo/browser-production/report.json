@@ -1,0 +1,172 @@
+{
+  "at": "2026-11-06T23:22:07.210Z",
+  "base": "https://pensediferente.tec.br",
+  "checks": [
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/servicos/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/servicos/criacao-de-sites/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/servicos/landing-pages/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/servicos/automacoes/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/servicos/sistemas-sob-medida/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/servicos/inteligencia-artificial/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/linave-vieira/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/nagomi/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/autokar/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/clube-dos-magnatas/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/codigo-dpv/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/nautubone/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/varixly/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/garimpbot/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/argos-base/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/adcombo-sales-bot/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/ideiabase-data-gateway/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/gatc-intelligence/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/projetos/argos-platform/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/guias/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/guias/site-institucional-ou-landing-page/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/guias/o-que-preparar-antes-de-contratar-um-site/"
+    },
+    {
+      "name": "Direct page, metadata, responsive layout and axe",
+      "passed": true,
+      "url": "/privacidade.html"
+    },
+    {
+      "name": "Portfolio filters existing HTML without injection",
+      "passed": true
+    },
+    {
+      "name": "Mobile menu and Escape",
+      "passed": true
+    },
+    {
+      "name": "Home expansion, genuine modal link and keyboard",
+      "passed": true
+    },
+    {
+      "name": "Modified click opens real case in a new tab",
+      "passed": true
+    },
+    {
+      "name": "Case image gallery and focus return",
+      "passed": true
+    },
+    {
+      "name": "Service preselection, fail-closed challenge and recoverable error",
+      "passed": true
+    },
+    {
+      "name": "Single synthetic POST and reset only after backend success",
+      "passed": true
+    },
+    {
+      "name": "All pages and case navigation work without JavaScript",
+      "passed": true
+    },
+    {
+      "name": "No introduced JS errors or missing local assets",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "resources": [],
+  "syntheticPosts": 2,
+  "externalEmails": 0,
+  "note": "All contact requests intercepted before navigation. Axe is an automated subset, not a full accessibility certification."
+}

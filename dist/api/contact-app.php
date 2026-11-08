@@ -184,6 +184,9 @@ try {
     $mail->MessageID = '<' . $requestId . '@pensediferente.tec.br>';
     $mail->send();
     $update = $db->prepare('UPDATE submissions SET status = ? WHERE id = ?'); $update->execute(['sent', $requestId]);
+    // Optional aggregate metric cannot change the contact response or retry semantics.
+    try { require_once __DIR__ . '/metrics-store.php'; pdMetricsAcceptedContact(); }
+    catch (Throwable) { error_log('pd_metrics aggregate_unavailable'); }
     reply(200, 'Sua solicitação foi aceita pelo serviço de e-mail. Obrigado pelo contato!');
 } catch (Throwable) {
     $state = isset($smtp) && $smtp->dataStarted ? 'uncertain' : 'failed';

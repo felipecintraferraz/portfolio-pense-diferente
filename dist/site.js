@@ -7,6 +7,7 @@ const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
 const caseDialog = document.getElementById("case-dialog");
 const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const firstPageSize = 4;
+for (const control of document.querySelectorAll("[data-home-controls]")) control.hidden = false;
 
 let currentFilter = "todos";
 let expanded = false;
@@ -17,6 +18,8 @@ let lastCaseTrigger = null;
 function coverMarkup(project, lazy = true) {
   const number = String(getVisibleProjects().indexOf(project) + 1).padStart(2, "0");
   const { cover } = project;
+  const imageSizes = {linave:[600,900],nagomi:[791,288],autokar:[960,540],magnatas:[640,640],dpv:[576,900],nautubone:[379,900],varixly:[800,800]};
+  const size = imageSizes[project.id] || [800,800];
   if (project.private) {
     return `<span class="project-visual technical-visual visual-${project.id}">
       <span class="visual-index" aria-hidden="true">PD / ${number}</span>
@@ -38,7 +41,7 @@ function coverMarkup(project, lazy = true) {
           <span class="mock-title">${cover.line}</span>
           <span class="mock-caption">${cover.caption}</span>
         </span>
-        <img class="mock-image" src="${cover.image}" alt="${cover.alt}" ${lazy ? 'loading="lazy"' : ""} decoding="async">
+        <img class="mock-image" src="${cover.image}" alt="${cover.alt}" width="${size[0]}" height="${size[1]}" ${lazy ? 'loading="lazy"' : ""} decoding="async">
       </span>
     </span>
   </span>`;
@@ -63,13 +66,13 @@ function renderProjects(animate = false) {
 
   grid.innerHTML = shown.map((project, index) => `
     <article class="project-card${animate ? " enter" : ""}" ${animate ? `style="animation-delay:${Math.min(index, 5) * 35}ms"` : ""}>
-      <button class="card-hit" type="button" data-project="${project.id}" aria-haspopup="dialog">
+      <a class="card-hit" href="${project.casePath || '/projetos/'}" data-project="${project.id}" aria-haspopup="dialog">
         <span aria-hidden="true">${coverMarkup(project)}</span>
         <span class="card-copy">
           <span><span class="eyebrow">${project.sector}</span><span class="card-title">${project.title}</span><span class="card-summary">${project.summary}</span>${project.maturity ? `<span class="card-maturity">${project.maturity}</span>` : ""}</span>
           <span class="card-arrow">${icon("up")}</span>
         </span>
-      </button>
+      </a>
       <div class="card-links">${project.private ? '<span>Projeto particular · sem acesso público</span>' : `<a href="${project.url}" target="_blank" rel="noopener noreferrer" aria-label="Visitar site de ${project.title}, nova aba">Visitar site ${icon("up")}</a>`}</div>
     </article>`).join("");
   count.textContent = shown.length < matching.length
@@ -103,8 +106,9 @@ showMore.addEventListener("click", () => {
 });
 
 document.addEventListener("click", (event) => {
-  const trigger = event.target.closest("button[data-project]");
-  if (!trigger) return;
+  const trigger = event.target.closest("[data-project]");
+  if (!trigger || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (trigger.tagName === "A") event.preventDefault();
   const project = projectData.find(({ id }) => id === trigger.dataset.project);
   if (!isProjectVisible(project)) return;
   caseDialog.dataset.project = project.id;
@@ -124,6 +128,10 @@ document.addEventListener("click", (event) => {
   else caseUrl.removeAttribute("href");
   document.getElementById("case-extra").innerHTML = (project.details || []).map(([title, text]) => `<section class="case-explanation"><h3>${title}</h3><p>${text}</p></section>`).join("") + (project.gallery ? `<div class="evidence-gallery case-gallery">${project.gallery.map(img => `<figure><button type="button" class="evidence-button" data-image="${img.src}" aria-label="Ampliar captura ↗ — ${img.alt}" aria-haspopup="dialog"><img src="${img.src}" width="${img.width}" height="${img.height}" alt="${img.alt}" loading="lazy" decoding="async"><span>Ampliar captura ↗</span></button><figcaption>${img.caption}</figcaption></figure>`).join("")}</div>` : "");
   document.getElementById("case-url").setAttribute("aria-label", `Visitar site de ${project.title}, nova aba`);
+  let fullCase = document.getElementById("case-full-page");
+  if (!fullCase) { fullCase = document.createElement("a"); fullCase.id = "case-full-page"; fullCase.className = "text-link"; document.querySelector(".case-footer").prepend(fullCase); }
+  fullCase.href = project.casePath || "/projetos/";
+  fullCase.textContent = "Ler o case completo →";
   caseDialog.showModal();
   caseDialog.scrollTop = 0;
 });
@@ -159,6 +167,9 @@ document.addEventListener("click", (event) => {
 });
 
 const interest = document.getElementById("interesse");
+const requestedService = new URLSearchParams(location.search).get("servico");
+if (requestedService && Array.from(interest.options).some(option => option.value === requestedService)) interest.value = requestedService;
+
 for (const link of document.querySelectorAll("[data-interest]")) {
   link.addEventListener("click", () => {
     interest.value = link.dataset.interest;
@@ -331,7 +342,7 @@ form.addEventListener("submit", async (event) => {
   try {
     const response = await fetch(form.action, {
       method: "POST", credentials: "same-origin", signal: abort.signal,
-      headers: {"Content-Type": "application/json", Accept: "application/json", "X-CSRF-Token": contactToken, "X-Request-ID": requestId},
+      headers: {"Content-Type": "application/json", Accept: "application/json", "X-CSRF-Token": contactToken, "X-Request-ID": requestId, ...(window.pdMetricsAllowed?.() ? {"X-PD-Metrics":"1"} : {})},
       body: JSON.stringify({...fields, ...(securityRequired ? {turnstileToken: securityToken} : {})})
     });
     const data = await response.json();

@@ -1,0 +1,238 @@
+{
+  "files": [
+    ".htaccess",
+    "404.html",
+    "dist/.htaccess",
+    "dist/404.html",
+    "dist/api/metrics-pages.php",
+    "dist/guias/index.html",
+    "dist/guias/o-que-preparar-antes-de-contratar-um-site/index.html",
+    "dist/guias/site-institucional-ou-landing-page/index.html",
+    "dist/index.html",
+    "dist/privacidade.html",
+    "dist/projetos/adcombo-sales-bot/index.html",
+    "dist/projetos/argos-base/index.html",
+    "dist/projetos/argos-platform/index.html",
+    "dist/projetos/autokar/index.html",
+    "dist/projetos/clube-dos-magnatas/index.html",
+    "dist/projetos/codigo-dpv/index.html",
+    "dist/projetos/garimpbot/index.html",
+    "dist/projetos/gatc-intelligence/index.html",
+    "dist/projetos/ideiabase-data-gateway/index.html",
+    "dist/projetos/index.html",
+    "dist/projetos/linave-vieira/index.html",
+    "dist/projetos/nagomi/index.html",
+    "dist/projetos/nautubone/index.html",
+    "dist/projetos/varixly/index.html",
+    "dist/robots.txt",
+    "dist/servicos/automacoes/index.html",
+    "dist/servicos/criacao-de-sites/index.html",
+    "dist/servicos/index.html",
+    "dist/servicos/inteligencia-artificial/index.html",
+    "dist/servicos/landing-pages/index.html",
+    "dist/servicos/sistemas-sob-medida/index.html",
+    "dist/sitemap.xml"
+  ],
+  "pages": [
+    {
+      "url": "/",
+      "title": "Pense Diferente — Sites, automações e IA aplicada",
+      "description": "Sites profissionais para pequenos negócios, landing pages, sistemas sob medida, automações e inteligência artificial aplicada. Conheça os projetos da Pense Diferente.",
+      "h1": "Sites para ser encontrado. Tecnologia para ir além.",
+      "type": "page",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/servicos/",
+      "title": "Sites, sistemas, automações e IA: serviços | Pense Diferente",
+      "description": "Escolha a frente de trabalho para seu negócio: sites, landing pages, sistemas sob medida, automações e inteligência artificial aplicada.",
+      "h1": "Tecnologia para o que seu negócio precisa agora.",
+      "type": "index",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/servicos/criacao-de-sites/",
+      "title": "Criação de sites em Juiz de Fora e no Brasil | Pense Diferente",
+      "description": "Sites profissionais para pequenos negócios e prestadores de serviços. Estúdio de Juiz de Fora com atendimento remoto nacional e proposta por escopo.",
+      "h1": "Criação de sites para apresentar bem o seu negócio.",
+      "type": "service",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/servicos/landing-pages/",
+      "title": "Criação de landing pages e páginas de venda | Pense Diferente",
+      "description": "Landing pages para apresentar uma oferta, esclarecer dúvidas e orientar o próximo passo. Conheça os projetos e converse sobre sua página de venda.",
+      "h1": "Landing pages para uma oferta com próximo passo claro.",
+      "type": "service",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/servicos/automacoes/",
+      "title": "Automações para WhatsApp, Telegram e sistemas | Pense Diferente",
+      "description": "Conecte pedidos, notificações e relatórios com automações sob medida. Exemplos reais em WhatsApp e Telegram e avaliação das integrações do seu processo.",
+      "h1": "Automações para conectar sistemas e tarefas da sua rotina.",
+      "type": "service",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/servicos/sistemas-sob-medida/",
+      "title": "Sistemas sob medida para processos empresariais | Pense Diferente",
+      "description": "Aplicações, painéis e bases de dados para organizar operações. Conheça projetos de plataformas e integrações e avalie um sistema sob medida para seu negócio.",
+      "h1": "Sistemas sob medida para organizar a operação.",
+      "type": "service",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/servicos/inteligencia-artificial/",
+      "title": "IA aplicada a processos empresariais | Pense Diferente",
+      "description": "Inteligência artificial para interpretar dados, preparar conteúdo e apoiar etapas do trabalho, com fontes, critérios de qualidade e validação por projeto.",
+      "h1": "Inteligência artificial aplicada a etapas reais do trabalho.",
+      "type": "service",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/",
+      "title": "Portfólio de sites, sistemas e automações | Pense Diferente",
+      "description": "Conheça os projetos da Pense Diferente: objetivos, soluções, decisões e estágios de sites, plataformas, automações e aplicações de IA.",
+      "h1": "Projetos, contexto e decisões.",
+      "type": "index",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/linave-vieira/",
+      "title": "Linave Vieira — projeto | Pense Diferente",
+      "description": "Presença digital para médicos e profissionais da saúde. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "Linave Vieira",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/nagomi/",
+      "title": "Nagomi — projeto | Pense Diferente",
+      "description": "Soluções digitais para comércio e produtos personalizados. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "Nagomi",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/autokar/",
+      "title": "AutoKar — projeto | Pense Diferente",
+      "description": "Presença digital para oficinas e serviços automotivos. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "AutoKar",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/clube-dos-magnatas/",
+      "title": "Clube dos Magnatas — projeto | Pense Diferente",
+      "description": "Experiências digitais para conteúdo editorial e comunidades. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "Clube dos Magnatas",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/codigo-dpv/",
+      "title": "Código DPV — projeto | Pense Diferente",
+      "description": "Páginas comerciais para autores e produtos digitais. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "Código DPV",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/nautubone/",
+      "title": "Nautubone — projeto | Pense Diferente",
+      "description": "Páginas comerciais adaptadas a diferentes idiomas, moedas e mercados. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "Nautubone",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/varixly/",
+      "title": "Varixly — projeto | Pense Diferente",
+      "description": "Experiência de venda adaptada ao idioma e à moeda do público. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "Varixly",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/garimpbot/",
+      "title": "GarimpBot — projeto | Pense Diferente",
+      "description": "Produtos verificados, headlines criadas e avaliadas por IA e publicações no WhatsApp. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "GarimpBot",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/argos-base/",
+      "title": "Argos.base — projeto | Pense Diferente",
+      "description": "Indicadores de mercado transformados em análises e relatórios recorrentes no Telegram. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "Argos.base",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/adcombo-sales-bot/",
+      "title": "AdCombo Sales Bot — projeto | Pense Diferente",
+      "description": "Pedidos, mudanças de status e relatórios comerciais conectados ao Telegram. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "AdCombo Sales Bot",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/ideiabase-data-gateway/",
+      "title": "IDEIABASE Data Gateway — projeto | Pense Diferente",
+      "description": "Uma camada de dados com origem, histórico e atualização rastreáveis. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "IDEIABASE Data Gateway",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/gatc-intelligence/",
+      "title": "GATC Intelligence — projeto | Pense Diferente",
+      "description": "Organização e análise de informações publicitárias, com relatórios em PDF. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "GATC Intelligence",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/argos-platform/",
+      "title": "Argos Platform — projeto | Pense Diferente",
+      "description": "Evolução da inteligência de mercado para uma plataforma multiusuário. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "Argos Platform",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/guias/",
+      "title": "Guias para planejar seu projeto digital | Pense Diferente",
+      "description": "Orientações para escolher entre site e landing page e preparar informações antes de solicitar uma proposta de projeto digital.",
+      "h1": "Decisões antes de construir.",
+      "type": "index",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/guias/site-institucional-ou-landing-page/",
+      "title": "Site institucional ou landing page: como escolher | Pense Diferente",
+      "description": "Compare os formatos a partir da sua oferta, das dúvidas do cliente e do próximo passo esperado. Exemplos de projetos para decidir antes de contratar.",
+      "h1": "Site institucional ou landing page: como escolher para o seu negócio.",
+      "type": "article",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/guias/o-que-preparar-antes-de-contratar-um-site/",
+      "title": "O que preparar antes de contratar um site | Pense Diferente",
+      "description": "Um roteiro de objetivos, conteúdo, acessos e integrações para conversar sobre seu site e receber uma proposta com responsabilidades claras.",
+      "h1": "O que preparar antes de contratar um site profissional.",
+      "type": "article",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/privacidade.html",
+      "title": "Privacidade — Pense Diferente",
+      "description": "Como a Pense Diferente trata os dados enviados em solicitações comerciais e protege o formulário de contato.",
+      "h1": "Privacidade",
+      "type": "page",
+      "lastmod": "2026-11-06"
+    }
+  ]
+}

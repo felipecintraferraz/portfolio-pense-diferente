@@ -1,0 +1,981 @@
+{
+  "environment": "Produção HTTPS",
+  "checks": 121,
+  "passed": false,
+  "failures": [
+    "https://pensediferente.tec.br/robots.txt: HTML difere dos arquivos gerados"
+  ],
+  "results": [
+    {
+      "url": "https://pensediferente.tec.br/",
+      "status": 200,
+      "location": null,
+      "bytes": 38076,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/",
+      "status": 200,
+      "location": null,
+      "bytes": 9319,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/criacao-de-sites/",
+      "status": 200,
+      "location": null,
+      "bytes": 14459,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/landing-pages/",
+      "status": 200,
+      "location": null,
+      "bytes": 15371,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/automacoes/",
+      "status": 200,
+      "location": null,
+      "bytes": 16401,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/sistemas-sob-medida/",
+      "status": 200,
+      "location": null,
+      "bytes": 16674,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/inteligencia-artificial/",
+      "status": 200,
+      "location": null,
+      "bytes": 15391,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/",
+      "status": 200,
+      "location": null,
+      "bytes": 23561,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/linave-vieira/",
+      "status": 200,
+      "location": null,
+      "bytes": 9560,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/nagomi/",
+      "status": 200,
+      "location": null,
+      "bytes": 9546,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/autokar/",
+      "status": 200,
+      "location": null,
+      "bytes": 9414,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/clube-dos-magnatas/",
+      "status": 200,
+      "location": null,
+      "bytes": 9623,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/codigo-dpv/",
+      "status": 200,
+      "location": null,
+      "bytes": 9444,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/nautubone/",
+      "status": 200,
+      "location": null,
+      "bytes": 9463,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/varixly/",
+      "status": 200,
+      "location": null,
+      "bytes": 9404,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/garimpbot/",
+      "status": 200,
+      "location": null,
+      "bytes": 12055,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/argos-base/",
+      "status": 200,
+      "location": null,
+      "bytes": 11577,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/adcombo-sales-bot/",
+      "status": 200,
+      "location": null,
+      "bytes": 9763,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/ideiabase-data-gateway/",
+      "status": 200,
+      "location": null,
+      "bytes": 9924,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/gatc-intelligence/",
+      "status": 200,
+      "location": null,
+      "bytes": 9983,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/argos-platform/",
+      "status": 200,
+      "location": null,
+      "bytes": 9798,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/guias/",
+      "status": 200,
+      "location": null,
+      "bytes": 7587,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/guias/site-institucional-ou-landing-page/",
+      "status": 200,
+      "location": null,
+      "bytes": 15920,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/guias/o-que-preparar-antes-de-contratar-um-site/",
+      "status": 200,
+      "location": null,
+      "bytes": 15973,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/privacidade.html",
+      "status": 200,
+      "location": null,
+      "bytes": 11567,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/sitemap.xml",
+      "status": 200,
+      "location": null,
+      "bytes": 2759,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/robots.txt",
+      "status": 200,
+      "location": null,
+      "bytes": 127,
+      "passed": false,
+      "errors": [
+        "HTML difere dos arquivos gerados"
+      ]
+    },
+    {
+      "url": "https://pensediferente.tec.br/styles.css?v=c647752c6f1a",
+      "status": 200,
+      "location": null,
+      "bytes": 40512,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/site.js?v=652044690bd2",
+      "status": 200,
+      "location": null,
+      "bytes": 20237,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/internal.js?v=2f20b548eb8a",
+      "status": 200,
+      "location": null,
+      "bytes": 2999,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/tracker.js?v=0e110daf6f36",
+      "status": 200,
+      "location": null,
+      "bytes": 4017,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos.js?v=869fa94c1bd7",
+      "status": 200,
+      "location": null,
+      "bytes": 17754,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/assets/marca.svg",
+      "status": 200,
+      "location": null,
+      "bytes": 249,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/servicos/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/criacao-de-sites",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/criacao-de-sites/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/criacao-de-sites/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/criacao-de-sites/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/servicos/criacao-de-sites/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/criacao-de-sites/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/landing-pages",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/landing-pages/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/landing-pages/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/landing-pages/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/servicos/landing-pages/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/landing-pages/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/automacoes",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/automacoes/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/automacoes/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/automacoes/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/servicos/automacoes/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/automacoes/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/sistemas-sob-medida",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/sistemas-sob-medida/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/sistemas-sob-medida/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/sistemas-sob-medida/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/servicos/sistemas-sob-medida/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/sistemas-sob-medida/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/inteligencia-artificial",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/inteligencia-artificial/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/inteligencia-artificial/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/inteligencia-artificial/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/servicos/inteligencia-artificial/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/inteligencia-artificial/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/linave-vieira",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/linave-vieira/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/linave-vieira/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/linave-vieira/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/linave-vieira/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/linave-vieira/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/nagomi",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/nagomi/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/nagomi/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/nagomi/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/nagomi/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/nagomi/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/autokar",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/autokar/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/autokar/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/autokar/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/autokar/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/autokar/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/clube-dos-magnatas",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/clube-dos-magnatas/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/clube-dos-magnatas/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/clube-dos-magnatas/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/clube-dos-magnatas/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/clube-dos-magnatas/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/codigo-dpv",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/codigo-dpv/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/codigo-dpv/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/codigo-dpv/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/codigo-dpv/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/codigo-dpv/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/nautubone",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/nautubone/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/nautubone/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/nautubone/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/nautubone/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/nautubone/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/varixly",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/varixly/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/varixly/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/varixly/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/varixly/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/varixly/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/garimpbot",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/garimpbot/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/garimpbot/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/garimpbot/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/garimpbot/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/garimpbot/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/argos-base",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/argos-base/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/argos-base/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/argos-base/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/argos-base/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/argos-base/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/adcombo-sales-bot",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/adcombo-sales-bot/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/adcombo-sales-bot/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/adcombo-sales-bot/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/adcombo-sales-bot/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/adcombo-sales-bot/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/ideiabase-data-gateway",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/ideiabase-data-gateway/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/ideiabase-data-gateway/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/ideiabase-data-gateway/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/ideiabase-data-gateway/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/ideiabase-data-gateway/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/gatc-intelligence",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/gatc-intelligence/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/gatc-intelligence/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/gatc-intelligence/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/gatc-intelligence/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/gatc-intelligence/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/argos-platform",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/argos-platform/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/argos-platform/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/argos-platform/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/argos-platform/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/argos-platform/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/guias",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/guias/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/guias/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/guias/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/guias/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/guias/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/guias/site-institucional-ou-landing-page",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/guias/site-institucional-ou-landing-page/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/guias/site-institucional-ou-landing-page/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/guias/site-institucional-ou-landing-page/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/guias/site-institucional-ou-landing-page/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/guias/site-institucional-ou-landing-page/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/guias/o-que-preparar-antes-de-contratar-um-site",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/guias/o-que-preparar-antes-de-contratar-um-site/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/guias/o-que-preparar-antes-de-contratar-um-site/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/guias/o-que-preparar-antes-de-contratar-um-site/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/guias/o-que-preparar-antes-de-contratar-um-site/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/guias/o-que-preparar-antes-de-contratar-um-site/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/privacidade.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/privacidade.html",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "http://pensediferente.tec.br/servicos/criacao-de-sites",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/servicos/criacao-de-sites/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "http://pensediferente.tec.br/projetos/autokar/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/autokar/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "http://pensediferente.tec.br/dist/projetos/garimpbot",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/projetos/garimpbot/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "http://pensediferente.tec.br/dist/guias/index.html",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/guias/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "http://pensediferente.tec.br/",
+      "status": 301,
+      "location": "https://pensediferente.tec.br/",
+      "bytes": 795,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/nao-existe-seo-check/",
+      "status": 404,
+      "location": null,
+      "bytes": 4713,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/servicos/inexistente/",
+      "status": 404,
+      "location": null,
+      "bytes": 4713,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist/projetos/inexistente/",
+      "status": 404,
+      "location": null,
+      "bytes": 4713,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/projetos/rota/",
+      "status": 404,
+      "location": null,
+      "bytes": 4713,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/qualquer.html",
+      "status": 404,
+      "location": null,
+      "bytes": 4713,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/.git/config",
+      "status": 403,
+      "location": null,
+      "bytes": 787,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/.private/turnstile.env",
+      "status": 403,
+      "location": null,
+      "bytes": 787,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/site/content.mjs",
+      "status": 403,
+      "location": null,
+      "bytes": 787,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/docs/seo/plano-seo.md",
+      "status": 403,
+      "location": null,
+      "bytes": 787,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "url": "https://pensediferente.tec.br/scripts/build-site.mjs",
+      "status": 403,
+      "location": null,
+      "bytes": 787,
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "note": "Sem POST ou e-mail. Hash/comparação de bytes não comprova indexação."
+}

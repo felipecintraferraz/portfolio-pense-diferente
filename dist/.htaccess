@@ -1,31 +1,57 @@
-Options -Indexes
+Options -Indexes -MultiViews
 DirectoryIndex index.html
+DirectorySlash Off
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/dist$ https://pensediferente.tec.br/
+</IfModule>
 RewriteEngine On
-# LiteSpeed selects this child configuration for direct legacy URLs.
-RewriteCond %{REQUEST_URI} ^/dist(?:/|$) [NC]
-RewriteRule ^(?:index\.html)?$ / [R=301,L]
-RewriteCond %{REQUEST_URI} ^/dist/ [NC]
-RewriteRule ^(.+)$ /$1 [R=301,L,NE]
-# Canonical public domain, HTTPS and legacy entrypoints.
+RewriteOptions AllowNoSlash
+# BEGIN GENERATED ROUTES: edit scripts/build-site.mjs, then rebuild.
+# Only literal browser requests are normalized, never internal rewrites.
+RewriteCond %{THE_REQUEST} \s/+dist(?:[?\s]) [NC]
+RewriteRule ^ https://pensediferente.tec.br/ [R=301,L,NE]
+RewriteCond %{ENV:REDIRECT_STATUS} !^404$
+RewriteCond %{THE_REQUEST} \s/+dist(?:[/\s?]) [NC]
+RewriteRule ^(?:dist/?)?(?:index\.html)?$ https://pensediferente.tec.br/ [R=301,L,NE]
+RewriteCond %{ENV:REDIRECT_STATUS} !^404$
+RewriteCond %{THE_REQUEST} \s/+dist/ [NC]
+RewriteRule ^(?:dist/)?(servicos|servicos/criacao-de-sites|servicos/landing-pages|servicos/automacoes|servicos/sistemas-sob-medida|servicos/inteligencia-artificial|projetos|projetos/linave-vieira|projetos/nagomi|projetos/autokar|projetos/clube-dos-magnatas|projetos/codigo-dpv|projetos/nautubone|projetos/varixly|projetos/garimpbot|projetos/argos-base|projetos/adcombo-sales-bot|projetos/ideiabase-data-gateway|projetos/gatc-intelligence|projetos/argos-platform|guias|guias/site-institucional-ou-landing-page|guias/o-que-preparar-antes-de-contratar-um-site|metricas)(?:/index\.html|/)?$ https://pensediferente.tec.br/$1/ [R=301,L,NE]
+RewriteCond %{ENV:REDIRECT_STATUS} !^404$
+RewriteCond %{THE_REQUEST} \s/+dist/ [NC]
+RewriteRule ^(?:dist/)?((?:assets/[^?]+|api/[^?]+|styles\.css|site\.js|internal\.js|tracker\.js|projetos\.js|privacidade\.html|robots\.txt|sitemap\.xml|404\.html))$ https://pensediferente.tec.br/$1 [R=301,L,NE]
+RewriteCond %{ENV:REDIRECT_STATUS} !^404$
+RewriteCond %{THE_REQUEST} \s/+(?:dist/)?index\.html(?:[?\s]) [NC]
+RewriteRule ^(?:dist/)?index\.html$ https://pensediferente.tec.br/ [R=301,L,NE]
+RewriteCond %{ENV:REDIRECT_STATUS} !^404$
+RewriteCond %{THE_REQUEST} \s/+(?:servicos|servicos/criacao-de-sites|servicos/landing-pages|servicos/automacoes|servicos/sistemas-sob-medida|servicos/inteligencia-artificial|projetos|projetos/linave-vieira|projetos/nagomi|projetos/autokar|projetos/clube-dos-magnatas|projetos/codigo-dpv|projetos/nautubone|projetos/varixly|projetos/garimpbot|projetos/argos-base|projetos/adcombo-sales-bot|projetos/ideiabase-data-gateway|projetos/gatc-intelligence|projetos/argos-platform|guias|guias/site-institucional-ou-landing-page|guias/o-que-preparar-antes-de-contratar-um-site|metricas)(?:/index\.html|[?\s]) [NC]
+RewriteRule ^(servicos|servicos/criacao-de-sites|servicos/landing-pages|servicos/automacoes|servicos/sistemas-sob-medida|servicos/inteligencia-artificial|projetos|projetos/linave-vieira|projetos/nagomi|projetos/autokar|projetos/clube-dos-magnatas|projetos/codigo-dpv|projetos/nautubone|projetos/varixly|projetos/garimpbot|projetos/argos-base|projetos/adcombo-sales-bot|projetos/ideiabase-data-gateway|projetos/gatc-intelligence|projetos/argos-platform|guias|guias/site-institucional-ou-landing-page|guias/o-que-preparar-antes-de-contratar-um-site|metricas)(?:/index\.html)?$ https://pensediferente.tec.br/$1/ [R=301,L,NE]
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^pensediferente\.tec\.br$ [NC]
 RewriteRule ^ https://pensediferente.tec.br%{REQUEST_URI} [R=301,L,NE]
-RewriteRule ^dist/(?:index\.html)?$ / [R=301,L]
-RewriteRule ^index\.html$ / [R=301,L]
-# Legacy deployment copies and repository metadata must never be served.
-RewriteRule ^(?:dist|revisao|server|docs|tests|scripts)(?:/|$) - [F,L]
-# Preserve certificate renewal challenges; other dot paths remain blocked.
+# Renewal challenges remain accessible; repository/config files stay private.
 RewriteRule ^\.well-known/acme-challenge/[A-Za-z0-9_-]+$ - [END]
 RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(?:revisao|server|site|docs|tests|scripts)(?:/|$) - [F,L]
 <FilesMatch "(?i)^(?:README\.md|composer\.(?:json|lock)|.*\.(?:env|ini|log|sqlite|db|bak|zip)|.*config.*\.php)$">
   Require all denied
 </FilesMatch>
+ErrorDocument 404 /404.html
+# A direct browser request to an unknown legacy path is a real 404.
+RewriteCond %{ENV:REDIRECT_STATUS} !^404$
+RewriteCond %{THE_REQUEST} \s/+dist(?:[/\s?]) [NC]
+RewriteRule ^ - [R=404,L]
+RewriteRule ^((?:assets/[^?]+|api/[^?]+|styles\.css|site\.js|internal\.js|tracker\.js|projetos\.js|privacidade\.html|robots\.txt|sitemap\.xml|404\.html))$ - [END]
+RewriteRule ^metricas/$ api/metricas-painel.php [END]
+RewriteRule ^(servicos|servicos/criacao-de-sites|servicos/landing-pages|servicos/automacoes|servicos/sistemas-sob-medida|servicos/inteligencia-artificial|projetos|projetos/linave-vieira|projetos/nagomi|projetos/autokar|projetos/clube-dos-magnatas|projetos/codigo-dpv|projetos/nautubone|projetos/varixly|projetos/garimpbot|projetos/argos-base|projetos/adcombo-sales-bot|projetos/ideiabase-data-gateway|projetos/gatc-intelligence|projetos/argos-platform|guias|guias/site-institucional-ou-landing-page|guias/o-que-preparar-antes-de-contratar-um-site|metricas)/$ $1/index.html [END]
+RewriteRule ^$ index.html [END]
+RewriteRule ^ - [R=404,L]
 <IfModule mod_headers.c>
-  # Keep public HTML unchanged: no injected analytics or rewritten email links.
   <FilesMatch "\.html$">
     Header set Cache-Control "public, max-age=0, no-transform"
   </FilesMatch>
-  # Editorial visibility must follow the latest catalog after a flag change.
+  <FilesMatch "^(?:robots\.txt|sitemap\.xml)$">
+    Header always set Cache-Control "no-store, max-age=0, no-transform"
+  </FilesMatch>
   <Files "projetos.js">
     Header unset Cache-Control
     Header always set Cache-Control "no-store, max-age=0"
@@ -34,7 +60,7 @@ RewriteRule (^|/)\. - [F,L]
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-0Ux5aoizZlsXWGumeOF/AkVkbXJkVRnHX1w8QuYH+jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-eighxFAHOT/SSBRc0RiZT+rNvRQTHG4UjpPRgGSAKBg=' 'sha256-xj6F8kk7FlgivOG6bz+ZO6GE5cQgvdeFDuNp8O4Al3w=' 'sha256-s3i8Qyv6crBgNGpxoI3m0FIIi62SsGjkHuqn/tRzUEc=' 'sha256-PyzOvnYUrZGRgC0w7Pghg/m/WiDniAMFRlz1imRYUFg=' 'sha256-J7pjm5lL4zOWud89m1fW4pV/PuphVfwe+L9RFsm1vLU=' 'sha256-8GIYBkSRoyMkKNjl+w4Mzqe3PBWl85BaLxxIpwbzY54=' 'sha256-mtTOhLlRkq77DA8SQq/HgMTZHHxWSJUPqZJPCc5OBXw=' 'sha256-8J5I+cFaRVMeuR/HGIOu0s6bS+I0mnbJ7ZYB3DSQiHA=' 'sha256-ErCQGhgoSRxPS3Bq8XTLPlw/oDD08J4/Pb0FIO4WjWA=' 'sha256-NXraMMCOqiJozHnKpGFS4FbaMnA9zOnAA8mgzPSQ78A=' 'sha256-vsJ/y7g6G0y6mHvtnezy+yt825+TA3tTsHJxQK9X5S8=' 'sha256-4DHTN8YJSo8lhnRpzLscQl0drDS0bsi5BCicVqAG+5c=' 'sha256-1MesiG4e04iU9k9rhW/5PIyBEM39Wm7fjcyjA7zoIHI=' 'sha256-KChdLpCK2GqdJgj9e+yNeBefqVEQcQlcAkVQI7YyBAw=' 'sha256-iAqmoXYMqEtF5d0a2Ly4xJoR3PwSBiZN0zSf+qAZIOM=' 'sha256-0loZEvu4NYdZFCXa2K04Y6Rj6ZrpREC6RYBS4KwCaZY=' 'sha256-MYUn506F8yyXzIYqbamJi+oL5yq24fq8a469lFQJf9Y=' 'sha256-WXQI01u6et7wtegzbwdXo7mrwtay2D8rE69Pbp7oNLU=' 'sha256-7wca541NNcaNghXE76E3VBVa7qrhqglbEZ1gcBwl5dw=' 'sha256-ZlzBHB82SNmECqwMTlLLRpXcrk9AR1hQkIukdUwDn8Q=' 'sha256-UIqQAHTYyz36U598ngcIz/a4N7uVDXWo+ls3ccEEpPI=' 'sha256-q3X3JXaK/X9MkwBjVTTGMqzxbsZC2xmzAKNwf5j9fFY=' 'sha256-O0MXIrTjvmawt0EfgpsG7a1zfMqL9SYD8YX5udKs8Xg=' 'sha256-g1bvPshoEm3fC3nytSjKiL+zzjPZn04/ynUcHwY/thg=' 'sha256-LUCRnCHHHwDquwv0J1FVoUhOowu0sfiOIswL6CTMxyU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
 </IfModule>
 <IfModule mod_expires.c>
   ExpiresActive On

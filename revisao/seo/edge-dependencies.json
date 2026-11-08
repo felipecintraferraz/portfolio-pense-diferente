@@ -1,0 +1,66 @@
+{
+  "redirectChecks": [
+    {
+      "url": "http://pensediferente.tec.br/servicos/criacao-de-sites",
+      "final": "https://pensediferente.tec.br/servicos/criacao-de-sites/",
+      "status": 200,
+      "redirects": 1,
+      "noLoop": true,
+      "oneHop": true
+    },
+    {
+      "url": "http://pensediferente.tec.br/projetos/autokar/index.html",
+      "final": "https://pensediferente.tec.br/projetos/autokar/",
+      "status": 200,
+      "redirects": 1,
+      "noLoop": true,
+      "oneHop": true
+    },
+    {
+      "url": "http://pensediferente.tec.br/dist/projetos/garimpbot",
+      "final": "https://pensediferente.tec.br/projetos/garimpbot/",
+      "status": 200,
+      "redirects": 1,
+      "noLoop": true,
+      "oneHop": true
+    },
+    {
+      "url": "http://pensediferente.tec.br/dist/guias/index.html",
+      "final": "https://pensediferente.tec.br/guias/",
+      "status": 200,
+      "redirects": 1,
+      "noLoop": true,
+      "oneHop": true
+    },
+    {
+      "url": "https://pensediferente.tec.br/dist",
+      "final": "https://pensediferente.tec.br/",
+      "status": 200,
+      "redirects": 1,
+      "noLoop": true,
+      "oneHop": true
+    }
+  ],
+  "robotsCacheBypass": {
+    "status": 200,
+    "matchesCurrentSource": true,
+    "headers": {
+      "last-modified": "Fri, 06 Nov 2026 23:23:48 GMT",
+      "cache-control": "no-store, max-age=0, no-transform",
+      "cf-cache-status": "BYPASS"
+    }
+  },
+  "robotsPublic": {
+    "status": 200,
+    "matchesCurrentSource": false,
+    "headers": {
+      "last-modified": "Fri, 06 Nov 2026 02:08:38 GMT",
+      "age": "3426",
+      "cache-control": "max-age=14400",
+      "cf-cache-status": "HIT"
+    }
+  },
+  "pending": [
+    "Cloudflare still serves old unversioned robots; its account needs a targeted purge. A versioned probe does not change what Google requests."
+  ]
+}

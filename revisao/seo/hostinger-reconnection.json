@@ -1,0 +1,76 @@
+{
+  "observedAt": "2026-11-06 23:50:48 UTC",
+  "domain": "pensediferente.tec.br",
+  "authentication": {
+    "server": "https://mcp.hostinger.com",
+    "renewal": "codex mcp login hostinger",
+    "success": true,
+    "userPasswordNeeded": false,
+    "verifiedBy": "hosting_websites_list filtered by exact domain and hosting_websites_get-settings"
+  },
+  "settingsBefore": {
+    "domain": "pensediferente.tec.br",
+    "ssl": {
+      "status": "active",
+      "provider": "hssl",
+      "is_lifetime": true,
+      "is_https_redirect_enabled": true,
+      "expires_at": "2027-02-02T22:42:05Z",
+      "last_error": null
+    },
+    "cdn": {
+      "is_enabled": false
+    },
+    "cache": {
+      "is_enabled": false,
+      "is_cacheless_mode_enabled": false
+    }
+  },
+  "settingsAfter": {
+    "domain": "pensediferente.tec.br",
+    "ssl": {
+      "status": "active",
+      "provider": "hssl",
+      "is_lifetime": true,
+      "is_https_redirect_enabled": false,
+      "expires_at": "2027-02-02T22:42:05Z",
+      "last_error": null
+    },
+    "cdn": {
+      "is_enabled": false
+    },
+    "cache": {
+      "is_enabled": false,
+      "is_cacheless_mode_enabled": false
+    }
+  },
+  "actions": {
+    "hostingCacheClear": {
+      "scope": "all",
+      "response": "Request accepted",
+      "cloudflareCachePurged": false
+    },
+    "httpsRedirect": "Provider duplicate disabled; application still enforces HTTPS (HTTP 301 verified)",
+    "websiteRedirectCreated": {
+      "from": "https://pensediferente.tec.br/dist",
+      "to": "https://pensediferente.tec.br/"
+    }
+  },
+  "invariants": {
+    "sslActive": true,
+    "dnsChanged": false,
+    "emailConfigurationChanged": false,
+    "applicationHtaccessHashesUnchanged": true,
+    "publicFingerprint": "17cae7a5d1bd6d8f"
+  },
+  "originChecks": {
+    "robotsMatchesCurrentSource": true,
+    "robotsCacheControl": "no-store, max-age=0, no-transform",
+    "server": "LiteSpeed"
+  },
+  "publicDnsNameServers": [
+    "emily.ns.cloudflare.com",
+    "milan.ns.cloudflare.com"
+  ],
+  "remaining": "Old robots.txt at Cloudflare edge; Search Console access remains separate."
+}

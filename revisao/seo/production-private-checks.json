@@ -1,0 +1,38 @@
+{
+  "environment": "Production HTTPS",
+  "readOnly": true,
+  "checks": [
+    {
+      "name": "Dashboard requires authentication",
+      "passed": true
+    },
+    {
+      "name": "Authenticated private dashboard loads",
+      "passed": true
+    },
+    {
+      "name": "Collector refuses GET",
+      "passed": true
+    },
+    {
+      "name": "Library source guard /api/metrics-store.php",
+      "passed": true
+    },
+    {
+      "name": "Library source guard /api/metrics-pages.php",
+      "passed": true
+    },
+    {
+      "name": "Contact remains configured with Turnstile",
+      "passed": true
+    },
+    {
+      "name": "No new fields exposed by contact response",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "externalEmails": 0,
+  "syntheticTelemetrySent": 0,
+  "note": "GET only. No visitor event or form submission was generated. No credentials, CSRF tokens or personal fields retained."
+}
