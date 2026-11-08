@@ -81,7 +81,21 @@ php tests/turnstile.php
 PD_PLAYWRIGHT_MODULE=/caminho/@playwright/test node scripts/browser-qa.cjs
 ```
 
-Os testes SMTP utilizam PHP real, PHPMailer, SQLite e um servidor TLS local, com dados sintéticos, sem e-mails externos. `PD_BASE_URL` permite validar a produção e `PD_AXE_PATH` permite adicionar axe-core. Ferramentas de navegador podem ser instaladas em `/tmp`; não são dependências do site.
+O teste Cypress requer Node.js 22, 24 ou 26+ e usa apenas dependências de desenvolvimento:
+
+```sh
+npm ci
+# Em outro terminal, mantenha o site disponível (PHP não é necessário nesta suíte):
+python3 -m http.server 8081 --bind 127.0.0.1 --directory dist
+# Com o servidor ativo:
+npm run test:e2e
+# Interface interativa opcional:
+npm run test:e2e:open
+```
+
+`cypress/e2e/project-modal.cy.js` lê o catálogo real, expande a lista e valida todos os projetos visíveis em desktop e celular. Confere fechamento pelo ícone X no topo e pelo botão após rolar a ficha, além do retorno de foco ao card, sem forçar cliques. Novos projetos visíveis entram automaticamente na suíte; projetos ocultos permanecem excluídos. A API de contato é simulada, sem SMTP ou Turnstile externos. Para outro servidor, use `npm run test:e2e -- --config baseUrl=http://127.0.0.1:8082`.
+
+Os testes SMTP utilizam PHP real, PHPMailer, SQLite e um servidor TLS local, com dados sintéticos, sem e-mails externos. `PD_BASE_URL` permite validar a produção e `PD_AXE_PATH` permite adicionar axe-core. As dependências Cypress ficam fora de `dist/` e não fazem parte do frontend publicado.
 
 Deploy autorizado por SSH: `scripts/deploy.sh`. O script confirma o diretório, faz backup remoto verificável, prepara a release, instala vendor privado, valida PHP e transfere somente a aplicação, sem `--delete`. A `.htaccess` entra por último, por rename. O checkout Git e os arquivos estranhos ao projeto são preservados. A integração GitHub existente também é preservada.
 

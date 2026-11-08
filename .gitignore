@@ -15,6 +15,9 @@ dist/.revisao.html
 .hostinger/upload*.json
 vendor/
 node_modules/
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
 revisao/expansao/requests-private*
 
 !revisao/expansao/deploy.log

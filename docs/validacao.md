@@ -25,6 +25,23 @@ Não houve nova execução de navegador: a ferramenta de acesso estava indispon�
 
 Esses limites não anulam as evidências existentes, mas impedem tratá-las como resultados reexecutados nesta análise. Sintaxe e presença de arquivos não demonstram funcionamento do DOM, resposta do servidor ou entrega de e-mail.
 
+## Regressão do fechamento das fichas — 7 de novembro de 2026
+
+A versão pública referenciava `site.js?v=652044690bd2`, diferente do checkout desta revisão. Nesse script, `closest("[data-project]")` encontrava também o próprio `dialog`, que recebe `data-project` ao abrir a ficha. O X fechava a janela, mas o mesmo clique propagava até `document` e a abria novamente. O seletor anterior do checkout, limitado a botões, não reproduzia a falha. A reprodução foi feita servindo uma cópia temporária do script público com os demais arquivos locais, sem publicar alterações ou incorporar mudanças alheias ao defeito.
+
+A correção em `dist/site.js` ignora eventos originados dentro da ficha e limita os gatilhos a botões e links de projeto. Links preservam cliques com teclas modificadoras. A referência ao script no HTML foi atualizada para evitar reutilização da versão em cache.
+
+O Cypress 16.2.1 percorre o catálogo real e verifica os 13 projetos visíveis em 1440×1000 e 390×844: fechamento pelo SVG do X no topo, fechamento pelo botão após rolagem e retorno do foco ao card. Os dois testes de cobertura do catálogo completam 28 casos, com 52 fechamentos por execução aprovada. Os cliques não são forçados; a API de contato é simulada e nenhum formulário é enviado.
+
+| Execução local com Node.js 26.12.0 | Resultado |
+| --- | --- |
+| Cópia do JavaScript publicado, antes da correção, Electron 146 | 26 fechamentos falharam; 2 verificações de catálogo passaram |
+| Mesma cópia, com a proteção e o seletor corrigidos, Electron 146 | 28 testes aprovados |
+| Checkout corrigido, Firefox 158 | 28 testes aprovados |
+| `node --check` no frontend, configuração e teste Cypress; `git diff --check` | Aprovados |
+
+As instruções para repetir a suíte estão no [README](../README.md#testes-e-publicação). A versão pública contém outras mudanças ausentes neste checkout; este ajuste não as sincroniza e não houve implantação nesta rodada.
+
 ## Testes disponíveis e requisitos
 
 ### Verificações de sintaxe
