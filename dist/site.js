@@ -103,8 +103,12 @@ showMore.addEventListener("click", () => {
 });
 
 document.addEventListener("click", (event) => {
-  const trigger = event.target.closest("button[data-project]");
-  if (!trigger) return;
+  // The dialog also stores data-project. Its own clicks must never reopen it
+  // after the close button or backdrop has handled the same event.
+  if (caseDialog.contains(event.target)) return;
+  const trigger = event.target.closest("button[data-project], a[data-project]");
+  if (!trigger || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (trigger.tagName === "A") event.preventDefault();
   const project = projectData.find(({ id }) => id === trigger.dataset.project);
   if (!isProjectVisible(project)) return;
   caseDialog.dataset.project = project.id;
