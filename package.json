@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-pense-diferente",
+  "private": true,
+  "scripts": {
+    "test:e2e": "cypress run",
+    "test:e2e:open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "16.2.1"
+  }
+}
