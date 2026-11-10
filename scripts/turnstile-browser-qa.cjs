@@ -6,7 +6,7 @@ const stub=`window.__challengeCount=0;window.turnstile={render:(selector,options
 (async()=>{
  const browser=await chromium.connectOverCDP(process.env.PD_CDP_URL||'http://127.0.0.1:9239');
  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
- const page=await context.newPage();await page.addInitScript(stub);
+ await require('./qa-privacy.cjs')(context);const page=await context.newPage();await page.addInitScript(stub);
  let mode='failure';const posts=[];
  await page.route('**/api/contato.php',async route=>{
   if(route.request().method()==='GET')return route.fulfill({status:200,json:{ok:true,token:'synthetic-csrf',turnstile:{enabled:true,siteKey:'synthetic-site-key',action:'contact'}}});
@@ -25,7 +25,7 @@ const stub=`window.__challengeCount=0;window.turnstile={render:(selector,options
  assert.equal(posts[0].headers['x-request-id'],posts[1].headers['x-request-id']);assert.notEqual(posts[0].body.turnstileToken,posts[1].body.turnstileToken);passed('New challenge retains the commercial idempotency UUID');
  assert.equal(await page.locator('#nome').inputValue(),'');passed('Reset fields only after success');
  await page.evaluate(()=>window.__securityOptions['expired-callback']());assert.ok(await page.locator('#brief-submit').isDisabled());assert.ok(await page.locator('#security-retry').isVisible());passed('Expired token disables send with accessible retry');
- await page.locator('#security-retry').click();await page.waitForFunction(()=>!!window.__securityOptions);await page.evaluate(()=>window.__securityOptions.callback('recovered-token'));assert.ok(await page.locator('#brief-submit').isEnabled());passed('Manual retry restores security');
+ await page.evaluate(()=>{window.__securityOptions=null;});await page.locator('#security-retry').click();await page.waitForFunction(()=>!!window.__securityOptions);await page.evaluate(()=>window.__securityOptions.callback('recovered-token'));assert.ok(await page.locator('#brief-submit').isEnabled());passed('Manual retry restores security');
  await page.evaluate(()=>window.__securityOptions['error-callback']('synthetic'));assert.ok(await page.locator('#brief-submit').isDisabled());passed('Provider client error never bypasses verification');
  await page.evaluate(()=>window.__securityOptions.callback('third-token'));
  await page.locator('#nome').fill('Teste de clique');await page.locator('#email').fill('teste@example.com');await page.locator('#interesse').selectOption({label:'Site profissional'});await page.locator('#mensagem').fill('Mensagem para verificação de múltiplos cliques.');

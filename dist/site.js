@@ -122,6 +122,7 @@ document.addEventListener("click", (event) => {
   document.getElementById("case-title").textContent = project.title;
   document.getElementById("case-intro").textContent = project.summary;
   document.getElementById("case-objective").textContent = project.objective;
+  window.pdPrivacy?.recordProject(project.casePath);
   document.getElementById("case-approach").textContent = project.approach;
   document.getElementById("case-domain").textContent = project.maturity || project.domain;
   const conversation = document.getElementById("case-conversation");
@@ -374,10 +375,12 @@ form.addEventListener("submit", async (event) => {
   const abort = new AbortController();
   const timeout = setTimeout(() => abort.abort(), 45000);
   try {
+    // Read the current preference immediately before sending; an open draft is not consent.
+    const context = window.pdPrivacy?.snapshot();
     const response = await fetch(form.action, {
       method: "POST", credentials: "same-origin", signal: abort.signal,
       headers: {"Content-Type": "application/json", Accept: "application/json", "X-CSRF-Token": contactToken, "X-Request-ID": requestId, ...(window.pdMetricsAllowed?.() ? {"X-PD-Metrics":"1"} : {})},
-      body: JSON.stringify({...fields, ...(securityRequired ? {turnstileToken: securityToken} : {})})
+      body: JSON.stringify({...fields, ...(context ? {contextConsent: true, context} : {}), ...(securityRequired ? {turnstileToken: securityToken} : {})})
     });
     const data = await response.json();
     if (!response.ok || data.ok !== true) throw new Error(data.message || "Não foi possível enviar agora. Tente novamente ou use nosso e-mail.");

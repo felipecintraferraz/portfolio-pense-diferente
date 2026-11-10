@@ -1,0 +1,40 @@
+<dialog id="privacy-dialog" class="privacy-dialog" aria-labelledby="privacy-title" aria-describedby="privacy-description" data-clarity-mask="true">
+  <div class="privacy-heading"><p class="eyebrow">SUAS ESCOLHAS</p><button type="button" class="privacy-close" data-privacy-close aria-label="Fechar cookies e privacidade">×</button></div>
+  <div class="privacy-body">
+  <div data-privacy-screen="summary">
+    <h2 id="privacy-title" tabindex="-1">Cookies e privacidade</h2>
+    <p id="privacy-description">{{PRIVACY_SUMMARY}}</p>
+    <a class="privacy-policy" href="/privacidade.html">Política de privacidade</a>
+    <div class="privacy-actions">
+      <button type="button" class="button privacy-choice" data-privacy-accept>Aceitar todos</button>
+      <button type="button" class="button privacy-choice" data-privacy-reject>Recusar opcionais</button>
+    </div>
+    <button type="button" class="privacy-customize" data-privacy-customize>Personalizar</button>
+  </div>
+  <div data-privacy-screen="preferences" hidden>
+    <h2 id="privacy-preferences-title" tabindex="-1">Suas preferências</h2>
+    <p id="privacy-preferences-description">Ative apenas o que fizer sentido para você. O formulário funciona com as opções desativadas.</p>
+    <fieldset class="privacy-options">
+      <legend class="sr-only">Finalidades opcionais</legend>
+      <div class="privacy-option">
+        <label><span>Estatísticas de uso</span><input type="checkbox" name="statistics" aria-describedby="privacy-statistics-help"></label>
+        <p id="privacy-statistics-help">Entender as visitas e interações do site.</p>
+        <details><summary>Como funciona</summary><p>{{STATISTICS_DETAILS}}</p></details>
+      </div>
+      {{NAVIGATION_OPTION}}
+      <div class="privacy-option">
+        <label><span>Contexto do atendimento</span><input type="checkbox" name="contactContext" aria-describedby="privacy-context-help"></label>
+        <p id="privacy-context-help">Incluir as páginas e projetos visitados no seu pedido de contato.</p>
+        <details><summary>Como funciona</summary><p>O registro começa após sua autorização e fica nesta aba por até 30 minutos, limitado aos últimos 20 eventos. Inclui apenas caminhos de páginas e projetos deste site, sem campos do formulário ou parâmetros de URL. Só é enviado à Pense Diferente junto ao contato. Desativar apaga o resumo local.</p></details>
+      </div>
+    </fieldset>
+    <p class="privacy-essential">A proteção do formulário usa recursos essenciais, incluindo Cloudflare Turnstile quando o envio está disponível. Suas escolhas ficam salvas por até 180 dias.</p>
+    <p class="privacy-essential" data-privacy-signals hidden>O sinal de privacidade do seu navegador mantém as estatísticas e a análise de navegação desativadas.</p>
+    <div class="privacy-actions">
+      <button type="button" class="privacy-back" data-privacy-back>Voltar</button>
+      <button type="button" class="button button-lime" data-privacy-save>Salvar preferências</button>
+    </div>
+  </div>
+  </div>
+  <p class="privacy-storage" role="status" hidden>Não foi possível salvar neste navegador. Os recursos opcionais permanecem desativados.</p>
+</dialog>

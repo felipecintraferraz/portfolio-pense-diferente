@@ -1,5 +1,5 @@
 "use strict";
-// Internal pages load no catalog, contact API, analytics or challenge scripts.
+// Internal behavior loads no catalog or contact/challenge API. The privacy manager controls analytics.
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.site-nav');
 function setMenu(open) {

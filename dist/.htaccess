@@ -18,7 +18,7 @@ RewriteCond %{THE_REQUEST} \s/+dist/ [NC]
 RewriteRule ^(?:dist/)?(servicos|servicos/criacao-de-sites|servicos/landing-pages|servicos/automacoes|servicos/sistemas-sob-medida|servicos/inteligencia-artificial|projetos|projetos/linave-vieira|projetos/nagomi|projetos/autokar|projetos/clube-dos-magnatas|projetos/codigo-dpv|projetos/nautubone|projetos/varixly|projetos/garimpbot|projetos/argos-base|projetos/adcombo-sales-bot|projetos/ideiabase-data-gateway|projetos/gatc-intelligence|projetos/argos-platform|guias|guias/site-institucional-ou-landing-page|guias/o-que-preparar-antes-de-contratar-um-site|metricas)(?:/index\.html|/)?$ https://pensediferente.tec.br/$1/ [R=301,L,NE]
 RewriteCond %{ENV:REDIRECT_STATUS} !^404$
 RewriteCond %{THE_REQUEST} \s/+dist/ [NC]
-RewriteRule ^(?:dist/)?((?:assets/[^?]+|api/[^?]+|styles\.css|site\.js|internal\.js|tracker\.js|projetos\.js|privacidade\.html|robots\.txt|sitemap\.xml|404\.html))$ https://pensediferente.tec.br/$1 [R=301,L,NE]
+RewriteRule ^(?:dist/)?((?:assets/[^?]+|api/[^?]+|styles\.css|site\.js|internal\.js|privacy(?:-config|-vendors)?\.js|tracker\.js|projetos\.js|privacidade\.html|robots\.txt|sitemap\.xml|404\.html))$ https://pensediferente.tec.br/$1 [R=301,L,NE]
 RewriteCond %{ENV:REDIRECT_STATUS} !^404$
 RewriteCond %{THE_REQUEST} \s/+(?:dist/)?index\.html(?:[?\s]) [NC]
 RewriteRule ^(?:dist/)?index\.html$ https://pensediferente.tec.br/ [R=301,L,NE]
@@ -40,7 +40,7 @@ ErrorDocument 404 /404.html
 RewriteCond %{ENV:REDIRECT_STATUS} !^404$
 RewriteCond %{THE_REQUEST} \s/+dist(?:[/\s?]) [NC]
 RewriteRule ^ - [R=404,L]
-RewriteRule ^((?:assets/[^?]+|api/[^?]+|styles\.css|site\.js|internal\.js|tracker\.js|projetos\.js|privacidade\.html|robots\.txt|sitemap\.xml|404\.html))$ - [END]
+RewriteRule ^((?:assets/[^?]+|api/[^?]+|styles\.css|site\.js|internal\.js|privacy(?:-config|-vendors)?\.js|tracker\.js|projetos\.js|privacidade\.html|robots\.txt|sitemap\.xml|404\.html))$ - [END]
 RewriteRule ^metricas/$ api/metricas-painel.php [END]
 RewriteRule ^(servicos|servicos/criacao-de-sites|servicos/landing-pages|servicos/automacoes|servicos/sistemas-sob-medida|servicos/inteligencia-artificial|projetos|projetos/linave-vieira|projetos/nagomi|projetos/autokar|projetos/clube-dos-magnatas|projetos/codigo-dpv|projetos/nautubone|projetos/varixly|projetos/garimpbot|projetos/argos-base|projetos/adcombo-sales-bot|projetos/ideiabase-data-gateway|projetos/gatc-intelligence|projetos/argos-platform|guias|guias/site-institucional-ou-landing-page|guias/o-que-preparar-antes-de-contratar-um-site|metricas)/$ $1/index.html [END]
 RewriteRule ^$ index.html [END]

@@ -18,7 +18,7 @@ async function intercept(context){
  fs.mkdirSync(out,{recursive:true});
  const browser=await chromium.connectOverCDP(process.env.PD_CDP_URL||'http://127.0.0.1:9256');
  const context=await browser.newContext({reducedMotion:'reduce'});await intercept(context);
- const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+ await require('./qa-privacy.cjs')(context);const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
  page.on('console',m=>{if(m.type()==='error'&&!(m.location().url||'').includes('/api/contato.php'))errors.push(m.text());});
  page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base)&&!r.url().includes('/api/'))resources.push({url:r.url(),status:r.status()});});
  const axePath=process.env.PD_AXE_PATH;

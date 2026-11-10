@@ -8,7 +8,7 @@
       "url": "https://pensediferente.tec.br/",
       "status": 200,
       "location": null,
-      "bytes": 38076,
+      "bytes": 43257,
       "passed": true,
       "errors": []
     },
@@ -16,7 +16,7 @@
       "url": "https://pensediferente.tec.br/servicos/",
       "status": 200,
       "location": null,
-      "bytes": 9319,
+      "bytes": 13029,
       "passed": true,
       "errors": []
     },
@@ -24,7 +24,7 @@
       "url": "https://pensediferente.tec.br/servicos/criacao-de-sites/",
       "status": 200,
       "location": null,
-      "bytes": 14459,
+      "bytes": 18180,
       "passed": true,
       "errors": []
     },
@@ -32,7 +32,7 @@
       "url": "https://pensediferente.tec.br/servicos/landing-pages/",
       "status": 200,
       "location": null,
-      "bytes": 15371,
+      "bytes": 19094,
       "passed": true,
       "errors": []
     },
@@ -40,7 +40,7 @@
       "url": "https://pensediferente.tec.br/servicos/automacoes/",
       "status": 200,
       "location": null,
-      "bytes": 16401,
+      "bytes": 20110,
       "passed": true,
       "errors": []
     },
@@ -48,7 +48,7 @@
       "url": "https://pensediferente.tec.br/servicos/sistemas-sob-medida/",
       "status": 200,
       "location": null,
-      "bytes": 16674,
+      "bytes": 20422,
       "passed": true,
       "errors": []
     },
@@ -56,7 +56,7 @@
       "url": "https://pensediferente.tec.br/servicos/inteligencia-artificial/",
       "status": 200,
       "location": null,
-      "bytes": 15391,
+      "bytes": 19098,
       "passed": true,
       "errors": []
     },
@@ -64,7 +64,7 @@
       "url": "https://pensediferente.tec.br/projetos/",
       "status": 200,
       "location": null,
-      "bytes": 23561,
+      "bytes": 27322,
       "passed": true,
       "errors": []
     },
@@ -72,7 +72,7 @@
       "url": "https://pensediferente.tec.br/projetos/linave-vieira/",
       "status": 200,
       "location": null,
-      "bytes": 9560,
+      "bytes": 14459,
       "passed": true,
       "errors": []
     },
@@ -80,7 +80,7 @@
       "url": "https://pensediferente.tec.br/projetos/nagomi/",
       "status": 200,
       "location": null,
-      "bytes": 9546,
+      "bytes": 13510,
       "passed": true,
       "errors": []
     },
@@ -88,7 +88,7 @@
       "url": "https://pensediferente.tec.br/projetos/autokar/",
       "status": 200,
       "location": null,
-      "bytes": 9414,
+      "bytes": 13289,
       "passed": true,
       "errors": []
     },
@@ -96,7 +96,7 @@
       "url": "https://pensediferente.tec.br/projetos/clube-dos-magnatas/",
       "status": 200,
       "location": null,
-      "bytes": 9623,
+      "bytes": 13333,
       "passed": true,
       "errors": []
     },
@@ -104,7 +104,7 @@
       "url": "https://pensediferente.tec.br/projetos/codigo-dpv/",
       "status": 200,
       "location": null,
-      "bytes": 9444,
+      "bytes": 13755,
       "passed": true,
       "errors": []
     },
@@ -112,7 +112,7 @@
       "url": "https://pensediferente.tec.br/projetos/nautubone/",
       "status": 200,
       "location": null,
-      "bytes": 9463,
+      "bytes": 13173,
       "passed": true,
       "errors": []
     },
@@ -120,7 +120,7 @@
       "url": "https://pensediferente.tec.br/projetos/varixly/",
       "status": 200,
       "location": null,
-      "bytes": 9404,
+      "bytes": 13114,
       "passed": true,
       "errors": []
     },
@@ -128,7 +128,7 @@
       "url": "https://pensediferente.tec.br/projetos/garimpbot/",
       "status": 200,
       "location": null,
-      "bytes": 12055,
+      "bytes": 15749,
       "passed": true,
       "errors": []
     },
@@ -136,7 +136,7 @@
       "url": "https://pensediferente.tec.br/projetos/argos-base/",
       "status": 200,
       "location": null,
-      "bytes": 11577,
+      "bytes": 15287,
       "passed": true,
       "errors": []
     },
@@ -144,7 +144,7 @@
       "url": "https://pensediferente.tec.br/projetos/adcombo-sales-bot/",
       "status": 200,
       "location": null,
-      "bytes": 9763,
+      "bytes": 13441,
       "passed": true,
       "errors": []
     },
@@ -152,7 +152,7 @@
       "url": "https://pensediferente.tec.br/projetos/ideiabase-data-gateway/",
       "status": 200,
       "location": null,
-      "bytes": 9924,
+      "bytes": 13678,
       "passed": true,
       "errors": []
     },
@@ -160,7 +160,7 @@
       "url": "https://pensediferente.tec.br/projetos/gatc-intelligence/",
       "status": 200,
       "location": null,
-      "bytes": 9983,
+      "bytes": 13697,
       "passed": true,
       "errors": []
     },
@@ -168,7 +168,7 @@
       "url": "https://pensediferente.tec.br/projetos/argos-platform/",
       "status": 200,
       "location": null,
-      "bytes": 9798,
+      "bytes": 13508,
       "passed": true,
       "errors": []
     },
@@ -176,7 +176,7 @@
       "url": "https://pensediferente.tec.br/guias/",
       "status": 200,
       "location": null,
-      "bytes": 7587,
+      "bytes": 11297,
       "passed": true,
       "errors": []
     },
@@ -184,7 +184,7 @@
       "url": "https://pensediferente.tec.br/guias/site-institucional-ou-landing-page/",
       "status": 200,
       "location": null,
-      "bytes": 15920,
+      "bytes": 19654,
       "passed": true,
       "errors": []
     },
@@ -192,7 +192,7 @@
       "url": "https://pensediferente.tec.br/guias/o-que-preparar-antes-de-contratar-um-site/",
       "status": 200,
       "location": null,
-      "bytes": 15973,
+      "bytes": 19686,
       "passed": true,
       "errors": []
     },
@@ -200,7 +200,7 @@
       "url": "https://pensediferente.tec.br/privacidade.html",
       "status": 200,
       "location": null,
-      "bytes": 11567,
+      "bytes": 17950,
       "passed": true,
       "errors": []
     },
@@ -221,18 +221,18 @@
       "errors": []
     },
     {
-      "url": "https://pensediferente.tec.br/styles.css?v=c647752c6f1a",
+      "url": "https://pensediferente.tec.br/styles.css?v=83d0b7616e19",
       "status": 200,
       "location": null,
-      "bytes": 40512,
+      "bytes": 44570,
       "passed": true,
       "errors": []
     },
     {
-      "url": "https://pensediferente.tec.br/site.js?v=652044690bd2",
+      "url": "https://pensediferente.tec.br/site.js?v=3541ed2a523f",
       "status": 200,
       "location": null,
-      "bytes": 20237,
+      "bytes": 21987,
       "passed": true,
       "errors": []
     },
@@ -245,18 +245,18 @@
       "errors": []
     },
     {
-      "url": "https://pensediferente.tec.br/tracker.js?v=0e110daf6f36",
+      "url": "https://pensediferente.tec.br/tracker.js?v=10bf2b99d917",
       "status": 200,
       "location": null,
-      "bytes": 4017,
+      "bytes": 3517,
       "passed": true,
       "errors": []
     },
     {
-      "url": "https://pensediferente.tec.br/projetos.js?v=869fa94c1bd7",
+      "url": "https://pensediferente.tec.br/projetos.js?v=110595d4d8c4",
       "status": 200,
       "location": null,
-      "bytes": 17754,
+      "bytes": 22948,
       "passed": true,
       "errors": []
     },
@@ -912,7 +912,7 @@
       "url": "https://pensediferente.tec.br/nao-existe-seo-check/",
       "status": 404,
       "location": null,
-      "bytes": 4713,
+      "bytes": 8419,
       "passed": true,
       "errors": []
     },
@@ -920,7 +920,7 @@
       "url": "https://pensediferente.tec.br/servicos/inexistente/",
       "status": 404,
       "location": null,
-      "bytes": 4713,
+      "bytes": 8419,
       "passed": true,
       "errors": []
     },
@@ -928,7 +928,7 @@
       "url": "https://pensediferente.tec.br/dist/projetos/inexistente/",
       "status": 404,
       "location": null,
-      "bytes": 4713,
+      "bytes": 8419,
       "passed": true,
       "errors": []
     },
@@ -936,7 +936,7 @@
       "url": "https://pensediferente.tec.br/projetos/rota/",
       "status": 404,
       "location": null,
-      "bytes": 4713,
+      "bytes": 8419,
       "passed": true,
       "errors": []
     },
@@ -944,7 +944,7 @@
       "url": "https://pensediferente.tec.br/qualquer.html",
       "status": 404,
       "location": null,
-      "bytes": 4713,
+      "bytes": 8419,
       "passed": true,
       "errors": []
     },

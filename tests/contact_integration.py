@@ -138,6 +138,36 @@ class ContactIntegration(unittest.TestCase):
         self.assertEqual(self.request(self.payload,headers={'X-PD-Metrics':'1','DNT':'1'})[0],200)
         self.assertEqual(len(self.smtp.messages),1)
         self.assertFalse((self.private/'metrics/aggregate.sqlite').exists())
+    def test_context_is_optional_and_requires_explicit_current_permission(self):
+        time.sleep(2.1)
+        context={'version':1,'events':[{'kind':'page','path':'/servicos/'}]}
+        self.assertEqual(self.request(self.payload|{'context':context})[0],200)
+        body=email.message_from_bytes(self.smtp.messages[0]).get_payload(decode=True).decode()
+        self.assertNotIn('Contexto do atendimento',body)
+        self.assertNotIn('/servicos/',body)
+    def test_authorized_context_is_allowlisted_and_does_not_duplicate_email(self):
+        time.sleep(2.1)
+        context={'version':1,'events':[
+            {'kind':'page','path':'/servicos/'},
+            {'kind':'project','path':'/projetos/linave-vieira/'},
+            {'kind':'page','path':'/?email=private@example.com'},
+            {'kind':'page','path':'/not-a-page/'},
+            {'kind':'project','path':'/servicos/'},
+            {'kind':'page','path':'/','extra':'private input'},
+        ]}
+        self.assertEqual(self.request(self.payload|{'contextConsent':True,'context':context})[0],200)
+        body=email.message_from_bytes(self.smtp.messages[0]).get_payload(decode=True).decode()
+        self.assertIn('Página: /servicos/',body)
+        self.assertIn('Ficha: /projetos/linave-vieira/',body)
+        for excluded in ['private@example.com','not-a-page','private input','Ficha: /servicos/']: self.assertNotIn(excluded,body)
+        self.assertEqual(self.request(self.payload)[0],200)
+        self.assertEqual(len(self.smtp.messages),1)
+    def test_invalid_or_oversized_context_never_blocks_contact(self):
+        time.sleep(2.1)
+        context={'version':1,'events':[{'kind':'page','path':'/'}]*21}
+        self.assertEqual(self.request(self.payload|{'contextConsent':True,'context':context})[0],200)
+        body=email.message_from_bytes(self.smtp.messages[0]).get_payload(decode=True).decode()
+        self.assertNotIn('Contexto do atendimento',body)
     def test_auth_failure_preserves_retry(self):
         time.sleep(2.1);self.smtp.mode='fail'
         self.assertEqual(self.request(self.payload)[0],503);self.assertFalse(self.smtp.messages)

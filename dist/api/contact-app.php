@@ -31,6 +31,24 @@ function database(string $privateDir): PDO {
     return $db;
 }
 
+function contactContext(array $input): string {
+    // Optional context can never prevent a commercial request from being delivered.
+    if (($input['contextConsent'] ?? false) !== true) return '';
+    $context = $input['context'] ?? null;
+    if (!is_array($context) || ($context['version'] ?? null) !== 1
+        || !is_array($context['events'] ?? null) || !array_is_list($context['events'])
+        || count($context['events']) > 20) return '';
+    $pages = require __DIR__ . '/metrics-pages.php';
+    $lines = [];
+    foreach ($context['events'] as $event) {
+        if (!is_array($event) || count($event) !== 2 || !in_array($event['kind'] ?? null, ['page', 'project'], true)
+            || !is_string($event['path'] ?? null) || !in_array($event['path'], $pages, true)
+            || ($event['kind'] === 'project' && !preg_match('~^/projetos/[a-z0-9-]+/$~D', $event['path']))) continue;
+        $lines[] = ($event['kind'] === 'project' ? 'Ficha: ' : 'Página: ') . $event['path'];
+    }
+    return $lines ? "\n\nContexto do atendimento (autorizado no envio):\n" . implode("\n", $lines) : '';
+}
+
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
@@ -89,6 +107,7 @@ $email = field($input, 'email', 254);
 $phone = field($input, 'telefone', 30);
 $service = field($input, 'interesse', 80);
 $message = field($input, 'mensagem', 3000, true);
+$context = contactContext($input);
 $services = ['Site profissional', 'Página de venda', 'Perfil da Empresa no Google', 'Sistema ou plataforma', 'Automação ou integração', 'Inteligência artificial aplicada', 'Quero ajuda para definir'];
 if (mb_strlen($name) < 2 || !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($message) < 10 || !in_array($service, $services, true)) reply(422, 'Informe seu nome, um e-mail válido, o serviço e a descrição do projeto com pelo menos 10 caracteres.');
 if ($phone !== '' && !preg_match('/^[+()\d\s.\-]{7,30}$/D', $phone)) reply(422, 'Informe um telefone válido ou deixe o campo vazio.');
@@ -180,7 +199,7 @@ try {
     $mail->addReplyTo($email, $name);
     $mail->Subject = 'Solicitação comercial · ' . $service;
     $mail->isHTML(false);
-    $mail->Body = "Solicitação recebida pelo site Pense Diferente\n\nNome: {$name}\nE-mail: {$email}\nTelefone/WhatsApp: " . ($phone ?: 'Não informado') . "\nServiço: {$service}\n\nDescrição do projeto:\n{$message}\n\nReferência: {$requestId}";
+    $mail->Body = "Solicitação recebida pelo site Pense Diferente\n\nNome: {$name}\nE-mail: {$email}\nTelefone/WhatsApp: " . ($phone ?: 'Não informado') . "\nServiço: {$service}\n\nDescrição do projeto:\n{$message}{$context}\n\nReferência: {$requestId}";
     $mail->MessageID = '<' . $requestId . '@pensediferente.tec.br>';
     $mail->send();
     $update = $db->prepare('UPDATE submissions SET status = ? WHERE id = ?'); $update->execute(['sent', $requestId]);

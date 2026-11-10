@@ -82,6 +82,8 @@ Exemplo de corpo sintético:
 | `interesse` | String aparada de até 80 caracteres, obrigatoriamente na lista de serviços abaixo. |
 | `mensagem` | String aparada de 10 a 3.000 caracteres; permite quebras de linha. |
 | `website` | Honeypot. Deve permanecer vazio; valor considerado não vazio pelo PHP é rejeitado. |
+| `contextConsent` | Opcional, booleano estrito `true` somente se a preferência atual autorizar o resumo do atendimento. Ausência/recusa não afeta o formulário. |
+| `context` | Opcional: `{ "version": 1, "events": [{ "kind": "page", "path": "/servicos/" }] }`. Até 20 eventos `page`/`project`, com caminhos canônicos da allowlist pública. Campos extras, query/hash, destinos externos e caminhos desconhecidos são descartados. |
 
 Serviços aceitos, com correspondência exata:
 
@@ -93,7 +95,7 @@ Serviços aceitos, com correspondência exata:
 6. `Inteligência artificial aplicada`
 7. `Quero ajuda para definir`
 
-Os campos lidos por `field()` precisam ser UTF-8 válido e rejeitam caracteres de controle, exceto tabulação e quebras permitidas na mensagem. Os limites textuais são contados por mbstring, não pelo número de bytes. Campos ausentes ou de tipo diferente de string tornam-se vazios; os obrigatórios falham na validação seguinte. Chaves adicionais não entram no e-mail nem na impressão criptográfica.
+Os campos lidos por `field()` precisam ser UTF-8 válido e rejeitam caracteres de controle, exceto tabulação e quebras permitidas na mensagem. Os limites textuais são contados por mbstring, não pelo número de bytes. Campos ausentes ou de tipo diferente de string tornam-se vazios; os obrigatórios falham na validação seguinte. Chaves adicionais não entram no e-mail nem na impressão criptográfica. Desde 10/11/2026, o contexto autorizado pode entrar no e-mail como seção separada; ele não integra o fingerprint comercial nem é salvo no SQLite. Assim, revogar ou mudar o percurso durante uma retentativa não provoca duplicidade. Contexto inválido é descartado sem bloquear o contato. Veja [cookies e privacidade](cookies-e-privacidade.md).
 
 O corpo completo tem limite de 18.000 bytes. O servidor confere `Content-Length` quando disponível e também limita a leitura efetiva, independentemente desse cabeçalho. O tipo aceito é `application/json`, admitindo parâmetros como `charset=utf-8`. JSON inválido, profundidade acima de 16 ou corpo que não represente objeto são rejeitados.
 

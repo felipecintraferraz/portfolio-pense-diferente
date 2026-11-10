@@ -20,6 +20,7 @@ for (const viewport of [{name: "desktop", width: 1440, height: 1000}, {name: "ce
       cy.viewport(viewport.width, viewport.height);
       cy.intercept("GET", "**/api/contato.php", {statusCode: 503, body: {ok: false}});
       cy.visit("/");
+      cy.get("[data-privacy-reject]").click();
       cy.get("#show-more").then(($button) => { if (!$button.prop("hidden")) cy.wrap($button).click(); });
     });
     for (const [id, label, interest] of cases) {

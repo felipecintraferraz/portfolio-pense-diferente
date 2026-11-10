@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "checks": [
+    "desktop: primeira visita, teclado, edição, persistência, revogação e contato com/sem percurso",
+    "desktop: fechar sem escolher permanece fechado na mesma sessão",
+    "celular: primeira visita, teclado, edição, persistência, revogação e contato com/sem percurso",
+    "celular: fechar sem escolher permanece fechado na mesma sessão",
+    "política acessível pela primeira tela sem reabrir o popup",
+    "armazenamento bloqueado: coleta permanece desativada",
+    "preferência corrompida: coleta permanece desativada",
+    "opt-out antigo: coleta permanece desativada",
+    "ausência de opt-out antigo: coleta permanece desativada",
+    "nova configuração exige nova autorização somente para as finalidades alteradas",
+    "GA4 e Clarity simulados: categorias independentes, bloqueio prévio, sem duplicação e parada após revogação",
+    "celular 320×568: rolagem interna e controles acessíveis com todos os detalhes abertos",
+    "SDK Clarity real: captura autorizada, parada sem reinício automático e reativação sem reinjetar tag",
+    "doNotTrack bloqueia métricas e terceiros mesmo após aceitar",
+    "globalPrivacyControl bloqueia métricas e terceiros mesmo após aceitar",
+    "limite de 20 eventos, expiração do percurso, revogação entre abas e validade da preferência"
+  ],
+  "externalEmail": 0,
+  "thirdPartyAccountsUsed": 0,
+  "vendors": "Google simulated; Clarity simulated and real SDK with intercepted transport",
+  "screenshots": [
+    "celular-320-rolagem.png",
+    "celular-fechado.png",
+    "celular-fornecedores-configurados.png",
+    "celular-popup.png",
+    "celular-preferencias.png",
+    "desktop-fechado.png",
+    "desktop-popup.png",
+    "desktop-preferencias.png"
+  ]
+}

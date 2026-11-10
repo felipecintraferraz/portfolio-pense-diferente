@@ -6,7 +6,7 @@ const base=process.env.PD_BASE_URL||'http://127.0.0.1:8081';
  const browser=await chromium.connectOverCDP(process.env.PD_CDP_URL||'http://127.0.0.1:9241');
  const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
  await context.route('**/api/metricas.php',route=>route.fulfill({status:202,json:{ok:true}}));
- const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await require('./qa-privacy.cjs')(context);const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/api/contato.php',route=>route.fulfill({status:200,json:{ok:true,token:'synthetic-no-email',turnstile:{enabled:false}}}));
  const checks=[];const pass=name=>checks.push({name,passed:true});
  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('.project-card').first().waitFor();
