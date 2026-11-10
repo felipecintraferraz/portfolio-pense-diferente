@@ -547,3 +547,21 @@ body,.hero,.projects,.automation,.services,.about,.contact,.site-footer,.privacy
 .home-guides{border-top:1px solid var(--line)}
 @media(max-width:820px){.page-main{padding-top:22px}.breadcrumbs{margin-bottom:35px}.page-heading{margin-bottom:35px}.guide-card{padding:24px}.page-heading h1{font-size:clamp(39px,6.8vw,62px)}}
 @media(max-width:640px){.guide-grid,.case-page-gallery{grid-template-columns:1fr}.guide-card{padding:24px 20px}.content-section{margin:35px 0}.page-heading h1{font-size:41px}.page-lead{font-size:17px}.case-page-cover .technical-visual{min-height:230px}.case-page-cover .technical-copy .mock-title{font-size:25px}.case-page-cover .technical-image{height:140px}.page-cta h2{font-size:32px}.case-page-gallery img{max-height:none}.case-page-cover{margin-bottom:35px}.breadcrumbs{font-size:11px}.directory-services .service h2{font-size:29px}}
+
+#case-conversation p{margin-bottom:14px}
+
+/* Atalhos orientados às necessidades do visitante. */
+.needs{padding:42px 0 48px;border-bottom:1px solid var(--line);background:#10110f}
+.needs-heading{display:flex;align-items:baseline;gap:25px;margin-bottom:18px}
+.needs-heading .eyebrow{color:var(--muted)}
+.needs h2{font:700 clamp(25px,3vw,36px)/1.1 var(--display);letter-spacing:-.05em}
+.needs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.needs-grid a{min-height:94px;padding:15px;background:#171a14;border:1px solid #393f32;border-radius:7px;display:grid;grid-template-columns:1fr auto;gap:10px;align-content:space-between;transition:border-color .2s,background .2s}
+.needs-grid a:hover{border-color:var(--lime);background:#20271a}
+.needs-grid span{grid-column:1/-1;color:var(--lime);font:500 10px/1 var(--mono)}
+.needs-grid strong{font-size:13px;line-height:1.4}
+.needs-grid svg{width:17px;height:17px;color:var(--lime)}
+.needs :focus-visible{outline-color:var(--lime)}
+.contact-form .form-intro{font-size:13px;line-height:1.5;color:#c0c5b6;margin:-8px 0 19px}
+@media(max-width:820px){.needs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.needs{padding:32px 0 38px}.needs-heading{align-items:flex-start;flex-direction:column;gap:8px}.needs-grid a{min-height:96px;padding:13px}.needs-grid strong{font-size:12px}}
