@@ -64,6 +64,8 @@ const projectData = [
     summary: "Experiências digitais para conteúdo editorial e comunidades.",
     objective: "Reunir a leitura editorial e a participação em comunidades no mesmo ambiente.",
     approach: "O feed combina espaço editorial, conversas e atalhos de descoberta. As seções têm papéis próprios para orientar o visitante entre leitura e participação.",
+    closing: "Seu conteúdo e sua comunidade precisam de um espaço próprio? Conte como as pessoas participam hoje.",
+    cta: "Conversar sobre minha plataforma", interest: "Sistema ou plataforma",
     cover: { image: "assets/magnatas.webp", alt: "Marca do Clube dos Magnatas", kicker: "REVISTA E COMUNIDADE", line: "Clube dos Magnatas", caption: "Editorial · Feed · Comunidades" },
   },
   {
@@ -72,6 +74,8 @@ const projectData = [
     summary: "Páginas de venda para especialistas e consultores.",
     objective: "Tornar compreensível uma oferta de consultoria com escopo, público e próximos passos definidos.",
     approach: "A página abre com o problema que leva à consultoria, mostra o formato da sessão e detalha o que a pessoa pode esperar antes de avançar para a reserva.",
+    closing: "Sua oferta precisa de uma página que explique os próximos passos? Conte para nós sobre ela.",
+    cta: "Conversar sobre minha página", interest: "Página de venda",
     cover: { image: "assets/rota.webp", alt: "Leonardo Santos, responsável pela consultoria Rota do Faturamento", kicker: "CONSULTORIA ESTRATÉGICA", line: "Rota do Faturamento", caption: "Estratégia para a operação comercial" },
   },
   {
@@ -93,6 +97,8 @@ const projectData = [
     summary: "Páginas comerciais adaptadas a diferentes idiomas, moedas e mercados.",
     objective: "Direcionar visitantes de mercados diferentes para a oferta correspondente ao seu país.",
     approach: "Um seletor reúne Sérvia, Bósnia e Herzegovina, Montenegro, Kosovo e Turquia. Cada versão apresenta idioma, moeda e informações de pedido adequados ao mercado.",
+    closing: "Precisa apresentar sua oferta para públicos de diferentes mercados? Conte para nós quais são seus desafios.",
+    cta: "Conversar sobre minha página", interest: "Página de venda",
     cover: { image: "assets/nautubone.webp", alt: "Embalagem exibida no site Nautubone", kicker: "EXPERIÊNCIA MULTIMERCADO", line: "Nautubone", caption: "País, idioma e moeda" },
   },
   {
@@ -101,6 +107,8 @@ const projectData = [
     summary: "Experiência de venda adaptada ao idioma e à moeda do público.",
     objective: "Apresentar o produto e as condições de pedido a visitantes na Tailândia.",
     approach: "A página usa tailandês e preço em baht. As condições de confirmação do pedido e pagamento na entrega aparecem ao longo da jornada para esclarecer o processo.",
+    closing: "Sua oferta precisa falar com um público em outro mercado? Conte para nós o que você quer apresentar.",
+    cta: "Conversar sobre minha página", interest: "Página de venda",
     cover: { image: "assets/varixly.webp", alt: "Embalagem de produto exibida na página tailandesa", kicker: "PÁGINA LOCALIZADA", line: "Varixly", caption: "Tailândia · ภาษาไทย" },
   },
 ];
@@ -110,7 +118,7 @@ projectData.push(
   {
     id: "garimpbot", visible: true, category: "ia", categories: ["ia", "automacao"], sector: "IA aplicada · Curadoria e publicação",
     title: "GarimpBot", domain: "Curadoria → IA → WhatsApp", maturity: "Solução demonstrável", private: true,
-    summary: "Produtos verificados, headlines criadas e avaliadas por IA e publicações no WhatsApp.",
+    summary: "Menos trabalho manual para selecionar ofertas e preparar publicações no WhatsApp.",
     objective: "Reduzir a rotina manual de selecionar ofertas da Amazon Brasil e preparar conteúdo comercial para um canal de afiliados.",
     approach: "O sistema mantém produtos por ASIN, classifica categorias e prioriza oportunidades por scoring. Antes do envio, confere preço, disponibilidade, imagem e link. Rotação editorial, memória de marcas e quarentena evitam repetição. O estado e os registros de envio são persistidos para recuperação após falhas.",
     details: [
@@ -122,12 +130,14 @@ projectData.push(
       {src: "assets/garimpbot-fone.webp", width: 246, height: 480, alt: "Publicação real de fones soundcore Sport X20 com a headline O TREINO MUDA A ESCOLHA DO FONE", caption: "Produto, contexto de uso e headline na mesma publicação."},
       {src: "assets/garimpbot-relogio.webp", width: 246, height: 530, alt: "Publicação real de relógio GMT com a headline VIAGENS PEDEM MAIS QUE HORA LOCAL", caption: "A função GMT dá contexto à mensagem sobre viagens."}
     ],
+    closing: "Sua equipe dedica tempo a selecionar produtos e preparar publicações? Conte como funciona sua rotina.",
+    cta: "Conversar sobre automação", interest: "Automação ou integração",
     cover: {image: "assets/garimpbot-fone.webp", alt: "Exemplo de publicação comercial do GarimpBot no WhatsApp", kicker: "CURADORIA + IA GENERATIVA", line: "Do produto à publicação.", caption: "Geração · Validação · Distribuição"}
   },
   {
     id: "argosbase", visible: true, category: "ia", categories: ["ia", "automacao"], sector: "Inteligência de mercado · Relatórios",
     title: "Argos.base", domain: "Dados → Análise → Telegram", maturity: "Solução demonstrável", private: true,
-    summary: "Indicadores de mercado transformados em análises e relatórios recorrentes no Telegram.",
+    summary: "Informações de mercado organizadas em análises e relatórios recorrentes no Telegram.",
     objective: "Acompanhar sinais de interesse de busca e entregar uma leitura gerencial recorrente, com histórico e evidências.",
     approach: "Coleta pela DataForSEO, monitoramento de termos e regiões e séries históricas em SQLite. A watchlist documentada acompanha 23 termos no Brasil e nas 27 UFs. O processamento detecta alterações relevantes e usa IA para interpretar os indicadores. Mensagens diárias e fechamentos periódicos têm fluxos de entrega próprios.",
     details: [
@@ -139,36 +149,44 @@ projectData.push(
       {src: "assets/argos-relatorio.webp", width: 608, height: 725, alt: "Captura real do Telegram com análise do Argos.base e entrega de relatório semanal em PDF", caption: "Análise em mensagem e fechamento semanal em PDF."},
       {src: "assets/argos-identidade.webp", width: 445, height: 466, alt: "Identidade do grupo Argos Gestão de Tráfego no Telegram, com coruja robótica", caption: "Identidade do grupo particular de distribuição."}
     ],
+    closing: "Você precisa acompanhar informações de mercado sem reunir tudo manualmente? Conte o que gostaria de observar.",
+    cta: "Conversar sobre análise de dados", interest: "Inteligência artificial aplicada",
     cover: {image: "assets/argos-identidade.webp", alt: "Identidade da solução Argos.base", kicker: "INTELIGÊNCIA DE MERCADO", line: "Dados que viram leitura.", caption: "Histórico · IA · Relatórios"}
   },
   {
     id: "adcombo", visible: true, category: "automacao", sector: "Operação comercial · Integrações",
     title: "AdCombo Sales Bot", domain: "Pedido → Status → Telegram", maturity: "Funcionalidades implementadas", private: true,
-    summary: "Pedidos, mudanças de status e relatórios comerciais conectados ao Telegram.",
+    summary: "Acompanhamento de pedidos e alertas para reduzir consultas repetidas.",
     objective: "Centralizar o acompanhamento de pedidos recebidos por landing pages e avisar quando uma venda é aprovada.",
     approach: "A landing registra o identificador do pedido por webhook. Postbacks da AdCombo atualizam os estados no SQLite. Aprovações disparam notificações no Telegram com controle de duplicidade. Tabelas PNG são produzidas com Matplotlib e enviadas às 13h e às 22h, no fuso America/Sao_Paulo, ou por comandos administrativos.",
     details: [["Aplicação comercial", "A arquitetura pode ser adaptada para alertas de pedidos, mudanças de status e relatórios gerenciais. A integração demonstrada é com AdCombo; outros sistemas dependem de implementação e validação próprias."]],
     flow: ["Pedido", "Postback", "Histórico", "Alerta"],
+    closing: "Acompanhar pedidos e mudanças de status exige consultas repetidas? Conte como sua operação funciona hoje.",
+    cta: "Conversar sobre minha operação", interest: "Automação ou integração",
     cover: {kicker: "VENDAS + AUTOMAÇÃO", line: "Acompanhar sem consultar toda hora.", caption: "Pedidos · Status · Relatórios"}
   },
   {
     id: "ideiabase", visible: true, category: "plataforma", sector: "Infraestrutura de dados · APIs",
     title: "IDEIABASE Data Gateway", domain: "Fontes → Dados → API", maturity: "Núcleo implementado e validado", private: true,
-    summary: "Uma camada de dados com origem, histórico e atualização rastreáveis.",
+    summary: "Informações de diferentes fontes reunidas para consulta, com origem e histórico.",
     objective: "Reunir e normalizar informações operacionais para consulta por aplicações e ferramentas de análise.",
     approach: "Adaptadores conectam fontes, normalizam dados e preservam o último snapshot válido no PostgreSQL. APIs estruturadas de leitura expõem origem, idade da informação e histórico, com autenticação e controle de acesso. O repositório documenta integração privada por MCP e validação dos adaptadores AdCombo e MonadLead.",
     details: [["Maturidade", "O núcleo de ingestão, persistência e consulta tem implementação e evidências documentadas. Novas fontes têm gates próprios: componentes offline e integrações pendentes não representam conectores disponíveis. O gateway fornece dados para aplicações inteligentes; a V1 não depende de IA generativa."]],
     flow: ["Fontes", "Normalização", "Histórico", "API"],
+    closing: "Seus dados estão espalhados entre ferramentas? Conte quais informações você precisa reunir.",
+    cta: "Conversar sobre integração de dados", interest: "Sistema ou plataforma",
     cover: {kicker: "DADOS COM PROCEDÊNCIA", line: "Uma base para conectar decisões.", caption: "Integração · Origem · Atualização"}
   },
   {
     id: "gatc", visible: true, category: "ia", categories: ["ia", "automacao"], sector: "Análise publicitária · Engenharia de dados",
     title: "GATC Intelligence", domain: "Criativos → Análise → PDF", maturity: "Em validação progressiva", private: true,
-    summary: "Organização e análise de informações publicitárias, com relatórios em PDF.",
+    summary: "Informações publicitárias públicas organizadas para investigação e análise.",
     objective: "Transformar informações públicas do Google Ads Transparency Center em uma base organizada para análise.",
     approach: "Pipeline de coleta, normalização, classificação de criativos, estatísticas, gráficos e PDF. O enriquecimento de landing pages, a interpretação por IA e a entrega pelo Telegram são etapas opcionais implementadas. O estado por execução permite retomar trabalhos interrompidos.",
     details: [["O que já foi validado", "Há gates reais documentados com amostras de 10, 100 e 500 criativos e geração de PDF. A validação no teto de 10.000 ainda não está concluída. IA e Telegram foram desativados nesses gates; o enriquecimento depende de URLs disponíveis na fonte. O projeto não mede conversão, investimento nem resultados privados dos anunciantes."]],
     flow: ["Criativos", "Classificação", "Estatísticas", "PDF"],
+    closing: "Você precisa organizar informações públicas para investigar um mercado? Conte o que gostaria de analisar.",
+    cta: "Conversar sobre análise de dados", interest: "Inteligência artificial aplicada",
     cover: {kicker: "ANÁLISE PUBLICITÁRIA", line: "Informação organizada para investigar.", caption: "Coleta · Classificação · Relatório"}
   },
   {
@@ -179,6 +197,8 @@ projectData.push(
     approach: "O núcleo de coleta, detecção de variações, gráficos e digest existe. A arquitetura da plataforma inclui interface React, serviços Python, PostgreSQL, gateway e autenticação com 2FA. O código possui serviços de autenticação, BFF, dashboards e integração com Power BI, em uma estrutura separada por responsabilidades.",
     details: [["O que continua em desenvolvimento", "A experiência completa multiusuário, expansão de conectores e evolução dos dashboards seguem o roadmap. A existência dos serviços não significa que toda a plataforma esteja homologada ou disponível comercialmente. Este case apresenta engenharia em desenvolvimento, sem acesso público."]],
     flow: ["Fontes", "Gateway", "Análise", "Interface"],
+    closing: "Você está pensando em uma plataforma para reunir informações e análises? Conte o que precisa acompanhar.",
+    cta: "Conversar sobre minha plataforma", interest: "Sistema ou plataforma",
     cover: {kicker: "PLATAFORMA EM EVOLUÇÃO", line: "Do núcleo à experiência completa.", caption: "Dados · Acesso · Visualização"}
   }
 );

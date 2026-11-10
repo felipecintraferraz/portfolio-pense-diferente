@@ -21,8 +21,8 @@
   <meta name="theme-color" content="#10110f">
   <title>Pense Diferente — Sites, automações e IA aplicada</title>
   <link rel="icon" type="image/svg+xml" href="assets/marca.svg">
-  <link rel="stylesheet" href="styles.css?v=20261110-copy">
-  <script defer src="projetos.js?v=20261110-copy"></script>
+  <link rel="stylesheet" href="styles.css?v=20261110-jornada">
+  <script defer src="projetos.js?v=20261110-jornada"></script>
   <script defer src="site.js?v=20261110-copy"></script>
 </head>
 <body id="topo">
@@ -101,6 +101,18 @@
       <div class="shell hero-footer"><span><i></i> DE JUIZ DE FORA PARA TODO O BRASIL</span><a href="#projetos">01 / PROJETOS SELECIONADOS <svg><use href="#i-down"/></svg></a></div>
     </section>
 
+    <section class="needs" aria-labelledby="needs-title">
+      <div class="shell">
+        <div class="needs-heading"><p class="eyebrow">POR ONDE COMEÇAR</p><h2 id="needs-title">O que você quer resolver?</h2></div>
+        <div class="needs-grid">
+          <a href="#contato" data-interest="Site profissional"><span>01</span><strong>Apresentar meu negócio</strong><svg><use href="#i-up"/></svg></a>
+          <a href="#contato" data-interest="Sistema ou plataforma"><span>02</span><strong>Organizar pedidos e operação</strong><svg><use href="#i-up"/></svg></a>
+          <a href="#contato" data-interest="Automação ou integração"><span>03</span><strong>Reduzir tarefas repetitivas</strong><svg><use href="#i-up"/></svg></a>
+          <a href="#contato" data-interest="Quero ajuda para definir"><span>04</span><strong>Ainda preciso de ajuda para definir</strong><svg><use href="#i-up"/></svg></a>
+        </div>
+      </div>
+    </section>
+
     <section id="projetos" class="section projects">
       <div class="shell">
         <p class="eyebrow section-label"><span>01</span> / PORTFÓLIO</p>
@@ -131,7 +143,7 @@
         <p class="eyebrow section-label"><span>02</span> / AUTOMAÇÕES &amp; IA APLICADA</p>
         <div class="section-intro">
           <h2 id="automation-title">Menos repetição.<br>Mais possibilidade<span>.</span></h2>
-          <p>Coletar, conferir, interpretar e entregar. Projetos particulares mostram como conectamos essas etapas na prática.</p>
+          <p>Acompanhar informações, preparar publicações ou organizar pedidos pode tomar tempo. Estes projetos mostram como a tecnologia pode apoiar essas rotinas.</p>
         </div>
         <p class="private-notice">Projetos particulares, sem acesso público. As capturas demonstram os sistemas reais; você pode ampliá-las para ver os detalhes.</p>
         <article class="feature-case garimp-feature" data-project-feature="garimpbot" aria-labelledby="garimp-title" hidden>
@@ -141,7 +153,7 @@
           </div>
           <div class="feature-columns">
             <div class="feature-description">
-              <h4>Uma oferta passa por várias decisões antes de chegar ao grupo.</h4>
+              <h4>Menos etapas manuais entre a escolha do produto e a publicação.</h4>
               <p>O GarimpBot seleciona produtos da Amazon Brasil, confere os dados e prepara a publicação. A IA cria e avalia a headline; a integração com o WhatsApp entrega a mensagem.</p>
               <p>A curadoria combina categorias, scoring comercial e memória do que já foi publicado. Preço, estoque, imagem e link são conferidos antes do envio.</p>
               <div class="feature-tags"><span>Curadoria de produtos</span><span>Conteúdo com IA</span><span>WhatsApp</span></div>
@@ -172,7 +184,7 @@
           </div>
           <div class="feature-columns">
             <div class="feature-description">
-              <h4>Dos sinais do mercado a uma leitura que chega até você.</h4>
+              <h4>Acompanhar sinais do mercado de forma simples para você.</h4>
               <p>O Argos.base coleta indicadores, mantém o histórico e identifica mudanças relevantes. A IA interpreta as evidências, e o Telegram recebe análises diárias e relatórios periódicos.</p>
               <p>A watchlist documentada acompanha 23 termos no Brasil e nas 27 UFs. Gráficos e PDFs são produzidos por código; orçamento de APIs e recuperação de entregas fazem parte da operação.</p>
               <div class="data-flow" aria-label="Fluxo do Argos.base"><span>Dados</span><b aria-hidden="true">→</b><span>Processamento</span><b aria-hidden="true">→</b><span>Análise por IA</span><b aria-hidden="true">→</b><span>Relatório</span><b aria-hidden="true">→</b><span>Telegram</span></div>
@@ -268,12 +280,13 @@
         <div class="contact-grid">
           <div class="contact-copy">
             <h2>O que você <br>quer tirar<br>do papel<span>?</span></h2>
-            <p>Conte o que seu negócio faz e o que você quer resolver. Com isso, conseguimos conversar sobre o escopo e preparar uma proposta.</p>
+            <p>Conte o que seu negócio faz e o que você quer resolver. Vamos analisar sua solicitação e conversar sobre suas necessidades, sem compromisso. Quando houver informações suficientes, podemos definir o escopo e preparar uma proposta.</p>
             <div class="contact-note"><i></i> Atendimento remoto em todo o Brasil</div>
             <a class="contact-email" href="mailto:contato@pensediferente.tec.br">contato@pensediferente.tec.br</a>
           </div>
           <form class="contact-form" id="brief-form" action="api/contato.php" method="post">
             <h3>Conte sobre seu projeto</h3>
+            <p class="form-intro">Não precisa chegar com uma solução pronta. Conte o que acontece hoje e o que gostaria de melhorar.</p>
             <label for="nome">Seu nome</label>
             <input id="nome" name="nome" required minlength="2" maxlength="100" autocomplete="name" placeholder="Como podemos chamar você?">
             <label for="email">E-mail</label>

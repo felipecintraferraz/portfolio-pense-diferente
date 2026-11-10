@@ -3,6 +3,15 @@ const cases = [
   ["autokar", "Conversar sobre meu site", "Site profissional"],
   ["nagomi", "Conversar sobre minha operação", "Sistema ou plataforma"],
   ["dpv", "Conversar sobre minha landing page", "Página de venda"],
+  ["magnatas", "Conversar sobre minha plataforma", "Sistema ou plataforma"],
+  ["nautubone", "Conversar sobre minha página", "Página de venda"],
+  ["varixly", "Conversar sobre minha página", "Página de venda"],
+  ["garimpbot", "Conversar sobre automação", "Automação ou integração"],
+  ["argosbase", "Conversar sobre análise de dados", "Inteligência artificial aplicada"],
+  ["adcombo", "Conversar sobre minha operação", "Automação ou integração"],
+  ["ideiabase", "Conversar sobre integração de dados", "Sistema ou plataforma"],
+  ["gatc", "Conversar sobre análise de dados", "Inteligência artificial aplicada"],
+  ["argosplatform", "Conversar sobre minha plataforma", "Sistema ou plataforma"],
 ];
 
 for (const viewport of [{name: "desktop", width: 1440, height: 1000}, {name: "celular", width: 390, height: 844}]) {
@@ -69,12 +78,21 @@ for (const viewport of [{name: "desktop", width: 1440, height: 1000}, {name: "ce
       cy.get("#nome").should("be.focused").and("have.value", "Pessoa teste");
       cy.get("#interesse").should("have.value", "Site profissional");
     });
-    it("não deixa a chamada de outro projeto aparecer numa ficha sem chamada própria", () => {
+    it("atualiza a chamada ao trocar de projeto", () => {
       cy.get('#project-grid .card-hit[data-project="linave"]').click();
-      cy.get("#case-contact").should("be.visible");
+      cy.get("#case-contact").should("have.text", "Conversar sobre meu site");
       cy.get("#case-dialog .case-close").click();
       cy.get('#project-grid .card-hit[data-project="magnatas"]').click();
-      cy.get("#case-conversation").should("not.be.visible");
+      cy.get("#case-contact").should("have.text", "Conversar sobre minha plataforma");
+    });
+    it("oferece atalhos de necessidade com interesse pré-selecionado", () => {
+      cy.get('.needs-grid a').should('have.length', 4).each(($link) => {
+        const interest = $link.attr('data-interest');
+        cy.wrap($link).click();
+        cy.location('hash').should('eq', '#contato');
+        cy.get('#interesse').should('have.value', interest);
+      });
+      cy.get('.form-intro').should('contain.text', 'Não precisa chegar com uma solução pronta');
     });
   });
 }
