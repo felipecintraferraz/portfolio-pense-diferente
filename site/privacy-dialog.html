@@ -1,15 +1,17 @@
-<dialog id="privacy-dialog" class="privacy-dialog" aria-labelledby="privacy-title" aria-describedby="privacy-description" data-clarity-mask="true">
-  <div class="privacy-heading"><p class="eyebrow">SUAS ESCOLHAS</p><button type="button" class="privacy-close" data-privacy-close aria-label="Fechar cookies e privacidade">×</button></div>
+<section id="privacy-dialog" class="privacy-banner" role="region" aria-labelledby="privacy-title" aria-describedby="privacy-description" data-clarity-mask="true" hidden>
+  <div class="privacy-shell">
+  <button type="button" class="privacy-close" data-privacy-close aria-label="Fechar cookies e privacidade">×</button>
   <div class="privacy-body">
-  <div data-privacy-screen="summary">
+  <div data-privacy-screen="summary" class="privacy-summary">
+    <div class="privacy-summary-copy">
     <h2 id="privacy-title" tabindex="-1">Cookies e privacidade</h2>
-    <p id="privacy-description">{{PRIVACY_SUMMARY}}</p>
-    <a class="privacy-policy" href="/privacidade.html">Política de privacidade</a>
+    <p id="privacy-description">{{PRIVACY_SUMMARY}} <a class="privacy-policy" href="/privacidade.html">Política de privacidade</a></p>
+    </div>
     <div class="privacy-actions">
       <button type="button" class="button privacy-choice" data-privacy-accept>Aceitar todos</button>
       <button type="button" class="button privacy-choice" data-privacy-reject>Recusar opcionais</button>
+      <button type="button" class="privacy-customize" data-privacy-customize>Personalizar</button>
     </div>
-    <button type="button" class="privacy-customize" data-privacy-customize>Personalizar</button>
   </div>
   <div data-privacy-screen="preferences" hidden>
     <h2 id="privacy-preferences-title" tabindex="-1">Suas preferências</h2>
@@ -37,4 +39,5 @@
   </div>
   </div>
   <p class="privacy-storage" role="status" hidden>Não foi possível salvar neste navegador. Os recursos opcionais permanecem desativados.</p>
-</dialog>
+  </div>
+</section>

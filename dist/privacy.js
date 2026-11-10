@@ -10,7 +10,7 @@
   const scopes = config.scopes || {};
   const denied = () => ({statistics: false, navigationAnalysis: false, contactContext: false});
   const dismissalScope = JSON.stringify(scopes);
-  let failed = false, origin, expiryTimer, contextTimer, dismissed = false, closingChoice = false;
+  let failed = false, origin, expiryTimer, contextTimer, dismissed = false;
   const signals = () => navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true;
   try {
     const probe = KEY + "_probe";
@@ -89,28 +89,33 @@
     dismissed = true;
     try { sessionStorage.setItem(DISMISSED, dismissalScope); } catch { /* Remains dismissed in this document. */ }
   }
-  function screen(name) {
+  function screen(name, focus = true) {
     for (const section of dialog.querySelectorAll("[data-privacy-screen]")) section.hidden = section.dataset.privacyScreen !== name;
     const details = name === "preferences";
     dialog.setAttribute("aria-labelledby", details ? "privacy-preferences-title" : "privacy-title");
     dialog.setAttribute("aria-describedby", details ? "privacy-preferences-description" : "privacy-description");
-    dialog.querySelector(details ? "#privacy-preferences-title" : "#privacy-title").focus({preventScroll: true});
+    if (focus) dialog.querySelector(details ? "#privacy-preferences-title" : "#privacy-title").focus({preventScroll: true});
     dialog.querySelector(".privacy-body").scrollTop = 0;
   }
   function open(trigger) {
-    if (dialog.open || typeof dialog.showModal !== "function") return;
-    origin = trigger || document.activeElement;
+    if (!dialog.hidden) return;
+    origin = trigger || (document.activeElement !== document.body ? document.activeElement : null);
     const current = choices();
     for (const key of Object.keys(current)) { const input = dialog.querySelector(`[name="${key}"]`); if (input) input.checked = current[key]; }
     dialog.querySelector(".privacy-storage").hidden = !failed;
     dialog.querySelector("[data-privacy-signals]").hidden = !signals();
-    dialog.showModal(); screen("summary");
+    dialog.hidden = false;
+    for (const link of document.querySelectorAll("[data-privacy-open]")) link.setAttribute("aria-expanded", "true");
+    screen("summary", Boolean(trigger));
   }
   function close(choice = false) {
-    closingChoice = choice;
+    const focusedInside = dialog.contains(document.activeElement);
     if (choice) { try { sessionStorage.removeItem(DISMISSED); } catch { /* Optional resources remain gated. */ } }
     else dismiss();
-    dialog.close();
+    dialog.hidden = true;
+    for (const link of document.querySelectorAll("[data-privacy-open]")) link.setAttribute("aria-expanded", "false");
+    if (focusedInside && origin?.isConnected && !dialog.contains(origin)) origin.focus({preventScroll: true});
+    else if (focusedInside) document.activeElement.blur();
   }
   function save(purposes) {
     try {
@@ -134,8 +139,6 @@
   });
   dialog.querySelector("[data-privacy-close]").addEventListener("click", () => close());
   dialog.querySelector(".privacy-policy").addEventListener("click", () => close());
-  dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
-  dialog.addEventListener("close", () => { if (!closingChoice) dismiss(); closingChoice = false; if (origin?.isConnected && origin !== document.body) origin.focus({preventScroll: true}); });
   dialog.querySelector("[data-privacy-customize]").addEventListener("click", () => screen("preferences"));
   dialog.querySelector("[data-privacy-back]").addEventListener("click", () => screen("summary"));
   dialog.querySelector("[data-privacy-accept]").addEventListener("click", () => save({statistics: true, navigationAnalysis: Boolean(config.clarityProjectId), contactContext: true}));
@@ -145,12 +148,9 @@
     navigationAnalysis: dialog.querySelector('[name="navigationAnalysis"]')?.checked === true,
     contactContext: dialog.querySelector('[name="contactContext"]').checked
   }));
-  dialog.addEventListener("keydown", event => {
-    if (event.key !== "Tab") return;
-    const controls = [...dialog.querySelectorAll('a[href],button:not(:disabled),input:not(:disabled),summary')].filter(el => el.getClientRects().length);
-    const first = controls[0], last = controls.at(-1), active = document.activeElement;
-    if (event.shiftKey && (active === first || !controls.includes(active))) { event.preventDefault(); last.focus(); }
-    else if (!event.shiftKey && (active === last || !controls.includes(active))) { event.preventDefault(); first.focus(); }
+  // A non-modal banner must leave page interaction, focus and scrolling available.
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !dialog.hidden && !document.querySelector("dialog[open]")) close();
   });
   window.addEventListener("storage", event => {
     if (event.key === KEY || event.key === null) {
@@ -162,7 +162,7 @@
   window.addEventListener("pageshow", refresh);
   refresh();
   if (allowed("contactContext")) record("page", page);
-  // Fragment navigation may move focus after deferred scripts. Open after that navigation.
+  // Show the bottom banner without moving focus away from the page on first visit.
   const autoOpen = () => { if (!validChoice() && !dismissed) open(); };
   if (document.readyState === "complete") autoOpen();
   else window.addEventListener("load", autoOpen, {once: true});
