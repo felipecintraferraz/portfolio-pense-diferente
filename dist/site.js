@@ -121,12 +121,27 @@ document.addEventListener("click", (event) => {
   document.getElementById("case-objective").textContent = project.objective;
   document.getElementById("case-approach").textContent = project.approach;
   document.getElementById("case-domain").textContent = project.maturity || project.domain;
+  const conversation = document.getElementById("case-conversation");
+  conversation.hidden = !project.cta;
+  document.getElementById("case-closing").textContent = project.closing || "";
+  document.getElementById("case-contact").textContent = project.cta || "";
+  document.getElementById("case-contact").dataset.interest = project.interest || "";
   const caseUrl = document.getElementById("case-url");
   caseUrl.hidden = Boolean(project.private);
   document.getElementById("case-private").hidden = !project.private;
   if (project.url) caseUrl.href = project.url;
   else caseUrl.removeAttribute("href");
   document.getElementById("case-extra").innerHTML = (project.details || []).map(([title, text]) => `<section class="case-explanation"><h3>${title}</h3><p>${text}</p></section>`).join("") + (project.gallery ? `<div class="evidence-gallery case-gallery">${project.gallery.map(img => `<figure><button type="button" class="evidence-button" data-image="${img.src}" aria-label="Ampliar captura ↗ — ${img.alt}" aria-haspopup="dialog"><img src="${img.src}" width="${img.width}" height="${img.height}" alt="${img.alt}" loading="lazy" decoding="async"><span>Ampliar captura ↗</span></button><figcaption>${img.caption}</figcaption></figure>`).join("")}</div>` : "");
+  if (project.relatedLink) {
+    const link = document.createElement("a");
+    link.href = project.relatedLink.url;
+    link.textContent = project.relatedLink.label;
+    link.className = "text-link light";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", `${project.relatedLink.label}, nova aba`);
+    document.getElementById("case-extra").append(link);
+  }
   document.getElementById("case-url").setAttribute("aria-label", `Visitar site de ${project.title}, nova aba`);
   caseDialog.showModal();
   caseDialog.scrollTop = 0;
@@ -136,7 +151,23 @@ caseDialog.querySelector(".case-close").addEventListener("click", () => caseDial
 caseDialog.addEventListener("click", (event) => {
   if (event.target === caseDialog) caseDialog.close();
 });
-caseDialog.addEventListener("close", () => lastCaseTrigger?.focus({ preventScroll: true }));
+let caseContactRequested = false;
+document.getElementById("case-contact").addEventListener("click", (event) => {
+  event.preventDefault();
+  document.getElementById("interesse").value = event.currentTarget.dataset.interest;
+  caseContactRequested = true;
+  caseDialog.close();
+  window.location.hash = "contato";
+  document.getElementById("contato").scrollIntoView();
+  document.getElementById("nome").focus({ preventScroll: true });
+});
+caseDialog.addEventListener("close", () => {
+  if (caseContactRequested) {
+    caseContactRequested = false;
+  } else {
+    lastCaseTrigger?.focus({ preventScroll: true });
+  }
+});
 
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.getElementById("menu");

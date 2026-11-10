@@ -16,27 +16,46 @@ const siteConfig = {
 
 const projectData = [
   {
-    id: "linave", visible: true, category: "institucional", sector: "Saúde · Site institucional",
-    title: "Linave Vieira", domain: "linavevieira.med.br", url: "https://linavevieira.med.br/",
-    summary: "Presença digital para médicos e profissionais da saúde.",
-    objective: "Apresentar a profissional, suas áreas de atuação e os caminhos para entrar em contato com o consultório.",
-    approach: "A página combina retrato profissional, especialidades e conteúdo para famílias. As informações de contato e atendimento têm espaço próprio para facilitar a consulta no celular.",
+    id: "linave",
+    visible: true,
+    category: "institucional",
+    sector: "Saúde · Site institucional",
+    title: "Linave Vieira",
+    domain: "linavevieira.med.br",
+    url: "https://linavevieira.med.br/",
+    summary: "Um site para apresentar a profissional e orientar as famílias.",
+    objective: "Quando uma família procura atendimento, encontrar informações claras faz diferença. No projeto da Dra. Linave Vieira, reunimos sua apresentação profissional, conteúdo para famílias e os caminhos de contato com o consultório em um só lugar.",
+    approach: "Combinamos o retrato profissional com informações sobre pediatria e oncologia pediátrica. Demos espaço às especialidades, ao conteúdo para famílias e aos caminhos de contato, inclusive na versão para celular.",
+    details: [
+      ["Conteúdo com autonomia", "Desenvolvemos um CMS personalizado para cadastrar eventos e artigos e reunir a gestão de conteúdo em um só lugar. O painel apresenta opções de rascunho e publicação, edição de textos com prévia e uma biblioteca de imagens. A biblioteca também prepara as imagens para serem exibidas em diferentes tamanhos de tela."],
+      ["Eventos e agenda", "A área de eventos reúne listas de eventos futuros e passados, além de opções de publicação e inscrições. Uma agenda personalizada também está em desenvolvimento."],
+      ["Uma página de links própria", "Como cortesia da Pense Diferente para a Dra. Linave, criamos uma página própria em links.linavevieira.med.br que reúne seus principais links no domínio da médica. Assim, ela dispõe de um endereço próprio sem depender de um agregador de links pago."]
+    ],
+    relatedLink: { url: "https://links.linavevieira.med.br/", label: "Conhecer a página de links da Dra. Linave" },
+    closing: "Você também precisa apresentar seu trabalho e facilitar o contato com quem procura atendimento? Conte para nós o que não pode faltar no seu site.",
+    cta: "Conversar sobre meu site", interest: "Site profissional",
     cover: { image: "assets/linave.webp", alt: "Retrato profissional da médica Linave Vieira", kicker: "PEDIATRIA E ONCOLOGIA PEDIÁTRICA", line: "Cuidado em cada fase.", caption: "Saúde e informação para famílias" },
   },
   {
     id: "nagomi", visible: true, category: "plataforma", sector: "Comércio · Loja digital",
     title: "Nagomi", domain: "nagomi.net.br", url: "https://nagomi.net.br/",
-    summary: "Soluções digitais para comércio e produtos personalizados.",
-    objective: "Dar ao comprador um caminho claro para escolher um produto, entender a personalização e acompanhar o pedido.",
-    approach: "A vitrine aproxima produto e design. A jornada organiza a escolha da caneca, a criação da arte e o acompanhamento em uma sequência fácil de seguir.",
+    summary: "Um e-commerce completo para personalizar canecas, da escolha ao preparo para produção.",
+    objective: "Um produto personalizado envolve mais do que escolher uma estampa. Na Nagomi, desenvolvemos uma solução completa de e-commerce que organiza a escolha da caneca, a criação da arte e o acompanhamento do pedido.",
+    approach: "A vitrine apresenta os produtos e suas possibilidades de personalização. O sistema também trata as mídias enviadas pelo cliente e as prepara em formato adequado para a produção das canecas.",
+    // Área administrativa: acrescentar detalhes e capturas quando fornecidos e autorizados.
+    // Usar os campos details e gallery; não exibir imagens ou informações provisórias.
+    closing: "No seu negócio, cada pedido também passa por escolhas e etapas próprias? Conte para nós como funciona hoje.",
+    cta: "Conversar sobre minha operação", interest: "Sistema ou plataforma",
     cover: { image: "assets/nagomi.webp", alt: "Caneca personalizada exibida pela Nagomi", kicker: "PRODUTOS PERSONALIZADOS", line: "Sua ideia. Feita para ficar.", caption: "Da escolha ao primeiro café" },
   },
   {
     id: "autokar", visible: true, category: "institucional", sector: "Automotivo · Negócio local",
     title: "AutoKar", domain: "autokarjf.com.br", url: "https://autokarjf.com.br/",
-    summary: "Presença digital para oficinas e serviços automotivos.",
-    objective: "Ajudar quem procura uma oficina em Juiz de Fora a entender os serviços e saber como iniciar o atendimento.",
-    approach: "A página apresenta os tipos de serviço, explica as etapas de diagnóstico e usa a fachada da oficina como referência visual. O visitante encontra um caminho claro para entrar em contato.",
+    summary: "Os serviços da oficina, explicados antes do primeiro contato.",
+    objective: "Quem procura uma oficina precisa entender o que ela faz e como começar o atendimento. Para a AutoKar, em Juiz de Fora, organizamos os serviços, as etapas de diagnóstico e o caminho de contato em uma apresentação direta.",
+    approach: "Usamos a fachada da oficina como referência visual e trouxemos o contexto local para a página. Os tipos de serviço e as etapas de diagnóstico ajudam o visitante a conhecer a oficina antes de entrar em contato.",
+    closing: "Seu cliente precisa entender melhor o que você oferece antes de pedir um orçamento? Vamos conversar sobre como apresentar os serviços do seu negócio.",
+    cta: "Conversar sobre meu site", interest: "Site profissional",
     cover: { image: "assets/autokar.webp", alt: "Fachada da oficina AutoKar, em Juiz de Fora", kicker: "SERVIÇOS AUTOMOTIVOS", line: "AutoKar", caption: "São Mateus · Juiz de Fora" },
   },
   {
@@ -58,9 +77,14 @@ const projectData = [
   {
     id: "dpv", visible: true, category: "vendas", sector: "Produto digital · Página de venda",
     title: "Código DPV", domain: "codigo-dpv.lsmarketingdigital.com.br", url: "https://codigo-dpv.lsmarketingdigital.com.br/",
-    summary: "Páginas comerciais para autores e produtos digitais.",
-    objective: "Apresentar a proposta do livro e esclarecer para quem o método de descoberta, pesquisa e venda foi pensado.",
-    approach: "A experiência combina capa, contexto de uso, ferramentas do livro e apresentação do autor. O conteúdo acompanha a decisão de compra até as dúvidas finais.",
+    summary: "Uma landing page de vendas para apresentar o livro e sua proposta.",
+    objective: "Uma boa página de venda ajuda o visitante a entender uma oferta antes de tomar uma decisão. Para o Código DPV, criamos uma landing page que apresenta o livro de Leonardo Santos e seu método de descoberta, pesquisa e venda.",
+    approach: "Organizamos a leitura em torno da capa, da proposta do livro, das ferramentas do método e da apresentação do autor. As dúvidas finais também têm seu espaço, para que o leitor encontre informações importantes no caminho até a compra.",
+    details: [
+      ["Uma página com propósito", "A landing page reúne a apresentação da oferta em um só lugar e conduz o visitante pela leitura. Esse formato também pode ajudar a apresentar um curso, serviço ou outro produto de forma clara, com espaço para as informações que fazem diferença na decisão."]
+    ],
+    closing: "Você tem uma oferta que merece uma página própria? Conte para nós sobre seu produto ou serviço e vamos pensar juntos na sua landing page.",
+    cta: "Conversar sobre minha landing page", interest: "Página de venda",
     cover: { image: "assets/dpv.webp", alt: "Capa do livro O Código DPV, de Leonardo Santos", kicker: "LIVRO DE MARKETING", line: "Código DPV", caption: "Descoberta, pesquisa e venda" },
   },
   {

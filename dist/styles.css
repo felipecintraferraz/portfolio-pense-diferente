@@ -489,3 +489,5 @@ body,.hero,.projects,.automation,.services,.about,.contact,.site-footer,.privacy
 .button-dark:hover{background:#25301c}
 .process{border-top-color:#435135}
 :focus-visible{outline-color:var(--lime)}
+
+#case-conversation p{margin-bottom:14px}
