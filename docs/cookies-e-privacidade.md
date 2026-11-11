@@ -1,11 +1,11 @@
 # Cookies e privacidade
 
-Implementação de 10/11/2026. A branch `forgejo/melhorias-conversao` em `d2fd2e7` foi integrada antes desta alteração. Nela não havia Google Analytics, Clarity, gerenciador de consentimento nem percurso do contato. A `main` local acrescentava métricas próprias por padrão, com a antiga chave `pd_metrics_optout`. O gerenciador exige autorização explícita para opcionais. Sua apresentação foi ajustada para uma faixa inferior de largura total, sem janela central ou bloqueio da página. Não há painéis permanentes nem autorização repetida no formulário.
+Implementação de 10/11/2026. A branch `forgejo/melhorias-conversao` em `d2fd2e7` foi integrada antes desta alteração. Nela não havia Google Analytics, Clarity, gerenciador de consentimento nem percurso do contato. A `main` local acrescentava métricas próprias por padrão, com a antiga chave `pd_metrics_optout`. O gerenciador agora exige autorização explícita para opcionais. Não há painéis permanentes nem autorização repetida no formulário.
 
 ## Fontes e responsabilidades
 
-- `site/privacy-dialog.html`: faixa inferior com resumo e personalização, gerada em todas as páginas públicas, sem backdrop ou bloqueio de rolagem. Link no rodapé, fallback para a política sem JavaScript. Escape/X descartam a edição; Voltar mantém o rascunho; só escolhas explícitas aplicam alterações.
-- `dist/privacy.js`: preferência versionada por finalidade/fornecedor, validade, sessão adiada, foco/teclado, sincronização entre abas e percurso local. A faixa é uma região não modal: a abertura automática não move o foco, não prende o teclado e mantém o conteúdo utilizável. Abrir pelo rodapé ou personalizar dá foco ao título correspondente; Escape/X fecham a faixa. Modais de projetos e imagens mantêm seu comportamento independente.
+- `site/privacy-dialog.html`: único modal, com resumo e personalização, gerado em todas as páginas públicas. Link no rodapé, fallback para a política sem JavaScript. Escape/X descartam a edição; Voltar mantém o rascunho; só escolhas explícitas aplicam alterações.
+- `dist/privacy.js`: preferência versionada por finalidade/fornecedor, validade, sessão adiada, foco/teclado, sincronização entre abas e percurso local. O modal usa `showModal`, portanto o conteúdo de fundo fica inerte enquanto aberto.
 - `dist/tracker.js`: fila de 24 eventos, lotes de até 12 e intervalo de 1,2 s preservados. Antes de enfileirar/enviar, confere a permissão atual. Revogar limpa a fila, aborta requisições em andamento quando possível e bloqueia novos registros. Requisições já transmitidas podem ter sido processadas.
 - `dist/privacy-vendors.js`: carrega uma única tag por fornecedor somente quando a respectiva permissão é válida. Estatísticas controlam o tracker e GA4; análise da navegação controla somente Clarity; contexto controla somente o resumo. DNT/GPC bloqueiam estatísticas e Clarity.
 - `dist/site.js`: registra abertura de fichas conhecidas e lê novamente a permissão imediatamente antes do POST. CSRF, Turnstile, validações, tratamento de erros e UUID de idempotência continuam independentes de consentimento opcional.
@@ -55,7 +55,7 @@ Os prazos de 180 dias, 30 minutos e 20 eventos são decisões desta implementaç
 
 Sem escolha, com JSON inválido, versão incompatível, datas inválidas ou armazenamento indisponível, opcionais ficam desligados. Fechar sem escolher adia somente naquela aba. Se até sessionStorage estiver bloqueado, não há meio de persistir o adiamento entre documentos; nesse caso o site continua utilizável e a coleta permanece desligada.
 
-Ausência da chave antiga de opt-out nunca vira opt-in. A antiga recusa não é revertida automaticamente. Uma nova escolha substitui a chave antiga. Cada finalidade tem escopo próprio: adicionar ou trocar GA4 invalida só a autorização estatística; adicionar/trocar Clarity exige autorização dessa análise. Finalidades compatíveis já autorizadas podem continuar, enquanto a faixa solicita nova escolha para a configuração alterada.
+Ausência da chave antiga de opt-out nunca vira opt-in. A antiga recusa não é revertida automaticamente. Uma nova escolha substitui a chave antiga. Cada finalidade tem escopo próprio: adicionar ou trocar GA4 invalida só a autorização estatística; adicionar/trocar Clarity exige autorização dessa análise. Finalidades compatíveis já autorizadas podem continuar, enquanto o popup solicita nova escolha para a configuração alterada.
 
 Se uma atualização mudar a finalidade ou os dados tratados por uma categoria existente, avance a versão do respectivo escopo em `scripts/privacy-config.mjs` e atualize a política. Assim, uma autorização antiga não libera um tratamento incompatível. Também atualize a data da política quando a publicação mudar o tratamento efetivo.
 

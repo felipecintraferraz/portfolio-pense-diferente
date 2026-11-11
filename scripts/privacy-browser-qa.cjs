@@ -65,7 +65,7 @@ async function session(browser, base, viewport, init, claritySource) {
 }
 async function open(page) { await page.locator('[data-privacy-open]').click(); await page.locator('#privacy-dialog').waitFor({state:'visible'}); }
 async function customize(page) { await page.locator('[data-privacy-customize]').click(); }
-async function save(page) { await page.locator('[data-privacy-save]').click(); assert.equal(await page.locator('#privacy-dialog').evaluate(d=>!d.hidden), false); }
+async function save(page) { await page.locator('[data-privacy-save]').click(); assert.equal(await page.locator('#privacy-dialog').evaluate(d=>d.open), false); }
 async function fillAndSend(s, message) {
   await s.page.locator('#nome').fill('Pessoa sintética');
   await s.page.locator('#email').fill('synthetic@example.com');
@@ -91,33 +91,30 @@ async function fillAndSend(s, message) {
       const s = await session(browser,base,viewport), p=s.page;
       await s.context.addCookies([{name:'synthetic_essential',value:'must-not-be-sent-with-metrics',url:base}]);
       await p.goto(base+'/?email=private-must-not-appear#topo');
-      assert.equal(await p.locator('#privacy-dialog').evaluate(d=>!d.hidden),true);
-      assert.equal(await p.evaluate(()=>!!document.activeElement.closest('#privacy-dialog')),false);
-      assert.equal(await p.locator('#privacy-dialog').getAttribute('role'),'region');
-      assert.notEqual(await p.locator('body').evaluate(e=>getComputedStyle(e).overflow),'hidden');
+      assert.equal(await p.locator('#privacy-dialog').evaluate(d=>d.open),true);
+      assert.equal(await p.locator('#privacy-title').evaluate(e=>e===document.activeElement),true,await p.evaluate(()=>document.activeElement.outerHTML.slice(0,150)));
       assert.equal(await p.locator('main [data-metrics-preference],main [data-metrics-status],#brief-form input[type="checkbox"]').count(),0);
       assert.equal(await p.locator('[name="navigationAnalysis"]').count(),0);
       await p.waitForTimeout(1400); assert.equal(s.metrics.length,0); assert.equal(s.remote.length,0);
       assert.equal(await p.evaluate(()=>sessionStorage.getItem('pd_contact_context_v1')),null);
-      const box=await p.locator('#privacy-dialog').boundingBox();assert.equal(box.x,0);assert.equal(box.width,viewport.width);assert.ok(Math.abs(box.y+box.height-viewport.height)<1);assert.ok(box.height<=(name==='desktop'?200:viewport.height/2));
+      const box=await p.locator('#privacy-dialog').boundingBox();assert.ok(box.width<=viewport.width-24&&box.height<=viewport.height-24);
       await p.screenshot({path:path.join(out,name+'-popup.png')});
-      await p.locator('.brand').first().click();assert.equal(await p.locator('#privacy-dialog').isVisible(),true);
-      await p.evaluate(()=>scrollTo(0,250));assert.ok(await p.evaluate(()=>scrollY>0));await p.evaluate(()=>scrollTo(0,0));
-      await p.locator('[data-privacy-customize]').focus();await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>!!document.activeElement.closest('#privacy-dialog')),false);
+      await p.keyboard.press('Shift+Tab');assert.equal(await p.locator('[data-privacy-customize]').evaluate(e=>e===document.activeElement),true);
+      for(let i=0;i<9;i++){await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>!!document.activeElement.closest('#privacy-dialog')),true);}
       await customize(p);await p.locator('[name="statistics"]').check();await p.waitForTimeout(1400);assert.equal(s.metrics.length,0);
       await p.locator('[data-privacy-back]').click();await customize(p);assert.equal(await p.locator('[name="statistics"]').isChecked(),true);
       await p.screenshot({path:path.join(out,name+'-preferencias.png')});
       await save(p);await p.waitForTimeout(1400);assert.ok(s.metrics.length>0);
       assert.ok(s.metrics.every(x=>!x.headers.cookie&&!x.headers.referer&&x.body.page==='/'));
       assert.ok(!JSON.stringify(s.metrics).includes('private-must-not-appear'));
-      await p.goto(base+'/servicos/');assert.equal(await p.locator('#privacy-dialog').evaluate(d=>!d.hidden),false);
+      await p.goto(base+'/servicos/');assert.equal(await p.locator('#privacy-dialog').evaluate(d=>d.open),false);
       assert.equal(await p.evaluate(()=>pdPrivacy.allowed('statistics')),true);
       await open(p);await customize(p);await p.locator('[name="statistics"]').uncheck();await p.keyboard.press('Escape');
       assert.equal(await p.evaluate(()=>pdPrivacy.allowed('statistics')),true);
       assert.equal(await p.locator('[data-privacy-open]').evaluate(e=>e===document.activeElement),true);
       await open(p);await p.locator('[data-privacy-reject]').click();const before=s.metrics.length;
       await p.goto(base+'/');await p.waitForTimeout(1450);assert.equal(s.metrics.length,before);
-      assert.equal(await p.locator('#privacy-dialog').evaluate(d=>!d.hidden),false);
+      assert.equal(await p.locator('#privacy-dialog').evaluate(d=>d.open),false);
       await open(p);await customize(p);await p.locator('[name="contactContext"]').check();await save(p);
       assert.equal(await p.evaluate(()=>pdPrivacy.allowed('statistics')),false);
       await p.locator('#show-more').click();await p.locator('#project-grid [data-project="linave"]').click();await p.keyboard.press('Escape');
@@ -134,14 +131,14 @@ async function fillAndSend(s, message) {
       pass(name+': primeira visita, teclado, edição, persistência, revogação e contato com/sem percurso');
       await s.context.close();
       const dismissed=await session(browser,base,viewport);await dismissed.page.goto(base);await dismissed.page.keyboard.press('Escape');await dismissed.page.goto(base+'/projetos/');
-      assert.equal(await dismissed.page.locator('#privacy-dialog').evaluate(d=>!d.hidden),false);
+      assert.equal(await dismissed.page.locator('#privacy-dialog').evaluate(d=>d.open),false);
       assert.equal(await dismissed.page.evaluate(()=>pdPrivacy.allowed('statistics')),false);
       await open(dismissed.page);await dismissed.page.locator('[data-privacy-close]').click();
       assert.equal(await dismissed.page.locator('[data-privacy-open]').evaluate(e=>e===document.activeElement),true);
       pass(name+': fechar sem escolher permanece fechado na mesma sessão');await dismissed.context.close();
     }
     const policy=await session(browser,base,{width:390,height:844});await policy.page.goto(base);await policy.page.locator('.privacy-policy').click();
-    assert.equal(new URL(policy.page.url()).pathname,'/privacidade.html');assert.equal(await policy.page.locator('#privacy-dialog').evaluate(d=>!d.hidden),false);
+    assert.equal(new URL(policy.page.url()).pathname,'/privacidade.html');assert.equal(await policy.page.locator('#privacy-dialog').evaluate(d=>d.open),false);
     assert.equal(policy.metrics.length,0);pass('política acessível pela primeira tela sem reabrir o popup');await policy.context.close();
     for (const [name,setup] of [
       ['armazenamento bloqueado',()=>{Storage.prototype.getItem=Storage.prototype.setItem=function(){throw Error('blocked')}}],
@@ -157,7 +154,7 @@ async function fillAndSend(s, message) {
     const old=preference(config,{statistics:true,contactContext:true});
     const migration=await session(browser,configured,{width:1440,height:1000});
     await migration.context.addInitScript(value=>localStorage.setItem('pd_privacy_v1',JSON.stringify(value)),old);
-    await migration.page.goto(configured);assert.equal(await migration.page.locator('#privacy-dialog').evaluate(d=>!d.hidden),true);
+    await migration.page.goto(configured);assert.equal(await migration.page.locator('#privacy-dialog').evaluate(d=>d.open),true);
     assert.equal(await migration.page.evaluate(()=>pdPrivacy.allowed('statistics')),false);assert.equal(await migration.page.evaluate(()=>pdPrivacy.allowed('navigationAnalysis')),false);
     assert.equal(await migration.page.evaluate(()=>pdPrivacy.allowed('contactContext')),true);assert.equal(migration.remote.length,0);
     pass('nova configuração exige nova autorização somente para as finalidades alteradas');await migration.context.close();
@@ -218,7 +215,7 @@ async function fillAndSend(s, message) {
     await timed.page.waitForFunction(()=>!pdPrivacy.allowed('statistics'));
     assert.equal(await timed.page.evaluate(()=>sessionStorage.getItem('pd_contact_context_v1')),null);
     await timed.page.evaluate(()=>{const data=JSON.parse(localStorage.getItem('pd_privacy_v1'));data.savedAt-=181*86400000;data.expiresAt-=181*86400000;localStorage.setItem('pd_privacy_v1',JSON.stringify(data));});
-    await timed.page.reload();assert.equal(await timed.page.locator('#privacy-dialog').evaluate(d=>!d.hidden),true);
+    await timed.page.reload();assert.equal(await timed.page.locator('#privacy-dialog').evaluate(d=>d.open),true);
     pass('limite de 20 eventos, expiração do percurso, revogação entre abas e validade da preferência');await timed.context.close();
     assert.deepEqual(errors,[]);
     fs.writeFileSync(path.join(out,'browser.json'),JSON.stringify({passed:true,checks,externalEmail:0,thirdPartyAccountsUsed:0,vendors:process.env.PD_CLARITY_SDK_PATH?'Google simulated; Clarity simulated and real SDK with intercepted transport':'simulated',screenshots:fs.readdirSync(out).filter(n=>n.endsWith('.png'))},null,2)+'\n');

@@ -18,7 +18,7 @@ A versão atual contém oito sites públicos e seis sistemas particulares, quatr
 
 | Documento | Conteúdo |
 | --- | --- |
-| [Cookies e privacidade](cookies-e-privacidade.md) | Faixa inferior, consentimento por finalidade, percurso do contato, .env para GA4/Clarity e validação |
+| [Cookies e privacidade](cookies-e-privacidade.md) | Popup, consentimento por finalidade, percurso do contato, .env para GA4/Clarity e validação |
 | [Contexto e funcionalidades](funcionalidades.md) | Jornada, 14 projetos, categorias, maturidade, demonstrações, galerias e contato |
 | [Arquitetura e dados](arquitetura.md) | Componentes, inicialização, contratos editoriais, integração frontend/backend e implantação |
 | [API de contato](api-contato.md) | GET/POST, validação, códigos HTTP, sessão, proteção e estados de envio |
