@@ -1,34 +1,44 @@
 # Arquitetura e dados
 
-Referência: commit `d506e55`, analisado em 5 de novembro de 2026.
+Atualizado em 13 de novembro de 2026 para a migração local Next.js + React. Os registros de produção citados continuam referentes às verificações originais.
 
 ## Modelo de aplicação
 
-O frontend é uma página institucional em HTML, CSS e JavaScript, sem framework, módulos ES, gerenciador de pacotes ou build. `dist/` contém os arquivos editáveis e publicáveis. Existe ainda uma página de privacidade e um backend PHP para contato. Não há login de clientes, painel administrativo, execução dos sistemas demonstrados ou integração de IA em tempo de execução neste site.
+O frontend usa **Next.js 16 e React 19**, com App Router e `output: 'export'`. As rotas de `app/` renderizam componentes JSX e são geradas estaticamente durante a build. Layout, CSS, textos, assets, URLs públicas e interações foram preservados. As páginas repetidas usam modelos compartilhados para serviços, cases e guias; cabeçalho, rodapé, breadcrumbs, capas, cards e chamadas para contato também são componentes.
 
+`public/` contém os estilos, assets e scripts progressivos; `site/` contém os dados editoriais. `out/` é a exportação do Next, e `dist/` recebe a aplicação pronta para a hospedagem existente, com PHP e regras Apache. Essas saídas são geradas, não fontes de edição. O backend PHP de contato e métricas permanece em `server/api/`, fora de `public/`, e é copiado somente após a exportação. A hospedagem não precisa executar Node.js.
+
+Não há login de clientes ou execução dos sistemas demonstrados neste site. O painel de métricas tem proteção própria por senha. As referências a IA descrevem os projetos do portfólio; o site não chama modelos de IA para tratar solicitações comerciais.
 O backend exige PHP >= 8.2, conforme o manifesto Composer, e utiliza PHPMailer fixado em **7.1.1** pelo lockfile. O código também depende de OpenSSL, mbstring, sessão e PDO/SQLite. A documentação operacional registra PHP 8.3.36 no ambiente publicado; esse ambiente não foi consultado novamente nesta análise.
 
 ```text
 portfolio-pense-diferente/
-├── .htaccess                    Roteamento/proteções da implantação na raiz Git
-├── README.md
-├── dist/                        Aplicação pública
-│   ├── index.html               Seções, demonstrações, formulário e dois diálogos
-│   ├── privacidade.html         Política e explicação do fluxo de dados
-│   ├── styles.css               Layout, identidade, galerias e movimento
-│   ├── projetos.js              Catálogo editorial e configuração legada
-│   ├── site.js                  Interface e comunicação com a API
-│   ├── .htaccess                Regras para layout com raiz direta em dist
-│   ├── robots.txt / sitemap.xml
-│   ├── api/contato.php          Entrypoint HTTP
-│   ├── api/contact-app.php      Validação, estado e envio SMTP
-│   └── assets/                 WebP, marca SVG, imagem social e fontes locais
+├── app/                         Rotas App Router e metadados
+│   ├── page.jsx                 Home
+│   ├── servicos/                Índice e páginas por slug
+│   ├── projetos/                Índice e cases por slug
+│   ├── guias/                   Índice e artigos por slug
+│   └── privacidade.html/        URL pública de privacidade preservada
+├── components/                  JSX da home, modelos internos e componentes comuns
+├── lib/                         Acesso ao conteúdo e helpers de metadados
+├── site/
+│   ├── content.mjs              Serviços, notas dos cases, guias e datas editoriais
+│   ├── projects.mjs             Catálogo de projetos e visibilidade
+│   └── generated.json           Manifesto gerado da publicação
+├── public/
+│   ├── styles.css               Design e responsividade preservados
+│   ├── assets/                  WebP, SVG, imagem social e fontes locais
+│   ├── site.js / internal.js    Interações progressivas preservadas
+│   └── projetos.js              Catálogo clássico gerado para essas interações
 ├── server/
+│   ├── api/                     Fonte PHP de contato, segurança e métricas
 │   ├── composer.json / composer.lock
 │   └── contact-config.example.php
-├── scripts/                     Verificação em navegador e deploy SSH
-├── tests/                       Integração com PHP/SMTP sintético local
-├── revisao/                     Capturas e relatórios de duas rodadas
+├── scripts/                     Desenvolvimento, build, exportação, verificação e deploy
+├── dist/                        Publicação gerada: HTML, _next, assets, PHP e .htaccess
+├── out/                         Exportação Next gerada
+├── tests/ / cypress/             Integração PHP e verificações de interface
+├── revisao/                     Capturas e relatórios históricos
 └── docs/
 ```
 
@@ -38,14 +48,16 @@ Configuração real, biblioteca instalada e estado SQLite ficam fora da raiz pú
 
 ```mermaid
 flowchart TD
-    H[index.html] --> C[styles.css e assets locais]
-    H --> D[projetos.js: catálogo editorial]
-    D --> J[site.js]
+    D[site: conteúdo e projetos] --> R[app + componentes React]
+    R --> N[Next build: exportação estática]
+    N --> X[out + preparação de dist]
+    X --> H[HTML, CSS, assets e bundles Next]
+    H --> J[Runtime cliente após hidratação]
     J --> P[Filtros, fichas e galeria]
     J --> G[GET api/contato.php: sessão e token]
     G --> F[Formulário habilitado]
     F --> A[POST JSON com CSRF e UUID]
-    A --> B[contact-app.php: validações]
+    A --> B[PHP: validações e Turnstile]
     B --> Q[SQLite privado: limites e deduplicação]
     Q --> M[PHPMailer e SMTP autenticado]
     M --> E[E-mail institucional]
@@ -55,7 +67,9 @@ A conexão SMTP é feita pelo PHP. O navegador nunca recebe credenciais nem conv
 
 ## Inicialização e estado do frontend
 
-O HTML carrega `projetos.js` antes de `site.js`, ambos scripts clássicos com `defer`. A ordem permite que `site.js` use `projectData` depois de o HTML estar disponível. Trocar a ordem ou converter isoladamente um arquivo em módulo quebra esse contrato.
+As páginas e seus cards iniciais são renderizados pelo React na build, portanto o conteúdo e os links continuam disponíveis sem JavaScript. Um componente cliente inicializa os scripts progressivos somente após a hidratação. Na home, `projetos.js` precede `site.js`; nas páginas internas, `internal.js` cuida do menu, filtros do índice e ampliação de capturas. O gerenciador de privacidade precede os recursos de medição.
+
+Os links de navegação continuam como `<a>` com carregamento completo da página, preservando a reinicialização dos scripts que capturam o DOM e o canonical. Adotar navegação cliente com `next/link` exigiria adaptar o ciclo de vida dessas interações. Não inicialize os mesmos scripts antes da hidratação nem altere sua ordem isoladamente.
 
 A inicialização renderiza o portfólio, registra filtros/fichas, navegação, atalhos e galeria, configura o formulário e observa a entrada de seções. A preparação do contato é adiada até o formulário chegar a 400 px da área visível, usando `IntersectionObserver`; sem essa API, o GET é iniciado imediatamente. Esse adiamento evita criar antecipadamente a sessão de contato.
 
@@ -68,7 +82,7 @@ A inicialização renderiza o portfólio, registra filtros/fichas, navegação, 
 | `contactToken` | CSRF obtido por GET; mantido em memória |
 | `requestId` / `lastPayload` | UUID v4 reutilizado para retentativas do mesmo payload na página |
 
-Não há persistência desse estado em URL, localStorage ou sessionStorage. O cookie de sessão é emitido pelo servidor para proteção do formulário. Recarregar a página reinicia o estado do JavaScript.
+Filtros, expansão, fichas e estado de envio permanecem em memória e reiniciam ao recarregar a página. As escolhas de privacidade usam localStorage, e o contexto opcional do atendimento usa sessionStorage conforme a política. O cookie de sessão é emitido pelo servidor para proteção do formulário.
 
 `renderProjects()` substitui o HTML do grid, aplica filtro, contador e `aria-pressed`. A filtragem considera `categories`, quando presente, ou o único `category`. Os filtros específicos mostram todos os resultados; a expansão atua apenas em “Todos”. O texto do botão usa o tamanho real do catálogo.
 
@@ -76,11 +90,12 @@ As fichas são preenchidas em um único `<dialog>`; um segundo diálogo amplia i
 
 ## Contrato do catálogo editorial
 
-`projectData` começa com oito sites e recebe seis registros particulares por `push`. Sua ordem determina os quatro primeiros cartões e a numeração das capas. Os dados são carregados integralmente no navegador; não há paginação remota.
+`site/projects.mjs` exporta o catálogo como módulo, incluindo o export padrão `projectData` e o helper `getVisibleProjects`. A preparação gera `public/projetos.js` para o script clássico existente. A ordem dos projetos visíveis determina os quatro primeiros cartões e a numeração das capas. Os dados são carregados integralmente no navegador; não há paginação remota.
 
 | Campos | Contrato e função |
 | --- | --- |
 | `id` | String única, usada em `data-project` e `.visual-{id}` |
+| `visible` | `false` oculta cards, destaques e geração do case; ausente ou `true` mantém o projeto visível |
 | `category` | Categoria principal: `institucional`, `vendas`, `plataforma`, `automacao` ou `ia` |
 | `categories` | Array opcional; substitui a categoria simples na filtragem, permitindo sobreposição |
 | `sector`, `title`, `domain`, `summary` | Rótulos, nome, domínio/fluxo visual e resumo |
@@ -94,9 +109,9 @@ As fichas são preenchidas em um único `<dialog>`; um segundo diálogo amplia i
 | `cover.kicker`, `cover.line`, `cover.caption` | Texto da composição visual |
 | `cover.image`, `cover.alt` | Imagem local e descrição; opcionais nas capas técnicas com `flow` |
 
-Há 14 IDs únicos: oito públicos e seis particulares. Os resultados por filtro são 2 institucionais, 4 vendas, 4 plataformas/sistemas, 4 automações e 3 IA. A soma supera 14 porque GarimpBot, Argos.base e GATC pertencem a duas categorias.
+Há 14 IDs cadastrados: oito projetos web e seis sistemas particulares. A Rota do Faturamento está oculta, deixando 13 projetos visíveis. A soma das categorias pode superar o total porque há projetos em mais de uma categoria. As contagens da interface consideram somente os visíveis.
 
-`siteConfig` ainda declara `email`, `whatsapp` e `testimonials`, mas **não é consumido pelo `site.js` atual**. Alterar esses valores não altera os links, o destinatário SMTP ou o formulário. O contato está no HTML e no backend; o placeholder de depoimentos foi removido. Esse resíduo é um cuidado de manutenção, não um modo ativo de briefing local/WhatsApp.
+O endereço de contato e o destinatário SMTP continuam definidos nos componentes e na configuração privada do backend. Alterar textos do catálogo não reconfigura o envio.
 
 ## Contratos da interface
 
@@ -121,7 +136,7 @@ SQLite contém `attempts` (HMAC do IP e horário) e `submissions` (UUID, HMAC do
 
 Os estados são `pending`, `sent`, `failed` e `uncertain`. Falhas anteriores à fase DATA podem permitir retentativa; resultados pendentes/incertos bloqueiam reenvio automático. A confirmação da interface indica aceitação pelo serviço de e-mail, sem comprovar leitura ou chegada à caixa de entrada. A mensagem fica na caixa institucional para atendimento conforme a política publicada.
 
-O catálogo, detalhes e galerias são tratados como conteúdo editorial confiável e interpolados em HTML. Campos enviados pelo visitante não percorrem essa renderização: vão por JSON ao PHP e compõem e-mail de texto simples com remetente configurado, destinatário fixo e Reply-To validado. Uma futura origem editorial externa exige rever essa fronteira de confiança.
+O catálogo, detalhes e galerias são tratados como conteúdo editorial confiável. As páginas estáticas são construídas em JSX; os scripts progressivos preservados também usam esses dados para preencher fichas e atualizar o grid. Campos enviados pelo visitante não percorrem essa renderização: vão por JSON ao PHP e compõem e-mail de texto simples com remetente configurado, destinatário fixo e Reply-To validado. Uma futura origem editorial externa exige rever essa fronteira de confiança.
 
 ## Layout, SEO e privacidade
 
@@ -129,9 +144,13 @@ A identidade usa Manrope e Space Grotesk locais, variáveis CSS e capas composta
 
 O HTML fornece idioma, link de salto, labels, foco visível, filtros pressionáveis, regiões de status e títulos dos diálogos. Esses mecanismos e os relatórios automatizados não substituem avaliação manual de acessibilidade.
 
-A página pública contém canonical, Open Graph, imagem social, Twitter Card, JSON-LD, `index,follow`, sitemap e robots. As duas `.htaccess` incluem um hash CSP do JSON-LD; editar esse script exige atualizar ambos os hashes. A política limita scripts/conexões à própria origem e evita liberar analytics injetado na borda. O código não integra rastreadores ou serviços externos de IA.
+Cada página pública mantém canonical, Open Graph, imagem social, Twitter Card e JSON-LD. As rotas, sitemap, robots e datas editoriais são derivados do conteúdo compartilhado. `site/generated.json` registra a saída e apoia as verificações de SEO.
+
+A etapa de exportação gera as duas `.htaccess`, permite os assets `/_next/` e calcula os hashes CSP dos scripts inline gerados, incluindo dados estruturados e scripts do Next. Mudanças no conteúdo exigem nova build, sem edição manual desses hashes. Google Analytics e Clarity dependem dos IDs públicos configurados no build e da autorização correspondente; sem IDs, permanecem ausentes. SMTP, segredos do Turnstile, vendor e estado SQLite continuam fora da pasta pública.
 
 ## Implantação
+
+`npm run build` prepara a publicação estática e os arquivos PHP. `npm run preview` e `npm start` servem `dist/` com PHP em `127.0.0.1:8081`; `next start` não se aplica a esta exportação. A migração foi realizada localmente, sem nova implantação remota.
 
 A arquitetura documentada mantém o checkout na raiz `public_html` e serve URLs públicas sem `/dist/` por regras da `.htaccess` raiz. Diretórios como docs, revisão, scripts, testes e metadados ficam bloqueados; desafios ACME são permitidos de forma específica. `dist/.htaccess` cobre o layout alternativo com publicação direta e o tratamento de caminhos legados. O comportamento depende do servidor Apache/LiteSpeed e não é reproduzido pelo servidor PHP de desenvolvimento.
 

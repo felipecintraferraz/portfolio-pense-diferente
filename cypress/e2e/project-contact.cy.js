@@ -86,13 +86,12 @@ for (const viewport of [{name: "desktop", width: 1440, height: 1000}, {name: "ce
       cy.get('#project-grid .card-hit[data-project="magnatas"]').click();
       cy.get("#case-contact").should("have.text", "Conversar sobre minha plataforma");
     });
-    it("oferece atalhos de necessidade com interesse pré-selecionado", () => {
-      cy.get('.needs-grid a').should('have.length', 4).each(($link) => {
-        const interest = $link.attr('data-interest');
-        cy.wrap($link).click();
-        cy.location('hash').should('eq', '#contato');
-        cy.get('#interesse').should('have.value', interest);
-      });
+    it("mantém o quarto atalho de necessidade com contato direto e interesse pré-selecionado", () => {
+      cy.get('.needs-grid a').should('have.length', 4).eq(3)
+        .should('have.attr', 'href', '#contato')
+        .and('have.attr', 'data-interest', 'Quero ajuda para definir').click();
+      cy.location('hash').should('eq', '#contato');
+      cy.get('#interesse').should('have.value', 'Quero ajuda para definir');
       cy.get('.form-intro').should('contain.text', 'Não precisa chegar com uma solução pronta');
     });
   });

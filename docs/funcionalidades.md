@@ -1,6 +1,6 @@
 # Contexto e funcionalidades
 
-Referência: implementação do commit `d506e55`, analisada em 5 de novembro de 2026. Este documento descreve o código e os arquivos locais. Verificações de produção mencionadas são evidências já registradas no repositório, não novos testes externos realizados nesta análise.
+Atualizado em 13 de novembro de 2026 para a migração local Next.js + React. Este documento descreve o código e os arquivos locais. Verificações de produção mencionadas são evidências já registradas no repositório, não novos testes externos realizados nesta análise.
 
 ## Propósito e limites do produto
 
@@ -8,9 +8,9 @@ A Pense Diferente se apresenta como um estúdio de tecnologia de Juiz de Fora, c
 
 O site tem três objetivos: explicar a atuação do estúdio, demonstrar competências por meio de projetos e captar solicitações comerciais. A jornada principal consiste em explorar projetos ou serviços, compreender o problema e a abordagem, escolher um assunto e enviar uma descrição da necessidade ao e-mail institucional.
 
-A implementação combina frontend em HTML/CSS/JavaScript, sem build, com um endpoint PHP de contato por SMTP. Não executa os sistemas privados descritos no portfólio e não chama seus modelos de IA, APIs ou canais de mensagem. As demonstrações são conteúdo editorial e capturas locais. Não há cadastro de clientes, painel comercial, checkout, cálculo de preço ou contratação automática.
+A implementação usa Next.js 16 + React 19, App Router e exportação estática, com o backend PHP de contato por SMTP preservado. A interface é construída em JSX com CSS e scripts progressivos existentes; a build gera o HTML publicável. Não executa os sistemas privados descritos no portfólio e não chama seus modelos de IA, APIs ou canais de mensagem. As demonstrações são conteúdo editorial e capturas locais. Não há cadastro de clientes, painel comercial, checkout, cálculo de preço ou contratação automática.
 
-Fontes principais: [README](../README.md), [HTML institucional](../dist/index.html), [catálogo editorial](../dist/projetos.js), [comportamento da interface](../dist/site.js), [aplicação de contato](../dist/api/contact-app.php). A procedência dos cases está em [diagnóstico e fontes](diagnostico-e-fontes.md).
+Fontes principais: [README](../README.md), [home em JSX](../components/home-page.jsx), [modelos de páginas internas](../components/inner-pages.jsx), [catálogo editorial](../site/projects.mjs), [serviços e guias](../site/content.mjs), [comportamento da interface](../public/site.js) e [aplicação de contato](../server/api/contact-app.php). A procedência dos cases está em [diagnóstico e fontes](diagnostico-e-fontes.md).
 
 ## Organização da página e navegação
 
@@ -18,16 +18,19 @@ Fontes principais: [README](../README.md), [HTML institucional](../dist/index.ht
 | --- | --- | --- |
 | `#topo` | Início do documento, cabeçalho e capa | Retorno pela marca ou pelo rodapé |
 | `#conteudo` | Conteúdo principal | Atalho “Ir para o conteúdo” |
-| `#projetos` | Portfólio de 14 projetos | Filtrar, expandir, abrir fichas e visitar os sites públicos |
+| `#projetos` | Portfólio de 13 projetos visíveis entre 14 cadastrados | Filtrar, expandir, abrir fichas e visitar os sites públicos |
 | `#automacoes` | GarimpBot e Argos.base em destaque | Ler processos, ampliar capturas, abrir fichas e explorar outras automações |
 | `#servicos` | Quatro frentes de atuação e exemplos por setor | Pré-selecionar um interesse no formulário |
 | `#sobre` | Apresentação do estúdio e processo | Conhecer a forma de trabalho e avançar ao contato |
 | `#contato` | Solicitação comercial e e-mail institucional | Enviar formulário ou abrir o programa de e-mail |
-| `privacidade.html` | Página própria de privacidade | Consultar tratamento de dados e canal de direitos |
+| `/projetos/` | Índice completo e páginas dos cases | Ler contexto, decisões, estágio e limites de cada projeto |
+| `/servicos/` | Índice e cinco serviços | Conhecer escopo, exemplos e perguntas frequentes |
+| `/guias/` | Índice e dois guias | Preparar decisões e informações para uma proposta |
+| `/privacidade.html` | Página própria de privacidade | Consultar tratamento de dados e canal de direitos |
 
 As seções institucionais pertencem à mesma página, acessadas por âncoras. O cabeçalho acompanha a rolagem por `position: sticky`, com navegação após a marca e ação comercial à direita em desktop. Capa e seção institucional também oferecem links ao contato.
 
-O rodapé informa “Pense Diferente · Juiz de Fora, MG”, e-mail, link de privacidade e “© 2026 Pense Diferente. Todos os direitos reservados.” A versão atual não usa `Ltda.`. O ano é conteúdo estático do HTML.
+O rodapé informa “Pense Diferente · Juiz de Fora, MG”, e-mail, link de privacidade e “© 2026 Pense Diferente. Todos os direitos reservados.” A versão atual não usa `Ltda.`. O ano é conteúdo estático dos componentes.
 
 ### Menu móvel
 
@@ -37,13 +40,13 @@ O botão alterna ícone, nome acessível e `aria-expanded`. O menu fecha ao sele
 
 ### Capa, movimento e identidade
 
-A chamada “Sites para ser encontrado. Tecnologia para ir além.” associa presença digital à evolução da operação. A legenda “De Juiz de Fora para todo o Brasil” reforça origem e alcance do atendimento. A composição preserva papel claro, fundo escuro, verde-lima, Manrope e Space Grotesk locais.
+A chamada “Sites para ser encontrado. Tecnologia para ir além.” associa presença digital à evolução da operação. A legenda “De Juiz de Fora para todo o Brasil” reforça origem e alcance do atendimento. A composição preserva fundos pretos, acentos verde-lima, Manrope e Space Grotesk locais.
 
 A ilustração SVG da capa é decorativa, com órbitas e escultura animadas, e usa `aria-hidden="true"`. Animações, transições e rolagem suave são desativadas quando a preferência de movimento reduzido está ativa. Alguns blocos recebem animação de entrada por `IntersectionObserver`; isso não depende de chamadas externas.
 
 ## Portfólio e catálogo de 14 projetos
 
-O catálogo está em `projectData`, em [projetos.js](../dist/projetos.js). Os oito primeiros registros descrevem sites públicos; os seis seguintes são sistemas particulares, sem link de acesso. Os estágios apresentados pelos sistemas são parte da informação editorial, com fontes e revisões registradas em [diagnostico-e-fontes.md](diagnostico-e-fontes.md).
+O catálogo está em `projectData`, no módulo [site/projects.mjs](../site/projects.mjs). A preparação gera `public/projetos.js` para as interações preservadas. Os oito primeiros registros descrevem sites públicos; os seis seguintes são sistemas particulares, sem link de acesso. Os estágios apresentados pelos sistemas são parte da informação editorial, com fontes e revisões registradas em [diagnostico-e-fontes.md](diagnostico-e-fontes.md).
 
 | Ordem / ID | Projeto | Categoria ou categorias | Contexto e estado apresentados |
 | --- | --- | --- | --- |
@@ -51,7 +54,7 @@ O catálogo está em `projectData`, em [projetos.js](../dist/projetos.js). Os oi
 | 02 / `nagomi` | Nagomi | Plataforma | Comércio e produtos personalizados; escolha, personalização e acompanhamento do pedido |
 | 03 / `autokar` | AutoKar | Institucional | Oficina e serviços automotivos; serviços, diagnóstico e contato local |
 | 04 / `magnatas` | Clube dos Magnatas | Plataforma | Conteúdo editorial, feed e comunidades |
-| 05 / `rota` | Rota do Faturamento | Vendas | Oferta de consultoria estratégica individual |
+| 05 / `rota` | Rota do Faturamento | Vendas | Oferta de consultoria estratégica individual; temporariamente oculta (`visible: false`) |
 | 06 / `dpv` | Código DPV | Vendas | Livro e método de descoberta, pesquisa e venda |
 | 07 / `nautubone` | Nautubone | Vendas | Ofertas localizadas para Sérvia, Bósnia e Herzegovina, Montenegro, Kosovo e Turquia |
 | 08 / `varixly` | Varixly | Vendas | Oferta adaptada ao idioma e à moeda da Tailândia |
@@ -66,20 +69,20 @@ Não há estatísticas de faturamento, conversão ou resultados privados no cat�
 
 ### Estado inicial, expansão e filtros
 
-No carregamento, “Todos” está ativo, são renderizados Linave Vieira, Nagomi, AutoKar e Clube dos Magnatas, o contador mostra “4 de 14 projetos” e o botão oferece “Ver os 14 projetos”. Todos os dados já estão carregados no navegador: não há paginação remota ou busca textual.
+No carregamento, “Todos” está ativo, são renderizados Linave Vieira, Nagomi, AutoKar e Clube dos Magnatas, o contador mostra “4 de 13 projetos” e o botão oferece a expansão dos projetos visíveis. Todos os dados já estão carregados no navegador: não há paginação remota ou busca textual.
 
-Ao expandir, o foco vai ao quinto cartão, Rota do Faturamento, e o navegador procura trazê-lo à área visível. A expansão continua ativa ao trocar de filtro e voltar a “Todos”. Não há ação de recolhimento; recarregar a página restaura o estado inicial. Filtro e expansão não são persistidos no endereço ou em armazenamento local.
+Ao expandir, o foco vai ao quinto cartão visível, Código DPV, e o navegador procura trazê-lo à área visível. A expansão continua ativa ao trocar de filtro e voltar a “Todos”. Não há ação de recolhimento; recarregar a página restaura o estado inicial. Filtro e expansão não são persistidos no endereço ou em armazenamento local.
 
 | Filtro | Regra / resultado atual |
 | --- | --- |
-| Todos | Quatro iniciais ou 14 após expansão |
+| Todos | Quatro iniciais ou 13 após expansão |
 | Sites institucionais (`institucional`) | 2: Linave Vieira e AutoKar |
-| Páginas de venda (`vendas`) | 4: Rota do Faturamento, Código DPV, Nautubone e Varixly |
+| Páginas de venda (`vendas`) | 3 visíveis: Código DPV, Nautubone e Varixly |
 | Plataformas e sistemas (`plataforma`) | 4: Nagomi, Clube dos Magnatas, IDEIABASE Data Gateway e Argos Platform |
 | Automações e integrações (`automacao`) | 4: GarimpBot, Argos.base, AdCombo Sales Bot e GATC Intelligence |
 | Inteligência artificial (`ia`) | 3: GarimpBot, Argos.base e GATC Intelligence |
 
-As categorias se sobrepõem: GarimpBot, Argos.base e GATC participam dos filtros de IA e automação. O código usa `categories` quando presente e, nos demais registros, um vetor contendo `category`. Por isso, somar os totais de filtros não corresponde aos 14 registros únicos.
+As categorias se sobrepõem: GarimpBot, Argos.base e GATC participam dos filtros de IA e automação. O código usa `categories` quando presente e, nos demais registros, um vetor contendo `category`. Por isso, somar os totais de filtros não corresponde ao total de projetos visíveis. A flag `visible` é aplicada antes da filtragem e da geração dos cases.
 
 Nos filtros específicos, todos os itens correspondentes aparecem e o botão de expansão fica oculto. Selecionar um filtro já ativo não renderiza novamente. Os botões usam `aria-pressed`, e a contagem é atualizada em região `aria-live="polite"`.
 
@@ -87,13 +90,13 @@ O link “Explorar outros sistemas”, ao final das demonstrações, navega para
 
 ### Cartões e fichas
 
-Os cartões contêm setor, título, resumo, capa e, quando existe, um rótulo de maturidade. A área principal é um botão que abre uma ficha. Nos oito projetos públicos, há também um link “Visitar site” em nova aba, com `rel="noopener noreferrer"`. Nos sistemas particulares, esse espaço informa “Projeto particular · sem acesso público”.
+Os cartões compartilham [componentes de projetos](../components/projects.jsx) e contêm setor, título, resumo, capa e, quando existe, um rótulo de maturidade. Na home, a área principal é um link real para o case, aprimorado para abrir a ficha; cada card mantém um link de leitura do case. Nas páginas internas, os links navegam diretamente ao case. A ficha dos projetos públicos oferece “Visitar site” em nova aba, com `rel="noopener noreferrer"`; nos particulares, informa “Projeto particular · sem acesso público”.
 
-Capas públicas são composições editoriais com imagem e domínio. Capas técnicas usam captura ou diagrama de etapas. A capa visual dos cartões é decorativa para tecnologias assistivas; o texto visível do botão identifica o projeto.
+Capas públicas são composições editoriais com imagem e domínio. Capas técnicas usam captura ou diagrama de etapas. A capa visual dos cartões é decorativa para tecnologias assistivas; o texto visível do link identifica o projeto.
 
 Um único `<dialog id="case-dialog">` é preenchido dinamicamente para todos os projetos. A ficha recebe capa, setor, título, resumo, objetivo e abordagem. Sistemas podem acrescentar seções explicativas (`details`) e galerias (`gallery`). Seu rodapé mostra a maturidade, e o aviso de acesso particular fica visível. O botão externo é ocultado e seu `href` removido quando o registro não possui URL.
 
-A ficha abre por `showModal()` e volta ao início da rolagem a cada abertura. Os botões “Conhecer o sistema” dos destaques abrem a mesma ficha usada pelo cartão. O fechamento ocorre pelo botão, por Escape nativo ou por clique cujo alvo seja o próprio `dialog`, inclusive na área externa. O foco retorna ao acionador original. Não existem URLs individuais, histórico ou compartilhamento de fichas.
+A ficha abre por `showModal()` e volta ao início da rolagem a cada abertura. Os botões “Conhecer o sistema” dos destaques abrem a mesma ficha usada pelo cartão. O fechamento ocorre pelo botão, por Escape nativo ou por clique cujo alvo seja o próprio `dialog`, inclusive na área externa. O foco retorna ao acionador original. Cada projeto visível também tem uma URL `/projetos/<slug>/`, utilizável sem JavaScript, com contexto, solução, decisões, estágio e links relacionados. Abrir a ficha na home não altera o histórico da página.
 
 ## Demonstrações de automações e IA
 
@@ -149,7 +152,7 @@ Prestadores de serviços, comércio e alimentação recebem exemplos de orçamen
 
 ## Formulário institucional
 
-O contato principal usa [api/contato.php](../dist/api/contato.php), que carrega a [aplicação PHP](../dist/api/contact-app.php). O destinatário é sempre `contato@pensediferente.tec.br`; a alternativa `mailto:` está visível no contato e rodapé. Não há fluxo de geração local para copiar nem redirecionamento comercial por `wa.me` nesta versão.
+O contato principal usa [api/contato.php](../server/api/contato.php), que carrega a [aplicação PHP](../server/api/contact-app.php). O destinatário é sempre `contato@pensediferente.tec.br`; a alternativa `mailto:` está visível no contato e rodapé. Não há fluxo de geração local para copiar nem redirecionamento comercial por `wa.me` nesta versão.
 
 ### Campos
 
@@ -196,17 +199,17 @@ Sucesso na tela significa aceitação pelo serviço de e-mail, não comprovaçã
 
 ## Privacidade e canais externos
 
-A [página de privacidade](../dist/privacidade.html), datada de 5 de novembro de 2026, descreve nome, e-mail, interesse, descrição e telefone opcional para responder à solicitação e preparar proposta. O formulário não envia o conteúdo a IA nem o utiliza para treinamento pela aplicação.
+A [política em JSX](../components/privacy-page.jsx), publicada em `/privacidade.html` e datada de 10 de novembro de 2026, descreve nome, e-mail, interesse, descrição e telefone opcional para responder à solicitação e preparar proposta. O formulário não envia o conteúdo a IA nem o utiliza para treinamento pela aplicação.
 
 O texto comercial não fica no SQLite do site. A proteção conserva impressões criptográficas de IP/tentativas por uma hora e registros de identificação, conteúdo em HMAC e estado por 24 horas. A limpeza acontece durante novos POSTs válidos, podendo ocorrer depois dessas janelas se não houver solicitações posteriores. A mensagem recebida permanece no e-mail institucional segundo o atendimento e as obrigações aplicáveis; o site não executa uma exclusão automática dessa caixa.
 
-O cookie essencial de sessão é temporário, HttpOnly, SameSite=Strict e Secure em produção. A aplicação não instala publicidade ou analytics. A política reconhece que a infraestrutura pode manter registros e cookies técnicos. Fontes, imagens e capturas são locais; visitar sites públicos do portfólio leva a serviços independentes, com políticas próprias.
+O cookie essencial de sessão é temporário, HttpOnly, SameSite=Strict e Secure em produção. Os recursos de medição são opcionais e dependem de autorização. Métricas próprias, Google Analytics e Clarity seguem as finalidades e a configuração descritas em [cookies e privacidade](cookies-e-privacidade.md); sem IDs públicos, os fornecedores externos não são carregados. A política reconhece que a infraestrutura pode manter registros e cookies técnicos. Fontes, imagens e capturas são locais; visitar sites públicos do portfólio leva a serviços independentes, com políticas próprias.
 
-O canal para acesso, correção, exclusão e dúvidas é o e-mail institucional. Não há painel de direitos, banner de consentimento ou checkbox obrigatório; a página apresenta o aviso de uso dos dados e o link de privacidade antes do envio. Isso descreve a implementação, sem constituir avaliação jurídica de conformidade.
+O canal para acesso, correção, exclusão e dúvidas é o e-mail institucional. O gerenciador “Cookies e privacidade”, acessível no rodapé, permite aceitar, recusar ou personalizar os opcionais e adiar a escolha. O formulário funciona sem autorização para opcionais; a página apresenta o aviso de uso dos dados e o link de privacidade antes do envio. Não há painel de direitos nem checkbox obrigatório de consentimento no formulário. Isso descreve a implementação, sem constituir avaliação jurídica de conformidade.
 
 ## Indexação e evidências de validação
 
-A página institucional e a de privacidade usam `index,follow` e canonical para o domínio público. O site inclui Open Graph, imagem de compartilhamento, Twitter Card, JSON-LD `ProfessionalService`, [robots.txt](../dist/robots.txt) e [sitemap.xml](../dist/sitemap.xml). A publicação documentada usa URLs sem `/dist/`; detalhes de roteamento e restauração estão em [publicacao.md](publicacao.md).
+As 25 páginas indexáveis usam `index,follow` e canonical para o domínio público. [lib/seo.mjs](../lib/seo.mjs) gera metadados Open Graph, imagem de compartilhamento, Twitter Card e JSON-LD em `@graph`: `Organization`, `WebSite`, `WebPage` ou `CollectionPage`, com `BreadcrumbList`, `Service` e `Article` conforme a página. [lib/content.mjs](../lib/content.mjs) reúne os registros usados para gerar robots e sitemap. As datas editoriais são explícitas; a página 404 tem `noindex` e fica fora do sitemap. A publicação documentada usa URLs sem `/dist/`; detalhes de roteamento e restauração estão em [publicacao.md](publicacao.md).
 
 A [revisão da expansão](../revisao/expansao/README.md) registra 43 verificações de navegador locais e 43 em produção, filtros, fichas, ampliação, teclado, formulário, sete larguras e auditorias automatizadas. Os testes de interface simulam respostas do contato, enquanto a suíte SMTP local usa endpoint/PHPMailer reais com servidor sintético. O comprovante de recebimento em produção é evidência separada. Resultados históricos não dispensam uma nova validação após alterações e não representam garantia de acessibilidade universal ou métricas de usuários reais.
 

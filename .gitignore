@@ -13,6 +13,14 @@ dist/.revisao.html
 .hostinger/upload*.json
 vendor/
 node_modules/
+.next/
+out/
+build/
+public/privacy-config.js
+public/projetos.js
+server/api/metrics-pages.php
+public/sitemap.xml
+public/robots.txt
 cypress/screenshots/
 cypress/videos/
 cypress/downloads/

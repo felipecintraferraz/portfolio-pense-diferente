@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-13",
+  "scope": "Migração local para Next.js 16.4.6 + React 19.3.1; sem publicação remota.",
+  "pages": 25,
+  "visibleProjects": 13,
+  "build": "passed",
+  "seo": {
+    "checks": 2269,
+    "passed": true
+  },
+  "privacyTests": "passed",
+  "apache": {
+    "checks": 502,
+    "passed": true,
+    "limitation": "Fixture HTTP; mod_ssl indisponível. Regra de força HTTPS removida somente da cópia temporária."
+  },
+  "functionalE2E": {
+    "passed": 77,
+    "failed": 0,
+    "coverage": "Páginas, metadados, navegação, consentimento, filtros, galeria e 13 fichas/CTAs em desktop e celular."
+  },
+  "structuralParity": {
+    "pagesIncluding404": 26,
+    "passed": true,
+    "normalization": "Somente whitespace de formatação e URLs locais absolutas."
+  },
+  "unchangedFiles": {
+    "stylesScriptsAssets": 24,
+    "php": 7
+  },
+  "visualScreenshots": {
+    "status": "unavailable",
+    "reason": "Host CUA indisponível; três capturas Cypress/Electron encerraram por timeout. Capturas ficam opcionais."
+  },
+  "development": {
+    "pageHTTP": 200,
+    "phpProxyHTTP": 503,
+    "phpProxyMessage": "Indisponibilidade esperada sem SMTP local. Nenhum envio real.",
+    "catalogWatcher": "passed: regeneração e reinício do Next ao salvar catálogo"
+  },
+  "privacyQAFixture": {
+    "passed": true,
+    "pages": 25,
+    "configuredProviders": "IDs sintéticos de Google Analytics e Clarity",
+    "browser": false,
+    "externalEmail": 0
+  }
+}

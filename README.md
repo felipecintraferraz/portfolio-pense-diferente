@@ -2,23 +2,42 @@
 
 **Formulário ativo em produção:** envio SMTP e recebimento em `contato@pensediferente.tec.br` confirmados em 2026-11-05, com teste de duplicidade aprovado. Evidência: [formulario-producao.json](revisao/expansao/formulario-producao.json).
 
-HTML, CSS, JavaScript e um endpoint PHP com SMTP autenticado. A identidade usa Manrope/Space Grotesk locais, fundos pretos com acentos verde-lima, capa animada, navegação desktop após a marca à esquerda, CTA à direita e menu móvel. A geração estática usa Node sem dependências, apenas durante desenvolvimento/publicação; não há servidor Node em produção.
+Next.js 16 + React 19 com App Router e exportação estática, mantendo o backend PHP com SMTP autenticado. A identidade visual foi preservada: Manrope/Space Grotesk locais, fundos pretos com acentos verde-lima, capa animada, navegação desktop após a marca à esquerda, CTA à direita e menu móvel. Node.js é necessário no desenvolvimento e na build; a publicação estática continua compatível com a hospedagem PHP existente, sem servidor Node em produção.
 
 ## Desenvolvimento
 
+Requisitos: Node.js 22 ou superior e PHP >= 8.2. Instale as dependências e inicie o ambiente:
+
 ```sh
-node scripts/build-site.mjs
-python3 scripts/seo-check.py
-php -S 127.0.0.1:8081 -t dist
+npm ci
+npm run dev
 ```
 
-Acesse `http://127.0.0.1:8081`. Python `http.server` também serve a parte visual, mas não executa o formulário. Sem configuração SMTP, o envio fica desabilitado com uma explicação e o e-mail institucional continua disponível.
+Acesse `http://localhost:3000`. O comando inicia o Next e um servidor PHP em `127.0.0.1:8082`, com proxy das requisições `/api/` para manter a mesma origem no navegador. `PD_PHP_ORIGIN` permite usar outro backend PHP. Sem configuração SMTP, o envio fica desabilitado com uma explicação e o e-mail institucional continua disponível.
+
+Alterações no catálogo, nos textos editoriais e no `.env` regeneram os dados públicos e reiniciam o Next para manter o HTML e as interações sincronizados.
+
+Para conferir a aplicação exportada, incluindo o PHP:
+
+```sh
+npm run build
+npm run test:seo
+npm run preview
+```
+
+Acesse `http://127.0.0.1:8081`. `npm start` também executa essa prévia. Não use `next start`: o projeto usa `output: 'export'`. O servidor PHP local não reproduz as regras Apache/LiteSpeed de `.htaccess`.
 
 ## Fonte e SEO
 
-Edite `site/home.html` para a home, `site/privacidade.html` para o texto da política, `site/content.mjs` para serviços, cases e guias e `scripts/build-site.mjs` para templates, metadados, sitemap e regras Apache. Os HTMLs de `dist/`, a cópia `404.html` da raiz, sitemap, robots e as duas `.htaccess` são gerados: regenere antes de publicar. O catálogo `dist/projetos.js`, CSS, assets, JavaScript e backend PHP continuam sendo fontes manuais. `site/generated.json` controla apenas as saídas geradas e suas datas editoriais. Não atualize datas artificialmente.
+As rotas ficam em `app/`; o conteúdo visual é JSX em `components/`. Cabeçalho, rodapé, capas, cards, breadcrumbs, chamadas para contato e os modelos de serviços, cases e guias são compartilhados. A home está dividida em componentes por seção. Edite `site/content.mjs` para os textos editoriais, `site/solutions.mjs` para os fluxos de necessidades e `site/projects.mjs` para o catálogo e sua visibilidade. `public/styles.css`, `public/assets/` e os scripts progressivos preservam a apresentação e as interações existentes.
 
-As 25 páginas indexáveis incluem cinco serviços, 13 cases, dois guias e seus índices, além de home e privacidade. O índice de projetos funciona sem JavaScript. A home mantém filtros e modais com links reais para os cases. O deploy regenera e verifica os arquivos antes de enviar. Plano, matriz, mensuração e evidências: [docs/seo/plano-seo.md](docs/seo/plano-seo.md), [mapa-de-paginas.csv](docs/seo/mapa-de-paginas.csv), [medicao.md](docs/seo/medicao.md) e [validacao.md](docs/seo/validacao.md).
+`npm run build` executa o Next, gera `out/` e prepara `dist/` com os arquivos estáticos, backend PHP, sitemap, robots, 404 e regras Apache. A API tem fonte em `server/api/`; ela é copiada após a exportação e não fica em `public/`, evitando servir código PHP como asset no Next. `public/projetos.js` é gerado a partir do catálogo. Os HTMLs, `.htaccess`, `404.html` da raiz e `site/generated.json` também são saídas geradas: não os edite manualmente. `scripts/build-site.mjs` coordena a build, sem templates HTML. As datas editoriais continuam explícitas no conteúdo; não as atualize artificialmente.
+
+A publicação via Git deve incluir a exportação completa de `dist/`, incluindo `dist/_next/` e as `.htaccess` de cada página, ou executar `npm ci` e `npm run build` no destino. Esses arquivos permanecem incluídos no versionamento da publicação existente. O deploy SSH já regenera e transfere a exportação completa.
+
+Os scripts de interação são inicializados por um componente cliente após a hidratação do React. A navegação usa links `<a>` completos para preservar a inicialização e o comportamento atuais em cada página.
+
+As 28 páginas indexáveis incluem três soluções, cinco serviços, 13 cases, dois guias e seus índices, além de home e privacidade. Os três primeiros itens de “O que você quer resolver?” abrem páginas próprias; o quarto leva ao contato com ajuda para definir. Origem e manutenção: [fluxos de necessidades](docs/fluxos-necessidades.md). O índice de projetos funciona sem JavaScript. A home mantém filtros e modais com links reais para os cases. O deploy regenera e verifica os arquivos antes de enviar. Plano, matriz, mensuração e evidências: [docs/seo/plano-seo.md](docs/seo/plano-seo.md), [mapa-de-paginas.csv](docs/seo/mapa-de-paginas.csv), [medicao.md](docs/seo/medicao.md) e [validacao.md](docs/seo/validacao.md).
 
 O tracker próprio conta comportamento agregado sem cookies de analytics ou identificadores de visitantes. O painel `/metricas/` exige senha; configure com `php scripts/setup-metrics.php`. O acesso fica apenas em `.private/metricas-acesso.txt`; o deploy instala a configuração inicial fora da pasta pública e preserva credenciais existentes. Não publique esse arquivo. A política permite desativação e documenta retenção e limites de interpretação. Sucesso de contato é contado no backend após nova aceitação SMTP, sem armazenar os campos em métricas. Testes: `python3 tests/metrics_integration.py` e `scripts/metrics-browser-qa.cjs` com API interceptada.
 
@@ -28,19 +47,20 @@ A hospedagem mantém o certificado ativo; o HTTPS é forçado pelas regras do pr
 
 `php -S` serve as páginas para desenvolvimento, mas não reproduz `.htaccess`. Use o teste Apache documentado para validar redirects, bloqueios e 404. `python3 scripts/seo-http-check.py` verifica todas as páginas em produção sem enviar formulários.
 
-| Arquivo | Papel |
+| Arquivo ou diretório | Papel |
 | --- | --- |
-| `dist/index.html` | Página institucional, demonstrações de IA, serviços, contato e dialogs |
-| `dist/styles.css` | Design system aprovado, capas, evidências e responsividade |
-| `dist/projetos.js` | Oito projetos web e seis sistemas, estágio, capacidades e limites |
-| `dist/site.js` | Filtros, fichas, galerias, menu e envio assíncrono do formulário |
-| `dist/api/contato.php`, `contact-app.php`, `turnstile.php` | Validação, sessão/CSRF, Turnstile, limites, idempotência e PHPMailer |
+| `app/` | Rotas Next, metadados e geração das páginas estáticas |
+| `components/` | Componentes React da home, modelos internos, projetos, navegação e privacidade |
+| `site/content.mjs`, `site/solutions.mjs`, `site/projects.mjs` | Conteúdo editorial, jornadas, catálogo, estágio, capacidades, limites e visibilidade |
+| `public/styles.css`, `public/assets/` | Design system aprovado, imagens, fontes e marca |
+| `public/site.js`, `public/internal.js` | Filtros, fichas, galerias, menu e envio assíncrono do formulário |
+| `server/api/` | Validação, sessão/CSRF, Turnstile, métricas, limites, idempotência e envio PHP |
 | `server/composer.json`, `composer.lock` | Dependência SMTP fixa; vendor instalado fora da pasta pública |
 | `server/contact-config.example.php` | Exemplo sem segredos, para configurar somente fora da raiz pública |
-| `.htaccess` | Roteamento na raiz da implantação Git existente, HTTPS e proteção de metadados |
-| `dist/.htaccess` | Configuração para eventual publicação direta do conteúdo de dist |
-| `dist/privacidade.html`, `robots.txt`, `sitemap.xml` | Privacidade, indexação e URLs canônicas |
-| `scripts/`, `tests/` | Deploy e testes repetíveis, sem dependências de navegador no frontend |
+| `scripts/build-site.mjs`, `scripts/export-site.mjs` | Build Next e preparação da publicação estática/PHP |
+| `dist/`, `out/`, `site/generated.json` | Saídas da build e manifesto das páginas geradas |
+| `.htaccess`, `dist/.htaccess` | Roteamento, HTTPS, CSP e proteções geradas para os layouts existentes |
+| `scripts/`, `tests/`, `cypress/` | Verificações e procedimentos de publicação |
 
 ## Conteúdo e maturidade
 
@@ -61,11 +81,11 @@ Não há estatísticas de faturamento, conversão, depoimentos fictícios, núme
 
 ## Ocultar e reativar projetos
 
-Cada registro de `dist/projetos.js` tem a flag `visible`. Use `visible: false` para ocultar e `visible: true` para reativar. O projeto, seus textos, imagens e endereço permanecem no repositório. Registros futuros sem a flag são visíveis por padrão.
+Cada registro de `site/projects.mjs` tem a flag `visible`. Use `visible: false` para ocultar e `visible: true` para reativar. O projeto, seus textos, imagens e endereço permanecem no repositório. Registros futuros sem a flag são visíveis por padrão.
 
 A Rota do Faturamento (`id: "rota"`) está com `visible: false`. Para reativar, basta mudar essa flag para `true` e publicar. O mesmo controle se aplica a todos os projetos existentes e futuros. Filtros, contadores, expansão e abertura de fichas consideram somente os registros visíveis.
 
-Destaques editoriais também respeitam a flag. Ao criar um destaque em HTML, marque seu contêiner com `data-project-feature="id-do-projeto"` e `hidden`; o JavaScript exibe o bloco apenas quando esse projeto estiver visível. O build usa a mesma flag para gerar cards, destaques, índice e páginas dos cases; sem JavaScript, os projetos visíveis continuam acessíveis por links reais. Após mudar uma flag, execute `node scripts/build-site.mjs` e publique os arquivos gerados.
+Destaques editoriais também respeitam a flag. Ao criar um destaque em JSX, marque seu contêiner com `data-project-feature="id-do-projeto"` e condicione `hidden` à visibilidade do projeto, como em `components/home-page.jsx`. O build usa a mesma flag para gerar cards, destaques, índice e páginas dos cases; sem JavaScript, os projetos visíveis continuam acessíveis por links reais. Após mudar uma flag, execute `npm run build` e publique os arquivos gerados.
 
 É um controle editorial de exibição, não uma restrição de acesso aos dados no arquivo JavaScript. Após alterar a flag, faça commit e publique a versão atualizada.
 
@@ -101,8 +121,11 @@ O teste Cypress requer Node.js 22, 24 ou 26+ e usa apenas dependências de desen
 
 ```sh
 npm ci
-# Em outro terminal, mantenha o site disponível (PHP não é necessário nesta suíte):
-python3 -m http.server 8081 --bind 127.0.0.1 --directory dist
+npm run build
+npm run test:seo
+npm run test:privacy
+# Em outro terminal, mantenha a exportação disponível:
+npm run preview
 # Com o servidor ativo:
 npm run test:e2e
 # Interface interativa opcional:
@@ -113,11 +136,11 @@ npm run test:e2e:open
 
 Os testes SMTP utilizam PHP real, PHPMailer, SQLite e um servidor TLS local, com dados sintéticos, sem e-mails externos. `PD_BASE_URL` permite validar a produção e `PD_AXE_PATH` permite adicionar axe-core. As dependências Cypress ficam fora de `dist/` e não fazem parte do frontend publicado.
 
-Deploy autorizado por SSH: `scripts/deploy.sh`. O script confirma o diretório, faz backup remoto verificável, prepara a release, instala vendor privado, valida PHP e transfere somente a aplicação, sem `--delete`. A `.htaccess` entra por último, por rename. O checkout Git e os arquivos estranhos ao projeto são preservados. A integração GitHub existente também é preservada.
+A migração para Next/React foi preparada localmente, sem implantação remota. O procedimento de deploy SSH existente fica em `scripts/deploy.sh` e deve ser executado em uma publicação solicitada. O script confirma o diretório, faz backup remoto verificável, prepara a release, instala vendor privado, valida PHP e transfere somente a aplicação, sem `--delete`. A `.htaccess` entra por último, por rename. O checkout Git e os arquivos estranhos ao projeto são preservados. A integração GitHub existente também é preservada.
 
 Restauração, configuração e evidências ficam em [docs/publicacao.md](docs/publicacao.md) e [revisao/expansao/README.md](revisao/expansao/README.md). O funcionamento real do formulário e qualquer pendência de autenticação devem ser confirmados nesses relatórios; os testes locais não constituem evidência de entrega no provedor real.
 
-As fontes locais Manrope e Space Grotesk mantêm suas licenças SIL OFL em `dist/assets/`.
+As fontes locais Manrope e Space Grotesk mantêm suas licenças SIL OFL em `public/assets/`, copiadas para a exportação.
 
 ## Documentação do projeto
 

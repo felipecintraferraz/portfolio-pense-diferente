@@ -1,16 +1,14 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacidade — Pense Diferente</title>
-  <meta name="description" content="Como a Pense Diferente trata os dados enviados em solicitações comerciais e protege o formulário de contato.">
-  <meta name="robots" content="index,follow"><link rel="canonical" href="https://pensediferente.tec.br/privacidade.html">
-  <meta name="theme-color" content="#10110f"><link rel="icon" type="image/svg+xml" href="assets/marca.svg"><link rel="stylesheet" href="styles.css?v=20261105-turnstile">
-</head>
-<body>
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <header class="site-header"><div class="shell header-inner"><a class="brand" href="/" title="Pense Diferente, início"><img src="assets/marca.svg" width="36" height="36" alt=""><span>Pense<span class="brand-light">Diferente</span><b>.</b></span></a><a class="button button-header" href="/#contato">Falar de um projeto</a></div></header>
-  <main id="conteudo" class="privacy-main"><div class="shell">
+function GooglePolicy({settings}) {
+  return <><h2>Google Analytics</h2><p>Com sua autorização para estatísticas, usamos Google Analytics 4, fornecido pelo Google, para medir páginas e interações. O serviço recebe eventos, identificadores em cookies, IP na conexão e informações técnicas do navegador e dispositivo. Enviamos endereços canônicos sem parâmetros ou fragmentos e não enviamos campos do formulário, identificadores de conta nem origem da visita. A tag está configurada sem Google Signals, personalização ou autorização de publicidade.</p><p>Os cookies _ga e _ga_* são configurados para até 180 dias sem renovação automática. A retenção de dados de usuários e eventos adotada no painel é de {settings.googleRetentionMonths} meses; relatórios agregados têm regras próprias do Google. A alteração desse prazo exige configurar a propriedade Google e atualizar a declaração do projeto. O processamento pode ocorrer fora do Brasil. Consulte a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política do Google</a>.</p></>;
+}
+
+function ClarityPolicy() {
+  return <><h2>Análise da navegação com Microsoft Clarity</h2><p>Somente com sua autorização específica, Microsoft Clarity reconstrói visualmente a navegação para produzir gravações e mapas de calor. A Microsoft recebe cliques, rolagem, estrutura das páginas, endereços acessados, origem da visita, informações técnicas e IP na conexão. Não enviamos identificação personalizada. O formulário e o gerenciador são mascarados; valores dos campos não devem integrar as gravações. Cookies _clck (até um ano) e _clsk (até um dia) dão continuidade à análise. A permissão de publicidade permanece negada.</p><p>Gravações comuns são retidas por 30 dias; mapas de calor, amostras e sessões favoritas ou rotuladas podem ser retidos por até 9 meses, conforme a política da Microsoft. Pode haver processamento fora do Brasil. Consulte a <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">política da Microsoft</a>.</p><p>Ao revogar, paramos a captura e removemos os cookies acessíveis neste domínio. O encerramento do Clarity pode transmitir um último lote já registrado durante a autorização, sem continuar a registrar a navegação. A revogação não retira dados anteriormente recebidos pelo fornecedor.</p></>;
+}
+
+export function PrivacyPage({settings}) {
+  return (
+<main id="conteudo" className="privacy-main"><div className="shell">
     <a href="/">← Voltar ao site</a><h1>Privacidade<span>.</span></h1>
     <p>Atualizada em 10 de novembro de 2026.</p>
     <h2>Quem recebe seu contato</h2>
@@ -38,8 +36,8 @@
     <p>As informações ficam agregadas por dia em UTC, página, tipo de evento e destino interno. Nas métricas próprias, não criamos identificadores de visitantes, não gravamos sessões, movimentos do mouse ou digitação e não coletamos nome, e-mail, telefone, mensagem, endereço completo da página com parâmetros, origem da visita ou características do dispositivo nesses eventos. As métricas próprias não identificam pessoas únicas nem atribuem contatos à busca orgânica e não usam cookies de analytics.</p>
     <p>O banco fica fora da pasta pública, com acesso ao painel protegido por senha. Os totais são conservados por até 90 dias, com limpeza na próxima coleta ou acesso ao painel após o vencimento. Para limitar abuso do endpoint, uma impressão criptográfica temporária do IP, com chave por janela de 15 minutos e finalidade separada, é mantida por até uma hora e removida no próximo processamento. Essa proteção não é associada aos contadores das páginas. A infraestrutura de hospedagem pode manter seus próprios logs técnicos.</p>
     <p>Essas contagens só começam após autorização para “Estatísticas de uso”. Antes disso, não há requisições ao endpoint de métricas. A revogação cancela os próximos registros e descarta a fila local; solicitações já transmitidas durante a autorização podem ter sido processadas. Você pode alterar a escolha no rodapé.</p>
-    {{GOOGLE_POLICY}}
-    {{CLARITY_POLICY}}
+    {settings.googleAnalyticsId ? <GooglePolicy settings={settings} /> : null}
+    {settings.clarityProjectId ? <ClarityPolicy /> : null}
     <h2>Contexto do atendimento</h2>
     <p>Essa finalidade é separada das estatísticas. Se você autorizar, começamos a guardar as páginas e fichas de projetos visitadas a partir dessa escolha. O resumo fica no armazenamento de sessão desta aba (pd_contact_context_v1), por até 30 minutos a partir do primeiro registro, limitado aos últimos 20 eventos. Ao vencer, é apagado; uma navegação posterior autorizada pode iniciar um novo resumo. Não há recuperação do percurso anterior à autorização.</p>
     <p>Registramos somente caminhos canônicos conhecidos do site e se o evento corresponde a uma página ou ficha. Não incluímos campos, textos digitados, parâmetros de URL, fragmentos, origem da visita, horários individuais, sites externos nem identificadores do visitante. O resumo não é transmitido durante a navegação: a preferência é conferida de novo ao enviar o formulário, e somente então ele acompanha o pedido no e-mail institucional. O servidor valida os caminhos permitidos antes de incluir o resumo.</p>
@@ -48,5 +46,5 @@
     <h2>Seus direitos e contato</h2>
     <p>Você pode solicitar informações sobre seus dados, acesso, correção e exclusão, observadas as hipóteses de conservação aplicáveis. Escreva para <a href="mailto:contato@pensediferente.tec.br">contato@pensediferente.tec.br</a>. Podemos pedir informações mínimas para verificar a titularidade com segurança.</p>
   </div></main>
-  <footer class="site-footer"><div class="shell footer-inner"><a href="/">Pense Diferente · Juiz de Fora, MG</a><div class="footer-info"><p><a href="mailto:contato@pensediferente.tec.br">contato@pensediferente.tec.br</a> · <a href="/privacidade.html" data-privacy-open aria-haspopup="dialog">Cookies e privacidade</a></p><p>© 2026 Pense Diferente. Todos os direitos reservados.</p></div></div></footer>
-</body></html>
+  );
+}

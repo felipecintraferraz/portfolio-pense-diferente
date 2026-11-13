@@ -1,16 +1,16 @@
 # Cookies e privacidade
 
-Implementação de 10/11/2026. A branch `forgejo/melhorias-conversao` em `d2fd2e7` foi integrada antes desta alteração. Nela não havia Google Analytics, Clarity, gerenciador de consentimento nem percurso do contato. A `main` local acrescentava métricas próprias por padrão, com a antiga chave `pd_metrics_optout`. O gerenciador agora exige autorização explícita para opcionais. Não há painéis permanentes nem autorização repetida no formulário.
+Implementação de 10/11/2026; caminhos de fonte atualizados em 13/11/2026 para Next.js + React. A branch `forgejo/melhorias-conversao` em `d2fd2e7` foi integrada antes desta alteração. Nela não havia Google Analytics, Clarity, gerenciador de consentimento nem percurso do contato. A `main` local acrescentava métricas próprias por padrão, com a antiga chave `pd_metrics_optout`. O gerenciador agora exige autorização explícita para opcionais. Não há painéis permanentes nem autorização repetida no formulário.
 
 ## Fontes e responsabilidades
 
-- `site/privacy-dialog.html`: único modal, com resumo e personalização, gerado em todas as páginas públicas. Link no rodapé, fallback para a política sem JavaScript. Escape/X descartam a edição; Voltar mantém o rascunho; só escolhas explícitas aplicam alterações.
-- `dist/privacy.js`: preferência versionada por finalidade/fornecedor, validade, sessão adiada, foco/teclado, sincronização entre abas e percurso local. O modal usa `showModal`, portanto o conteúdo de fundo fica inerte enquanto aberto.
-- `dist/tracker.js`: fila de 24 eventos, lotes de até 12 e intervalo de 1,2 s preservados. Antes de enfileirar/enviar, confere a permissão atual. Revogar limpa a fila, aborta requisições em andamento quando possível e bloqueia novos registros. Requisições já transmitidas podem ter sido processadas.
-- `dist/privacy-vendors.js`: carrega uma única tag por fornecedor somente quando a respectiva permissão é válida. Estatísticas controlam o tracker e GA4; análise da navegação controla somente Clarity; contexto controla somente o resumo. DNT/GPC bloqueiam estatísticas e Clarity.
-- `dist/site.js`: registra abertura de fichas conhecidas e lê novamente a permissão imediatamente antes do POST. CSRF, Turnstile, validações, tratamento de erros e UUID de idempotência continuam independentes de consentimento opcional.
-- `dist/api/contact-app.php`: exige `contextConsent: true`, versão conhecida e no máximo 20 eventos. Aceita apenas pares `kind/path`, com caminhos da allowlist gerada. Contexto inválido é descartado sem impedir o contato. O resumo entra somente no e-mail, nunca em tabelas de métricas. Não entra no fingerprint comercial: revogar ou mudar o percurso numa retentativa não duplica uma mensagem já aceita.
-- `scripts/build-site.mjs` e `scripts/privacy-config.mjs`: geram HTML, política, configuração pública, hashes e CSP com a mesma configuração. Não edite arquivos HTML gerados nem `dist/privacy-config.js` diretamente.
+- `components/privacy-dialog.jsx`, incluído por `components/site-shell.jsx`: único modal, com resumo e personalização, gerado em todas as páginas públicas. Link no rodapé, fallback para a política sem JavaScript. Escape/X descartam a edição; Voltar mantém o rascunho; só escolhas explícitas aplicam alterações.
+- `public/privacy.js`: preferência versionada por finalidade/fornecedor, validade, sessão adiada, foco/teclado, sincronização entre abas e percurso local. O modal usa `showModal`, portanto o conteúdo de fundo fica inerte enquanto aberto.
+- `public/tracker.js`: fila de 24 eventos, lotes de até 12 e intervalo de 1,2 s preservados. Antes de enfileirar/enviar, confere a permissão atual. Revogar limpa a fila, aborta requisições em andamento quando possível e bloqueia novos registros. Requisições já transmitidas podem ter sido processadas.
+- `public/privacy-vendors.js`: carrega uma única tag por fornecedor somente quando a respectiva permissão é válida. Estatísticas controlam o tracker e GA4; análise da navegação controla somente Clarity; contexto controla somente o resumo. DNT/GPC bloqueiam estatísticas e Clarity.
+- `public/site.js`: registra abertura de fichas conhecidas e lê novamente a permissão imediatamente antes do POST. CSRF, Turnstile, validações, tratamento de erros e UUID de idempotência continuam independentes de consentimento opcional.
+- `server/api/contact-app.php`: exige `contextConsent: true`, versão conhecida e no máximo 20 eventos. Aceita apenas pares `kind/path`, com caminhos da allowlist gerada. Contexto inválido é descartado sem impedir o contato. O resumo entra somente no e-mail, nunca em tabelas de métricas. Não entra no fingerprint comercial: revogar ou mudar o percurso numa retentativa não duplica uma mensagem já aceita.
+- `components/privacy-page.jsx` e `components/privacy-dialog.jsx`: texto da política e opções condicionais em JSX. `lib/settings.mjs` e `scripts/privacy-config.mjs` fornecem a mesma configuração aos componentes e à preparação pública. `scripts/prepare-public.mjs` gera `public/privacy-config.js`; `scripts/build-site.mjs` coordena Next e exportação; `scripts/export-site.mjs` gera as regras e hashes CSP. O runtime de `components/site-runtime.jsx` inicializa os scripts após a hidratação. Não edite os HTMLs exportados nem as cópias geradas de `privacy-config.js` diretamente.
 
 ## Preparar o .env e ativar fornecedores
 
@@ -29,11 +29,12 @@ SMTP e Turnstile seguem os arquivos privados existentes: `.private/contact-confi
 Depois de editar, execute:
 
 ```sh
-node scripts/build-site.mjs
-python3 scripts/seo-check.py
+npm run build
+npm run test:seo
+npm run test:privacy
 ```
 
-Publique a release completa pelo processo existente, incluindo os novos scripts, HTMLs e as duas regras Apache geradas. Nenhuma alteração da conta Google/Microsoft nem publicação é executada pelo build. A configuração é decidida no build, não por um `.env` público ou endpoint dinâmico. Remover o ID e reconstruir remove a integração da próxima publicação.
+Publique a release completa pelo processo existente, incluindo os scripts, HTMLs, bundles `/_next/` e as duas regras Apache geradas. Nenhuma alteração da conta Google/Microsoft nem publicação é executada pelo build. A configuração é decidida no build, não por um `.env` público ou endpoint dinâmico. Remover o ID e reconstruir remove a integração da próxima publicação.
 
 Antes de inserir um ID GA4, configure a propriedade para uso estatístico: desative Google Signals, publicidade/personalização, integrações Ads e todas as opções de medição otimizada, especialmente formulários, pesquisa interna e mudanças automáticas de histórico. O código envia manualmente apenas os eventos sanitizados do tracker; não passe parâmetros personalizados com dados pessoais. Configure a retenção de usuários/eventos em **2 meses** (ou 14 se essa for a decisão do projeto e o `.env` declarar 14), sem renovação por nova atividade. Essa variável documenta o painel; não muda a conta via API. Relatórios agregados não seguem necessariamente esse prazo. Cookies da tag são configurados para 180 dias sem renovação.
 
@@ -69,7 +70,7 @@ Referências oficiais usadas: [Google: controles de privacidade e ga-disable](ht
 
 ## Verificações
 
-`node --test --test-isolation=none tests/privacy-config.test.mjs` verifica o parser, precedência, allowlist, validação dos IDs e mudança de escopo. `python3 tests/contact_integration.py` usa PHP/SQLite e SMTP TLS local: contato com/sem resumo, autorização explícita, descarte de caminhos/dados impróprios, limite e deduplicação. A suíte existente continua verificando CSRF, Turnstile, limites e falhas SMTP.
+`npm run test:privacy` verifica o parser, precedência, allowlist, validação dos IDs e mudança de escopo. `python3 tests/contact_integration.py` usa PHP/SQLite e SMTP TLS local: contato com/sem resumo, autorização explícita, descarte de caminhos/dados impróprios, limite e deduplicação. A suíte existente continua verificando CSRF, Turnstile, limites e falhas SMTP.
 
 `PD_PLAYWRIGHT_MODULE=/caminho/playwright node scripts/privacy-browser-qa.cjs` inicia servidores locais e Chrome, verifica as duas telas em desktop/celular, teclas/foco, persistência, ausência de coleta anterior à escolha, recusa/aceite, percurso, envio, revogação entre abas, expiração, armazenamento bloqueado e migração. Gera uma publicação temporária com IDs sintéticos para testar a presença condicional de GA4/Clarity, CSP, consentimento separado e parada. Requisições de fornecedores e contato são interceptadas. Não usa contas reais nem SMTP externo. Evidências e capturas: `revisao/privacidade/`.
 

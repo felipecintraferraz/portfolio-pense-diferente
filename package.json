@@ -1,9 +1,24 @@
 {
   "name": "portfolio-pense-diferente",
   "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
+    "predev": "node scripts/prepare-public.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build-site.mjs",
+    "start": "npm run preview",
+    "preview": "php -S 127.0.0.1:8081 -t dist",
+    "test:seo": "python3 scripts/seo-check.py",
+    "test:privacy": "node --test tests/privacy-config.test.mjs",
     "test:e2e": "cypress run",
     "test:e2e:open": "cypress open"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "cypress": "16.2.1"

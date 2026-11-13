@@ -1,10 +1,10 @@
 # API de contato
 
-Contrato e comportamento observados no código do commit `d506e55`, analisado em 5 de novembro de 2026. Este documento descreve o endpoint; o provisionamento, as credenciais e a operação da caixa estão em [Contato e operação](contato-e-operacao.md). Os riscos e as lacunas de validação estão em [Problemas potenciais](problemas-potenciais.md).
+Contrato e comportamento observados no código do commit `d506e55`, analisado em 5 de novembro de 2026. Os caminhos de fonte foram atualizados em 13/11/2026 para a migração Next.js + React, preservando o contrato PHP. Este documento descreve o endpoint; o provisionamento, as credenciais e a operação da caixa estão em [Contato e operação](contato-e-operacao.md). Os riscos e as lacunas de validação estão em [Problemas potenciais](problemas-potenciais.md).
 
 ## Componentes e caminho público
 
-O navegador usa `/api/contato.php`. O [entrypoint](../dist/api/contato.php) desativa a exibição de erros PHP, define `PD_CONTACT_ENTRY` e inclui [contact-app.php](../dist/api/contact-app.php). O arquivo de implementação responde 404 e encerra se acessado diretamente sem essa constante. O [roteamento da hospedagem](../.htaccess) encaminha o caminho público para `dist/api/contato.php`.
+O navegador usa `/api/contato.php`. O [entrypoint](../server/api/contato.php) desativa a exibição de erros PHP, define `PD_CONTACT_ENTRY` e inclui [contact-app.php](../server/api/contact-app.php). O arquivo de implementação responde 404 e encerra se acessado diretamente sem essa constante. O [roteamento da hospedagem](../.htaccess) encaminha o caminho público para `dist/api/contato.php`. A fonte PHP permanece em `server/api/` e é copiada para a exportação após a build, fora de `public/`. Em `npm run dev`, o Next encaminha `/api/` ao servidor PHP local; `public/site.js` é inicializado após a hidratação e mantém o protocolo existente.
 
 O servidor lê `contact-config.php` e `vendor/autoload.php` em uma pasta privada. `PD_PRIVATE_DIR` substitui o caminho; sem essa variável, o padrão é `.private` ao lado do diretório definido por `DOCUMENT_ROOT`. Na disposição publicada, a pasta fica fora de `public_html`. O exemplo de configuração está em [server/contact-config.example.php](../server/contact-config.example.php).
 
@@ -59,7 +59,7 @@ X-CSRF-Token: <token recebido no GET>
 X-Request-ID: <UUID v4>
 ```
 
-O identificador precisa ter o formato UUID v4, incluindo versão e variante; letras hexadecimais maiúsculas ou minúsculas são aceitas. No [cliente atual](../dist/site.js), ele é gerado por `crypto.randomUUID()` e reutilizado enquanto o JSON dos campos não muda. Cookie, token e identificador não devem ser registrados em documentação de evidências.
+O identificador precisa ter o formato UUID v4, incluindo versão e variante; letras hexadecimais maiúsculas ou minúsculas são aceitas. No [cliente atual](../public/site.js), ele é gerado por `crypto.randomUUID()` e reutilizado enquanto o JSON dos campos não muda. Cookie, token e identificador não devem ser registrados em documentação de evidências.
 
 Exemplo de corpo sintético:
 
