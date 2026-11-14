@@ -27,7 +27,6 @@ export function privacyConfig(root, environment = process.env) {
   if (![2, 14].includes(googleRetentionMonths)) throw Error('PD_GOOGLE_ANALYTICS_RETENTION_MONTHS deve ser 2 ou 14.');
   return {googleAnalyticsId, clarityProjectId, googleRetentionMonths, scopes: {
     statistics: 'own-v1' + (googleAnalyticsId ? '|ga4:' + googleAnalyticsId : ''),
-    navigationAnalysis: clarityProjectId ? 'clarity-v1:' + clarityProjectId : '',
-    contactContext: 'contact-v1'
+    navigationAnalysis: clarityProjectId ? 'clarity-v1:' + clarityProjectId : ''
   }};
 }

@@ -5,9 +5,6 @@ function Icon({ name = 'up' }) {
   return <svg aria-hidden="true"><use href={`#i-${name}`} /></svg>;
 }
 
-const contactURL = (interest) =>
-  `/?servico=${encodeURIComponent(interest)}#contato`;
-
 export default function SolutionPage({ solution }) {
   const examples = solution.examples.flatMap((example) => {
     const project = projects.find((p) => p.id === example.id);
@@ -58,7 +55,7 @@ export default function SolutionPage({ solution }) {
         </section>
         <section id="exemplos" className="content-section" aria-labelledby="exemplos-title">
           <p className="eyebrow">DO PORTFÓLIO</p>
-          <h2 id="exemplos-title">Exemplos para tornar a conversa concreta.</h2>
+          <h2 id="exemplos-title">Exemplos de soluções desenvolvidas.</h2>
           <p>{solution.examplesIntro}</p>
           <div className="solution-examples">
             {examples.map(({ id, project, text, limit }) => (
@@ -80,29 +77,13 @@ export default function SolutionPage({ solution }) {
             ))}
           </div>
         </section>
-        <aside className="page-cta" aria-labelledby="proximo-passo-title">
-          <p className="eyebrow">VAMOS CONVERSAR</p>
-          <h2 id="proximo-passo-title">{solution.ctaTitle}</h2>
-          <p>{solution.ctaText}</p>
-          <div className="solution-actions">
-            <a className="button button-lime" data-solution-contact href={contactURL(solution.interest)}>
-              {solution.cta} <Icon />
-            </a>
-            {solution.secondaryInterest && (
-              <a className="text-link light" data-solution-secondary href={contactURL(solution.secondaryInterest)}>
-                {solution.secondaryCta} <Icon />
-              </a>
-            )}
-          </div>
-          <p className="cta-note">O formulário abre com o assunto selecionado. Você pode alterá-lo e contar seu contexto antes de enviar.</p>
-        </aside>
         <nav className="solution-next" aria-label="Explorar outras necessidades">
           <h2>Quer olhar por outro caminho?</h2>
           <div className="related-links">
             {solutions.filter((item) => item.slug !== solution.slug).map((item) => (
               <a className="text-link light" key={item.slug} href={`/solucoes/${item.slug}/`}>{item.label} <Icon /></a>
             ))}
-            <a className="text-link light" href="/#necessidades">Voltar às opções do início <Icon /></a>
+            <a className="text-link light" href="/#capacidades">Conhecer nossas capacidades <Icon /></a>
           </div>
         </nav>
       </div>

@@ -32,10 +32,6 @@ beforeEach(() => {
   consoleSpies = [];
   cy.viewport(1440, 1000);
   cy.on("window:before:load", watchConsole);
-  cy.intercept("GET", "**/api/contato.php", {
-    statusCode: 503,
-    body: { ok: false, message: "Formulário desabilitado neste teste." },
-  });
   cy.intercept("POST", "**/api/metricas.php", { statusCode: 202, body: { ok: true } });
 });
 
@@ -58,15 +54,16 @@ describe("Páginas e navegação após a migração para Next", () => {
     cy.get('.site-nav a[href="/servicos/"]').click();
     cy.location("pathname").should("eq", "/servicos/");
     cy.get("main h1").should("contain.text", "Tecnologia para o que seu negócio precisa agora.");
-    cy.get('.site-nav a[href="/guias/"]').click();
-    cy.location("pathname").should("eq", "/guias/");
-    cy.get("main h1").should("contain.text", "Decisões antes de construir.");
+    cy.get('.site-nav a[href="/projetos/"]').click();
+    cy.location("pathname").should("eq", "/projetos/");
+    cy.get("main h1").should("contain.text", "Projetos, contexto e decisões.");
     cy.window().its("pdPrivacy").should("exist");
     cy.get(".site-footer [data-privacy-open]").click();
     cy.get("#privacy-dialog").should("be.visible").and("have.prop", "open", true);
     cy.get("[data-privacy-customize]").click();
     cy.get('[data-privacy-screen="preferences"]').should("be.visible");
     cy.get('input[name="statistics"]').should("not.be.checked");
+    cy.get('input[name="contactContext"]').should("not.exist");
     cy.get("[data-privacy-close]").click();
     cy.get("#privacy-dialog").should("have.prop", "open", false);
   });
@@ -88,6 +85,32 @@ describe("Páginas e navegação após a migração para Next", () => {
       cy.get("[data-portfolio-grid] .project-card:visible").should("have.length", total);
       cy.get("[data-portfolio-count]").should("have.text", `${total} projetos`);
     });
+  });
+
+  it("filtra todos os tipos de projeto na home e restaura o catálogo", () => {
+    visitPage("/");
+    const total = Cypress.expose("projectCases").length;
+    cy.get("#project-grid .project-card:visible").should("have.length", total);
+    for (const filter of ["institucional", "vendas", "plataforma", "automacao", "ia"]) {
+      cy.get(`[data-filter="${filter}"]`).click().should("have.attr", "aria-pressed", "true");
+      cy.get("#project-grid .project-card:visible").should("have.length.greaterThan", 0).each(($card) => {
+        expect($card.attr("data-categories").split(" ")).to.include(filter);
+      });
+      cy.get("#project-grid .project-card:visible").its("length").then((count) => {
+        cy.get("#project-count").should("have.text", `${count} ${count === 1 ? "projeto" : "projetos"}`);
+      });
+    }
+    cy.get('[data-filter="todos"]').click();
+    cy.get("#project-grid .project-card:visible").should("have.length", total);
+    cy.get("#project-count").should("have.text", `${total} projetos`);
+  });
+
+  it("acomoda a home em uma tela de 320 pixels", () => {
+    cy.viewport(320, 720);
+    visitPage("/");
+    cy.get("#capacidades").scrollIntoView();
+    cy.get("#capacidades .service").should("have.length", 4);
+    cy.get("body").should(($body) => expect($body[0].scrollWidth).to.be.at.most(320));
   });
 
   it("fecha o menu móvel por Escape e devolve o foco ao botão", () => {

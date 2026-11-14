@@ -9,9 +9,6 @@
     "dist/__next._full.txt",
     "dist/__next._index.txt",
     "dist/__next._tree.txt",
-    "dist/_next/static/2nQ6MHKt6PTuewgPr0Kd_/_buildManifest.js",
-    "dist/_next/static/2nQ6MHKt6PTuewgPr0Kd_/_clientMiddlewareManifest.js",
-    "dist/_next/static/2nQ6MHKt6PTuewgPr0Kd_/_ssgManifest.js",
     "dist/_next/static/chunks/0cz1d0mv5g_q7.js",
     "dist/_next/static/chunks/0j1we3cwg31qe.js",
     "dist/_next/static/chunks/0rtja88-efmss.js",
@@ -19,19 +16,19 @@
     "dist/_next/static/chunks/39_j1bdzreq0m.js",
     "dist/_next/static/chunks/3qfy96eoyh-ek.js",
     "dist/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+    "dist/_next/static/d2SdgQbkNJoGs7fnKJDKJ/_buildManifest.js",
+    "dist/_next/static/d2SdgQbkNJoGs7fnKJDKJ/_clientMiddlewareManifest.js",
+    "dist/_next/static/d2SdgQbkNJoGs7fnKJDKJ/_ssgManifest.js",
     "dist/_not-found/__next._full.txt",
     "dist/_not-found/__next._index.txt",
     "dist/_not-found/__next._not-found.__PAGE__.txt",
     "dist/_not-found/__next._tree.txt",
     "dist/_not-found/index.html",
     "dist/_not-found/index.txt",
-    "dist/api/contact-app.php",
-    "dist/api/contato.php",
     "dist/api/metricas-painel.php",
     "dist/api/metricas.php",
     "dist/api/metrics-pages.php",
     "dist/api/metrics-store.php",
-    "dist/api/turnstile.php",
     "dist/assets/argos-identidade.webp",
     "dist/assets/argos-relatorio.webp",
     "dist/assets/autokar.webp",
@@ -290,7 +287,7 @@
     {
       "url": "/servicos/criacao-de-sites/",
       "title": "Criação de sites em Juiz de Fora e no Brasil | Pense Diferente",
-      "description": "Sites profissionais para pequenos negócios e prestadores de serviços. Estúdio de Juiz de Fora com atendimento remoto nacional e proposta por escopo.",
+      "description": "Sites profissionais para pequenos negócios e prestadores de serviços, com estrutura de conteúdo, identidade visual e implementação responsiva.",
       "h1": "Criação de sites para apresentar bem o seu negócio.",
       "type": "service",
       "lastmod": "2026-11-06"
@@ -298,7 +295,7 @@
     {
       "url": "/servicos/landing-pages/",
       "title": "Criação de landing pages e páginas de venda | Pense Diferente",
-      "description": "Landing pages para apresentar uma oferta, esclarecer dúvidas e orientar o próximo passo. Conheça os projetos e converse sobre sua página de venda.",
+      "description": "Landing pages para apresentar uma oferta, esclarecer dúvidas e orientar o próximo passo. Conheça exemplos e decisões dos projetos do portfólio.",
       "h1": "Landing pages para uma oferta com próximo passo claro.",
       "type": "service",
       "lastmod": "2026-11-06"
@@ -466,10 +463,10 @@
     {
       "url": "/privacidade.html",
       "title": "Privacidade — Pense Diferente",
-      "description": "Como a Pense Diferente trata os dados enviados em solicitações comerciais e protege o formulário de contato.",
+      "description": "Conheça as preferências de privacidade e o uso de métricas de navegação no portfólio da Pense Diferente.",
       "h1": "Privacidade",
       "type": "page",
-      "lastmod": "2026-11-10"
+      "lastmod": "2026-11-14"
     }
   ]
 }

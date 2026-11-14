@@ -10,7 +10,7 @@
   const canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) return;
   const page = new URL(canonical.href).pathname;
-  let queue = [], timer, viewed = false, formStarted = false;
+  let queue = [], timer, viewed = false;
   const milestones = new Set();
   const pending = new Set();
   function flush() {
@@ -42,7 +42,7 @@
     if (!allowed()) {
       queue = []; clearTimeout(timer); timer = null;
       for (const controller of pending) controller.abort();
-      pending.clear(); viewed = false; formStarted = false; milestones.clear();
+      pending.clear(); viewed = false; milestones.clear();
     } else { view(); depth(); }
   });
   view();
@@ -53,14 +53,12 @@
     if (e.target.closest('#privacy-dialog,[data-privacy-open]')) return;
     const link=e.target.closest('a[href]');if(!link)return;
     const dest=new URL(link.href,location.href);
-    if(dest.protocol==='mailto:'){event('contact_click','email');flush();return;}
     if(!['http:','https:'].includes(dest.protocol))return;
     if(dest.origin!==location.origin){event('outbound_click','externo');flush();return;}
     const target=dest.pathname;
-    event(dest.hash==='#contato'?'contact_click':target.startsWith('/servicos/')?'service_click':target.startsWith('/projetos/')?'case_click':target.startsWith('/guias/')?'guide_click':'nav_click',target);
+    event(target.startsWith('/servicos/')?'service_click':target.startsWith('/projetos/')?'case_click':target.startsWith('/guias/')?'guide_click':'nav_click',target);
     // Start navigation events before leaving; keepalive survives the document.
     flush();
   });
-  document.querySelector('#brief-form')?.addEventListener('focusin',()=>{if(allowed()&&!formStarted){formStarted=true;event('form_start');}});
   setTimeout(depth,1000);
 })();

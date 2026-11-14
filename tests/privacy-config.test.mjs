@@ -26,7 +26,8 @@ test('adding a provider changes only its compatible purpose scope', () => {
     const before = privacyConfig(dir, {}), after = privacyConfig(dir, {PD_GOOGLE_ANALYTICS_ID: 'G-TEST123456', PD_CLARITY_PROJECT_ID: 'abc123def4'});
     assert.notEqual(before.scopes.statistics, after.scopes.statistics);
     assert.notEqual(before.scopes.navigationAnalysis, after.scopes.navigationAnalysis);
-    assert.equal(before.scopes.contactContext, after.scopes.contactContext);
+    assert.deepEqual(Object.keys(before.scopes).sort(), ['navigationAnalysis', 'statistics']);
+    assert.deepEqual(Object.keys(after.scopes).sort(), ['navigationAnalysis', 'statistics']);
     assert.equal(before.googleAnalyticsId, '');
     assert.equal(before.clarityProjectId, '');
   } finally { fs.rmSync(dir, {recursive: true, force: true}); }

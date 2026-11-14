@@ -35,9 +35,13 @@ function files(directory) {
     .flatMap(entry => entry.isDirectory() ? files(path.join(directory, entry.name)) : [path.join(directory, entry.name)]);
 }
 
-// PHP is copied only after Next finishes. Keeping it outside public/ prevents
-// the Next development server from returning PHP source as a static download.
-fs.cpSync(path.join(root, 'server/api'), path.join(out, 'api'), { recursive: true });
+// Only the navigation metrics backend is part of the portfolio export.
+const apiDirectory = path.join(out, 'api');
+fs.rmSync(apiDirectory, { recursive: true, force: true });
+fs.mkdirSync(apiDirectory, { recursive: true });
+for (const name of ['metricas.php', 'metricas-painel.php', 'metrics-store.php', 'metrics-pages.php']) {
+  fs.copyFileSync(path.join(root, 'server/api', name), path.join(apiDirectory, name));
+}
 const directoryPaths = pageRecords.filter(record => record.url !== '/' && record.url.endsWith('/'))
   .map(record => record.url.slice(1, -1)).concat('metricas');
 const routePattern = directoryPaths.map(escapeRegex).join('|');
@@ -52,7 +56,7 @@ function policy(hashes = []) {
   const scripts = (ga ? ' https://www.googletagmanager.com' : '') + (clarity ? ' https://*.clarity.ms' : '');
   const connections = (ga ? ' https://*.google-analytics.com https://www.googletagmanager.com' : '') + (clarity ? ' https://*.clarity.ms' : '');
   const images = (ga ? ' https://*.google-analytics.com' : '') + (clarity ? ' https://*.clarity.ms' : '');
-  return `default-src 'self'; script-src 'self' https://challenges.cloudflare.com${scripts}${hashes.length ? ' ' + hashes.join(' ') : ''}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${images}; font-src 'self'; connect-src 'self'${connections}; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests`;
+  return `default-src 'self'; script-src 'self'${scripts}${hashes.length ? ' ' + hashes.join(' ') : ''}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${images}; font-src 'self'; connect-src 'self'${connections}; frame-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'; upgrade-insecure-requests`;
 }
 
 function scriptHashes(html) {
@@ -95,6 +99,7 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^pensediferente\\.tec\\.br$ [NC]
 RewriteRule ^ ${origin}%{REQUEST_URI} [R=301,L,NE]
 RewriteRule ^\\.well-known/acme-challenge/[A-Za-z0-9_-]+$ - [END]
+RewriteRule ^(?:dist/)?api/(?:contato|contact-app|turnstile)\\.php$ - [R=404,L,NC]
 RewriteRule (^|/)\\. - [F,L]
 RewriteRule ^(?:revisao|server|site|docs|tests|scripts|app|components|lib|public|node_modules|out)(?:/|$) - [F,L]
 <FilesMatch "(?i)^(?:README\\.md|package(?:-lock)?\\.json|next\\.config\\..*|composer\\.(?:json|lock)|.*\\.(?:env|ini|log|sqlite|db|bak|zip)|.*config.*\\.php)$">

@@ -19,7 +19,6 @@ export function PageHeading({ meta }) {
   return <><Breadcrumbs items={meta.crumbs} /><div className="page-heading">
     <p className="eyebrow">{meta.label || 'PENSE DIFERENTE / PROJETOS E POSSIBILIDADES'}</p>
     <h1>{meta.h1}</h1><p className="page-lead">{meta.lead}</p>
-    {meta.type === 'service' ? <div className="hero-actions"><a className="button button-lime" href={`/?servico=${encodeURIComponent(meta.interest)}#contato`}>Conversar sobre {meta.name.toLowerCase()} <Arrow /></a></div> : null}
     {meta.type === 'article' ? <p className="article-byline">Por Pense Diferente · Publicado em <time dateTime={published}>{new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${published}T12:00:00Z`))}</time></p> : null}
   </div></>;
 }
@@ -43,13 +42,6 @@ export function ServiceLinks({ slugs }) {
   })}</div>;
 }
 
-export function PageCta({ text, interest }) {
-  return <aside className="page-cta"><p className="eyebrow">PRÓXIMO PASSO</p><h2>Vamos conversar sobre seu projeto.</h2>
-    <p>{text}</p><a className="button button-lime" href={`/${interest ? `?servico=${encodeURIComponent(interest)}` : ''}#contato`}>Solicitar uma proposta <Arrow /></a>
-    <p className="cta-note">Atendimento remoto em todo o Brasil, a partir de Juiz de Fora.</p>
-  </aside>;
-}
-
 export function FaqList({ items }) {
   return <div className="faq-list">{items.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>;
 }
@@ -61,7 +53,6 @@ export function ServicesIndex() {
       <p>{service.lead}</p><a className="text-link" href={serviceUrl(service)}>Conhecer {service.name.toLowerCase()} →</a>
     </article>)}</div>
     <Section title="Projetos e decisões para conhecer"><p>O portfólio reúne experiências web, sistemas demonstráveis e engenharia em diferentes estágios.</p><a className="text-link" href="/projetos/">Explorar o portfólio completo →</a><a className="text-link" href="/guias/">Ler os guias para contratar →</a></Section>
-    <PageCta text="Conte qual etapa do seu negócio pede uma solução digital." interest="Quero ajuda para definir" />
   </InnerPage>;
 }
 
@@ -72,7 +63,6 @@ export function ServicePage({ service }) {
     <Section title="Projetos relacionados"><ProjectGrid ids={service.projects} /></Section>
     <Section title="Perguntas antes de contratar"><FaqList items={service.faq} /></Section>
     <Section title="Para continuar sua decisão"><ServiceLinks slugs={service.related} /><p><a className="text-link" href={articleUrl(article)}>Ler: {article.name} →</a></p></Section>
-    <PageCta text={service.cta} interest={service.interest} />
   </InnerPage>;
 }
 
@@ -87,7 +77,6 @@ export function ProjectsIndex() {
       <button key={id} type="button" data-portfolio-filter={id} aria-pressed={id === 'todos'}>{label}</button>
     )}</div><p className="project-count" data-portfolio-count="" aria-live="polite">{projects.length} projetos</p></div>
     <div className="project-grid" data-portfolio-grid="">{projects.map(project => <ProjectCard key={project.id} project={project} />)}</div>
-    <PageCta text="Viu uma necessidade parecida com a sua? Conte o contexto do seu negócio." interest="Quero ajuda para definir" />
   </InnerPage>;
 }
 
@@ -114,16 +103,14 @@ export function ProjectPage({ project }) {
       <Section title="Estágio e limites do case"><p>{notes.limit}</p>{project.url ? <><p><a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">Visitar o site de {project.title} <Arrow /></a></p><p>O destino externo tem operação e políticas próprias; a existência deste case não comprova sua disponibilidade atual.</p></> : null}</Section>
     </div>
     {project.gallery ? <ProjectGallery images={project.gallery} /> : null}
-    <Section title="Como essa experiência se relaciona aos serviços"><p>Podemos conversar sobre uma necessidade semelhante, definindo um escopo próprio para o seu contexto.</p><ServiceLinks slugs={selectedServices} /></Section>
+    <Section title="Como essa experiência se relaciona aos serviços"><p>O projeto reúne competências que também fazem parte destas frentes de trabalho.</p><ServiceLinks slugs={selectedServices} /></Section>
     <Section title="Explore outros trabalhos"><a className="text-link" href="/projetos/">Voltar ao portfólio completo →</a></Section>
-    <PageCta text="Conte o que precisa apresentar, conectar ou organizar no seu negócio." interest={services.find(service => service.slug === selectedServices[0]).interest} />
   </InnerPage>;
 }
 
 export function GuidesIndex() {
   return <InnerPage meta={guidesMeta}><GuideCards />
     <Section title="Veja o trabalho na prática"><a className="text-link" href="/projetos/">Conhecer os projetos →</a><a className="text-link" href="/servicos/">Explorar os serviços →</a></Section>
-    <PageCta text="Conte o que já está definido e quais dúvidas faltam resolver." interest="Quero ajuda para definir" />
   </InnerPage>;
 }
 
@@ -134,7 +121,6 @@ export function GuidePage({ article }) {
     <Section title="Serviços para o próximo passo"><ServiceLinks slugs={article.related} /></Section>
     <Section title="Exemplos do portfólio"><ProjectGrid ids={article.projects} /></Section>
     <Section title="Continue a leitura"><a className="text-link" href={articleUrl(nextArticle)}>{nextArticle.name} →</a></Section>
-    <PageCta text={article.cta} interest="Quero ajuda para definir" />
   </InnerPage>;
 }
 

@@ -11,6 +11,7 @@ class Document(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.links=[]; self.images=[]; self.meta={}; self.ids=set(); self.headings=[]
         self.canonical=[]; self.title=''; self.text=[]; self.inline_scripts=[]; self.resources=[]; self.stack=[]
+        self.forms=[]
         self.active_script=None
         self.feed(html)
     @property
@@ -21,6 +22,7 @@ class Document(HTMLParser):
         if a.get('id'): self.ids.add(a['id'])
         if tag=='a' and a.get('href'): self.links.append(a['href'])
         if tag=='img': self.images.append(a)
+        if tag=='form': self.forms.append(a)
         if tag=='meta': self.meta[a.get('name',a.get('property',''))]=a.get('content','')
         if tag=='link':
             if a.get('rel')=='canonical': self.canonical.append(a.get('href'))
@@ -91,6 +93,14 @@ def check():
         for index,script in enumerate(document.inline_scripts):
             digest=base64.b64encode(hashlib.sha256(script['body'].encode()).digest()).decode()
             expect("'sha256-"+digest+"'" in sources,url+': script inline '+str(index+1)+' não permitido pela CSP da página')
+    def check_no_contact(url, document, html):
+        expect(not document.forms,url+': formulário publicado')
+        expect('contato' not in document.ids,url+': seção de contato publicada')
+        expect(not any(urllib.parse.urlsplit(href).scheme in ['mailto','tel'] for href in document.links),url+': link de e-mail ou telefone publicado')
+        expect(not any(urllib.parse.urlsplit(href).fragment=='contato' for href in document.links),url+': chamada de contato publicada')
+        expect('contato@pensediferente.tec.br' not in html.lower(),url+': e-mail institucional publicado no HTML ou JSON-LD')
+        for block in document.scripts:
+            expect(not re.search(r'"(?:email|telephone|contactPoint)"\s*:',block),url+': dados de contato no JSON-LD')
     for u,d in docs.items():
         html=filename(u).read_text(); record=pages[u]
         expect(d.lang=='pt-BR',u+': idioma')
@@ -106,6 +116,7 @@ def check():
         expect(len(' '.join(d.text).strip())>250,u+': conteúdo inicial ausente')
         expect(bool(d.scripts),u+': dados estruturados ausentes')
         check_csp(u,d)
+        check_no_contact(u,d,html)
         for block in d.scripts:
             try:
                 data=json.loads(block);entities=data['@graph'];ids={e['@id'] for e in entities}
@@ -126,7 +137,6 @@ def check():
             if target_path in pages:
                 graph[u].add(target_path)
                 if target.fragment: expect(urllib.parse.unquote(target.fragment) in docs[target_path].ids,u+': âncora inexistente '+href)
-        expect(any(urllib.parse.urlsplit(urllib.parse.urljoin(ORIGIN+u,h)).fragment=='contato' for h in d.links),u+': caminho para contato')
         if record['type']=='case':
             expect('Estágio e limites do case' in html,u+': estágio ausente')
             first=re.search(r'<figure class="case-page-cover">([\s\S]*?)</figure>',html)
@@ -146,13 +156,17 @@ def check():
     expect(reached==set(pages),'Páginas órfãs: '+str(set(pages)-reached))
     case_urls={u for u,p in pages.items() if p['type']=='case'}
     expect(case_urls<=graph['/projetos/'],'Índice não descobre todos os cases no HTML')
+    expect(case_urls<=graph['/'],'Home não descobre todos os cases no HTML inicial')
     expect('Rota do Faturamento' not in ''.join(filename(u).read_text() for u in pages),'Projeto oculto exposto')
     not_found=Document((DIST/'404.html').read_text())
     expect(robots(not_found)=={'noindex','follow'},'404 indexável')
     check_csp('/404.html',not_found)
+    check_no_contact('/404.html',not_found,(DIST/'404.html').read_text())
     expect(not not_found.canonical,'404 com canonical indexável')
     expect('Disallow: /dist/' not in (DIST/'robots.txt').read_text(),'Legado bloqueado impede leitura de redirects')
     expect(not list((ROOT/'public').rglob('*.php')),'PHP exposto como arquivo estático em public/')
+    for endpoint in ['contato.php','contact-app.php','turnstile.php']:
+        expect(not (DIST/'api'/endpoint).exists(),'Endpoint de contato publicado: '+endpoint)
     root_router=(ROOT/'.htaccess').read_text();dist_router=(DIST/'.htaccess').read_text()
     next_assets=[file for file in (DIST/'_next').rglob('*') if file.is_file()]
     expect(bool(next_assets),'Assets do Next ausentes no export')

@@ -2,7 +2,6 @@
 "use strict";
 function isProjectVisible(project) { return Boolean(project) && project.visible !== false; }
 function getVisibleProjects() { return projectData.filter(isProjectVisible); }
-const siteConfig = {"email":"contato@pensediferente.tec.br","whatsapp":"","testimonials":[]};
 const projectData = [
   {
     "id": "linave",
@@ -34,9 +33,6 @@ const projectData = [
       "url": "https://links.linavevieira.med.br/",
       "label": "Conhecer a página de links da Dra. Linave"
     },
-    "closing": "Você também precisa apresentar seu trabalho e facilitar o contato com quem procura atendimento? Conte para nós o que não pode faltar no seu site.",
-    "cta": "Conversar sobre meu site",
-    "interest": "Site profissional",
     "cover": {
       "image": "assets/linave.webp",
       "alt": "Retrato profissional da médica Linave Vieira",
@@ -57,9 +53,6 @@ const projectData = [
     "summary": "Um e-commerce completo para personalizar canecas, da escolha ao preparo para produção.",
     "objective": "Um produto personalizado envolve mais do que escolher uma estampa. Na Nagomi, desenvolvemos uma solução completa de e-commerce que organiza a escolha da caneca, a criação da arte e o acompanhamento do pedido.",
     "approach": "A vitrine apresenta os produtos e suas possibilidades de personalização. O sistema também trata as mídias enviadas pelo cliente e as prepara em formato adequado para a produção das canecas.",
-    "closing": "No seu negócio, cada pedido também passa por escolhas e etapas próprias? Conte para nós como funciona hoje.",
-    "cta": "Conversar sobre minha operação",
-    "interest": "Sistema ou plataforma",
     "cover": {
       "image": "assets/nagomi.webp",
       "alt": "Caneca personalizada exibida pela Nagomi",
@@ -80,9 +73,6 @@ const projectData = [
     "summary": "Os serviços da oficina, explicados antes do primeiro contato.",
     "objective": "Quem procura uma oficina precisa entender o que ela faz e como começar o atendimento. Para a AutoKar, em Juiz de Fora, organizamos os serviços, as etapas de diagnóstico e o caminho de contato em uma apresentação direta.",
     "approach": "Usamos a fachada da oficina como referência visual e trouxemos o contexto local para a página. Os tipos de serviço e as etapas de diagnóstico ajudam o visitante a conhecer a oficina antes de entrar em contato.",
-    "closing": "Seu cliente precisa entender melhor o que você oferece antes de pedir um orçamento? Vamos conversar sobre como apresentar os serviços do seu negócio.",
-    "cta": "Conversar sobre meu site",
-    "interest": "Site profissional",
     "cover": {
       "image": "assets/autokar.webp",
       "alt": "Fachada da oficina AutoKar, em Juiz de Fora",
@@ -103,37 +93,12 @@ const projectData = [
     "summary": "Experiências digitais para conteúdo editorial e comunidades.",
     "objective": "Reunir a leitura editorial e a participação em comunidades no mesmo ambiente.",
     "approach": "O feed combina espaço editorial, conversas e atalhos de descoberta. As seções têm papéis próprios para orientar o visitante entre leitura e participação.",
-    "closing": "Seu conteúdo e sua comunidade precisam de um espaço próprio? Conte como as pessoas participam hoje.",
-    "cta": "Conversar sobre minha plataforma",
-    "interest": "Sistema ou plataforma",
     "cover": {
       "image": "assets/magnatas.webp",
       "alt": "Marca do Clube dos Magnatas",
       "kicker": "REVISTA E COMUNIDADE",
       "line": "Clube dos Magnatas",
       "caption": "Editorial · Feed · Comunidades"
-    }
-  },
-  {
-    "id": "rota",
-    "visible": false,
-    "category": "vendas",
-    "sector": "Consultoria · Página de venda",
-    "title": "Rota do Faturamento",
-    "domain": "lsmarketingdigital.com.br",
-    "url": "https://lsmarketingdigital.com.br/rota-do-faturamento/",
-    "summary": "Páginas de venda para especialistas e consultores.",
-    "objective": "Tornar compreensível uma oferta de consultoria com escopo, público e próximos passos definidos.",
-    "approach": "A página abre com o problema que leva à consultoria, mostra o formato da sessão e detalha o que a pessoa pode esperar antes de avançar para a reserva.",
-    "closing": "Sua oferta precisa de uma página que explique os próximos passos? Conte para nós sobre ela.",
-    "cta": "Conversar sobre minha página",
-    "interest": "Página de venda",
-    "cover": {
-      "image": "assets/rota.webp",
-      "alt": "Leonardo Santos, responsável pela consultoria Rota do Faturamento",
-      "kicker": "CONSULTORIA ESTRATÉGICA",
-      "line": "Rota do Faturamento",
-      "caption": "Estratégia para a operação comercial"
     }
   },
   {
@@ -154,9 +119,6 @@ const projectData = [
         "A landing page reúne a apresentação da oferta em um só lugar e conduz o visitante pela leitura. Esse formato também pode ajudar a apresentar um curso, serviço ou outro produto de forma clara, com espaço para as informações que fazem diferença na decisão."
       ]
     ],
-    "closing": "Você tem uma oferta que merece uma página própria? Conte para nós sobre seu produto ou serviço e vamos pensar juntos na sua landing page.",
-    "cta": "Conversar sobre minha landing page",
-    "interest": "Página de venda",
     "cover": {
       "image": "assets/dpv.webp",
       "alt": "Capa do livro O Código DPV, de Leonardo Santos",
@@ -177,9 +139,6 @@ const projectData = [
     "summary": "Páginas comerciais adaptadas a diferentes idiomas, moedas e mercados.",
     "objective": "Direcionar visitantes de mercados diferentes para a oferta correspondente ao seu país.",
     "approach": "Um seletor reúne Sérvia, Bósnia e Herzegovina, Montenegro, Kosovo e Turquia. Cada versão apresenta idioma, moeda e informações de pedido adequados ao mercado.",
-    "closing": "Precisa apresentar sua oferta para públicos de diferentes mercados? Conte para nós quais são seus desafios.",
-    "cta": "Conversar sobre minha página",
-    "interest": "Página de venda",
     "cover": {
       "image": "assets/nautubone.webp",
       "alt": "Embalagem exibida no site Nautubone",
@@ -200,9 +159,6 @@ const projectData = [
     "summary": "Experiência de venda adaptada ao idioma e à moeda do público.",
     "objective": "Apresentar o produto e as condições de pedido a visitantes na Tailândia.",
     "approach": "A página usa tailandês e preço em baht. As condições de confirmação do pedido e pagamento na entrega aparecem ao longo da jornada para esclarecer o processo.",
-    "closing": "Sua oferta precisa falar com um público em outro mercado? Conte para nós o que você quer apresentar.",
-    "cta": "Conversar sobre minha página",
-    "interest": "Página de venda",
     "cover": {
       "image": "assets/varixly.webp",
       "alt": "Embalagem de produto exibida na página tailandesa",
@@ -231,7 +187,7 @@ const projectData = [
     "details": [
       [
         "Como a IA participa",
-        "Os fatos verificados do produto alimentam o GPT-5.6 Terra (xhigh), que propõe até três candidatas na implementação atual. Validações locais conferem estrutura, fatos e similaridade com o histórico. O GPT-5.6 Sol (high) edita e avalia de forma independente, considerando fidelidade, clareza, naturalidade, relevância, originalidade e consistência editorial."
+        "Os fatos verificados do produto alimentam o GPT-5.6 Terra (xhigh), que propõe até três candidatas na implementação atual. Validações locais conferem estrutura, fatos e similaridade com o histórico. O GPT-5.6 Sol (high) edita e avalia de forma independente, considerando fidelidade, clareza, força comunicativa, naturalidade, relevância, originalidade e consistência editorial."
       ],
       [
         "Seleção com regras de qualidade",
@@ -258,9 +214,6 @@ const projectData = [
         "caption": "A função GMT dá contexto à mensagem sobre viagens."
       }
     ],
-    "closing": "Sua equipe dedica tempo a selecionar produtos e preparar publicações? Conte como funciona sua rotina.",
-    "cta": "Conversar sobre automação",
-    "interest": "Automação ou integração",
     "cover": {
       "image": "assets/garimpbot-fone.webp",
       "alt": "Exemplo de publicação comercial do GarimpBot no WhatsApp",
@@ -297,7 +250,7 @@ const projectData = [
       ],
       [
         "Possibilidades e limites",
-        "Engenharia aplicável a monitoramento de mercados, alertas e relatórios executivos. Os índices representam interesse relativo, não volume absoluto de buscas, vendas ou garantia de conversão."
+        "Engenharia aplicável a monitoramento de mercados, inteligência competitiva, alertas e relatórios executivos. Os índices representam interesse relativo, não volume absoluto de buscas, vendas ou garantia de conversão."
       ]
     ],
     "gallery": [
@@ -316,9 +269,6 @@ const projectData = [
         "caption": "Identidade do grupo particular de distribuição."
       }
     ],
-    "closing": "Você precisa acompanhar informações de mercado sem reunir tudo manualmente? Conte o que gostaria de observar.",
-    "cta": "Conversar sobre análise de dados",
-    "interest": "Inteligência artificial aplicada",
     "cover": {
       "image": "assets/argos-identidade.webp",
       "alt": "Identidade da solução Argos.base",
@@ -352,9 +302,6 @@ const projectData = [
       "Histórico",
       "Alerta"
     ],
-    "closing": "Acompanhar pedidos e mudanças de status exige consultas repetidas? Conte como sua operação funciona hoje.",
-    "cta": "Conversar sobre minha operação",
-    "interest": "Automação ou integração",
     "cover": {
       "kicker": "VENDAS + AUTOMAÇÃO",
       "line": "Acompanhar sem consultar toda hora.",
@@ -386,9 +333,6 @@ const projectData = [
       "Histórico",
       "API"
     ],
-    "closing": "Seus dados estão espalhados entre ferramentas? Conte quais informações você precisa reunir.",
-    "cta": "Conversar sobre integração de dados",
-    "interest": "Sistema ou plataforma",
     "cover": {
       "kicker": "DADOS COM PROCEDÊNCIA",
       "line": "Uma base para conectar decisões.",
@@ -424,9 +368,6 @@ const projectData = [
       "Estatísticas",
       "PDF"
     ],
-    "closing": "Você precisa organizar informações públicas para investigar um mercado? Conte o que gostaria de analisar.",
-    "cta": "Conversar sobre análise de dados",
-    "interest": "Inteligência artificial aplicada",
     "cover": {
       "kicker": "ANÁLISE PUBLICITÁRIA",
       "line": "Informação organizada para investigar.",
@@ -458,9 +399,6 @@ const projectData = [
       "Análise",
       "Interface"
     ],
-    "closing": "Você está pensando em uma plataforma para reunir informações e análises? Conte o que precisa acompanhar.",
-    "cta": "Conversar sobre minha plataforma",
-    "interest": "Sistema ou plataforma",
     "cover": {
       "kicker": "PLATAFORMA EM EVOLUÇÃO",
       "line": "Do núcleo à experiência completa.",

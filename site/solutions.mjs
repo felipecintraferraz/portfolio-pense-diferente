@@ -56,7 +56,7 @@ export default [
     "eyebrow": "02 / ROTINA E ORGANIZAÇÃO",
     "title": "Cada pedido tem uma história. Organize o caminho.",
     "description": "Entenda como organizar pedidos, informações e etapas de uma operação digital, com o exemplo real da Nagomi e um ponto de partida para seu projeto.",
-    "lead": "Quando um pedido passa por escolhas, arquivos e várias etapas, fica mais difícil acompanhar tudo em conversas soltas. Podemos pensar juntos em uma forma de tornar esse percurso mais claro.",
+    "lead": "Quando um pedido passa por escolhas, arquivos e várias etapas, fica mais difícil acompanhar tudo em conversas soltas. Uma estrutura que reúne informações e estados torna esse percurso mais claro.",
     "situationTitle": "O que precisa acompanhar cada pedido?",
     "situation": "Antes de escolher um sistema, vale olhar para a rotina: como a solicitação chega, quais informações são necessárias e o que acontece até a entrega.",
     "situations": [
@@ -79,7 +79,7 @@ export default [
       }
     ],
     "scope": "Esses são caminhos para avaliar, não um pacote pronto de funcionalidades. Pagamentos, estoque, produção e integrações precisam de definição e validação específicas para cada projeto.",
-    "examplesIntro": "Na Nagomi, a personalização de canecas dá um contexto concreto para essa conversa: o pedido reúne produto, criação da arte e preparo das mídias para produção.",
+    "examplesIntro": "Na Nagomi, a personalização de canecas reúne produto, criação da arte e preparo das mídias para produção no mesmo percurso.",
     "examples": [
       {
         "id": "nagomi",

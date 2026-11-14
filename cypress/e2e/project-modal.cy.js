@@ -7,19 +7,10 @@ for (const viewport of [
   describe(`Fechamento das fichas de projeto — ${viewport.name}`, () => {
     beforeEach(() => {
       cy.viewport(viewport.width, viewport.height);
-      // This suite needs only the static site; it must not contact SMTP or load
-      // the external security widget when a card is scrolled into view.
-      cy.intercept("GET", "**/api/contato.php", {
-        statusCode: 503,
-        body: { ok: false, message: "Formulário desabilitado neste teste." },
-      });
       cy.intercept("POST", "**/api/metricas.php", { statusCode: 202, body: { ok: true } });
       cy.visit("/");
       cy.get("[data-privacy-reject]").click();
       cy.get("#project-grid .card-hit").should("have.length.greaterThan", 0);
-      cy.get("#show-more").then(($button) => {
-        if (!$button.prop("hidden")) cy.wrap($button).click();
-      });
     });
 
     it("inclui todos os projetos visíveis do catálogo", () => {

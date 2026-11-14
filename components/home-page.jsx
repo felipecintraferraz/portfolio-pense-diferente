@@ -1,5 +1,5 @@
-import {ProjectCard, GuideCards} from './projects';
-import {projects} from '../lib/content.mjs';
+import { ProjectCard } from './projects';
+import { projects, solutions } from '../lib/content.mjs';
 
 function HomeHero() {
   return (
@@ -8,10 +8,10 @@ function HomeHero() {
         <div className="hero-copy">
           <p className="eyebrow hero-label"><i></i> ESTÚDIO DE TECNOLOGIA <span></span> BRASIL</p>
           <h1 id="hero-title">Sites para ser<br />encontrado<span className="lime">.</span><br /><em>Tecnologia para<br />ir além<span>.</span></em></h1>
-          <p className="hero-description">Criamos sites profissionais para pequenos negócios e prestadores de serviços. Quando a rotina pede mais, conectamos sistemas, automações e inteligência artificial.</p>
+          <p className="hero-description">A Pense Diferente reúne design e desenvolvimento para criar sites, sistemas, automações e aplicações de inteligência artificial. Conheça os projetos e as capacidades do estúdio.</p>
           <div className="hero-actions">
             <a className="button button-lime" href="#projetos">Explorar projetos <svg><use href="#i-down"></use></svg></a>
-            <a className="text-link light" href="#contato">Quero um orçamento <svg><use href="#i-up"></use></svg></a>
+            <a className="text-link light" href="#capacidades">Nossas capacidades <svg><use href="#i-up"></use></svg></a>
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
@@ -50,34 +50,17 @@ function HomeHero() {
           <div className="art-caption bottom"><b></b> DESIGN, CÓDIGO E OPERAÇÃO</div>
         </div>
       </div>
-      <div className="shell hero-footer"><span><i></i> DE JUIZ DE FORA PARA TODO O BRASIL</span><a href="#projetos">01 / PROJETOS SELECIONADOS <svg><use href="#i-down"></use></svg></a></div>
-    </section>
-  );
-}
-
-function HomeNeeds() {
-  return (
-<section id="necessidades" className="needs" aria-labelledby="needs-title">
-      <div className="shell">
-        <div className="needs-heading"><p className="eyebrow">POR ONDE COMEÇAR</p><h2 id="needs-title">O que você quer resolver?</h2></div>
-        <div className="needs-grid">
-          <a href="/solucoes/apresentar-meu-negocio/"><span>01</span><strong>Apresentar meu negócio</strong><svg><use href="#i-up"></use></svg></a>
-          <a href="/solucoes/organizar-pedidos-e-informacoes/"><span>02</span><strong>Organizar pedidos e operação</strong><svg><use href="#i-up"></use></svg></a>
-          <a href="/solucoes/reduzir-tarefas-repetitivas/"><span>03</span><strong>Reduzir tarefas repetitivas</strong><svg><use href="#i-up"></use></svg></a>
-          <a href="#contato" data-interest="Quero ajuda para definir"><span>04</span><strong>Ainda preciso de ajuda para definir</strong><svg><use href="#i-up"></use></svg></a>
-        </div>
-      </div>
     </section>
   );
 }
 
 function HomeProjects() {
   return (
-<section id="projetos" className="section projects">
+<section id="projetos" className="section projects" aria-labelledby="projects-title">
       <div className="shell">
-        <p className="eyebrow section-label"><span>01</span> / PORTFÓLIO</p>
+        <p className="eyebrow section-label">PORTFÓLIO</p>
         <div className="section-intro">
-          <h2>Projetos<br />em campo<span>.</span></h2>
+          <h2 id="projects-title">Projetos<br />em campo<span>.</span></h2>
           <p>Sites que apresentam negócios. Sistemas que conectam a operação. Conheça o problema, a solução e as possibilidades de cada projeto.</p>
         </div>
         <div className="project-toolbar" data-home-controls="" hidden>
@@ -89,214 +72,62 @@ function HomeProjects() {
             <button type="button" data-filter="automacao" aria-pressed="false">Automações e integrações</button>
             <button type="button" data-filter="ia" aria-pressed="false">Inteligência artificial</button>
           </div>
-          <p className="project-count" id="project-count" aria-live="polite">{`4 de ${projects.length} projetos`}</p>
+          <p className="project-count" id="project-count" aria-live="polite">{`${projects.length} projetos`}</p>
         </div>
-        <div className="project-grid" id="project-grid">{projects.slice(0, 4).map(project => <ProjectCard key={project.id} project={project} modal />)}</div>
+        <div className="project-grid" id="project-grid">{projects.map(project => <ProjectCard key={project.id} project={project} modal />)}</div>
         <p className="card-summary" id="project-empty" hidden>Nenhum projeto disponível nesta categoria. Experimente outro filtro.</p>
-        <div className="show-more-wrap" data-home-controls="" hidden><button type="button" className="button button-outline" id="show-more">Ver todos os projetos <svg><use href="#i-down"></use></svg></button></div>
-        <p className="portfolio-all"><a className="text-link" href="/projetos/">Conheça todos os projetos e seus cases →</a></p>
       </div>
     </section>
   );
 }
 
-function HomeAutomation() {
-  return (
-<section id="automacoes" className="section automation" aria-labelledby="automation-title" hidden={!projects.some(project => ["garimpbot", "argosbase"].includes(project.id))}>
-      <div className="shell">
-        <p className="eyebrow section-label"><span>02</span> / AUTOMAÇÕES &amp; IA APLICADA</p>
-        <div className="section-intro">
-          <h2 id="automation-title">Menos repetição.<br />Mais possibilidade<span>.</span></h2>
-          <p>Acompanhar informações, preparar publicações ou organizar pedidos pode tomar tempo. Estes projetos mostram como a tecnologia pode apoiar essas rotinas.</p>
-        </div>
-        <p className="private-notice">Projetos particulares, sem acesso público. As capturas demonstram os sistemas reais; você pode ampliá-las para ver os detalhes.</p>
-        <article className="feature-case garimp-feature" data-project-feature="garimpbot" aria-labelledby="garimp-title" hidden={!projects.some(project => project.id === "garimpbot")}>
-          <div className="feature-heading">
-            <div><p className="eyebrow">CURADORIA + CONTEÚDO COMERCIAL</p><h3 id="garimp-title">GarimpBot<span>.</span></h3></div>
-            <span className="maturity">Solução demonstrável</span>
-          </div>
-          <div className="feature-columns">
-            <div className="feature-description">
-              <h4>Menos etapas manuais entre a escolha do produto e a publicação.</h4>
-              <p>O GarimpBot seleciona produtos da Amazon Brasil, confere os dados e prepara a publicação. A IA cria e avalia a headline; a integração com o WhatsApp entrega a mensagem.</p>
-              <p>A curadoria combina categorias, scoring comercial e memória do que já foi publicado. Preço, estoque, imagem e link são conferidos antes do envio.</p>
-              <div className="feature-tags"><span>Curadoria de produtos</span><span>Conteúdo com IA</span><span>WhatsApp</span></div>
-              <button className="text-link" type="button" data-project="garimpbot" aria-haspopup="dialog">Conhecer o sistema <svg><use href="#i-up"></use></svg></button>
-            </div>
-            <div className="evidence-gallery product-evidence">
-              <figure><button type="button" className="evidence-button" data-image="/assets/garimpbot-fone.webp" aria-label="Ampliar captura ↗ — publicação de fones do GarimpBot" aria-haspopup="dialog"><img src="/assets/garimpbot-fone.webp" width="246" height="480" loading="lazy" decoding="async" alt="Publicação real de fones com a headline O TREINO MUDA A ESCOLHA DO FONE" /><span>Ampliar captura ↗</span></button><figcaption>O produto inspira o contexto de uso.</figcaption></figure>
-              <figure><button type="button" className="evidence-button" data-image="/assets/garimpbot-relogio.webp" aria-label="Ampliar captura ↗ — publicação de relógio do GarimpBot" aria-haspopup="dialog"><img src="/assets/garimpbot-relogio.webp" width="246" height="530" loading="lazy" decoding="async" alt="Publicação real de relógio GMT com a headline VIAGENS PEDEM MAIS QUE HORA LOCAL" /><span>Ampliar captura ↗</span></button><figcaption>A função GMT orienta a mensagem.</figcaption></figure>
-            </div>
-          </div>
-          <div className="editorial-process">
-            <h4>Como a IA chega à headline</h4>
-            <ol>
-              <li><span>01</span><strong>Entende o produto</strong><p>Descrição, categoria e características verificadas formam o contexto.</p></li>
-              <li><span>02</span><strong>Cria alternativas</strong><p>Um modelo de linguagem explora diferentes maneiras de comunicar o produto.</p></li>
-              <li><span>03</span><strong>Confere e avalia</strong><p>Regras locais e um segundo modelo revisam fatos, clareza, naturalidade e repetição.</p></li>
-              <li><span>04</span><strong>Escolhe uma opção</strong><p>A avaliação orienta a seleção. Violações factuais ou estruturais são eliminatórias.</p></li>
-              <li><span>05</span><strong>Publica no canal</strong><p>A headline acompanha imagem, dados do produto e link no WhatsApp.</p></li>
-            </ol>
-            <details><summary>Modelos, avaliação e fallback controlado</summary><p>A implementação atual usa GPT-5.6 Terra com raciocínio xhigh para gerar até três candidatas estruturadas e GPT-5.6 Sol com raciocínio high para edição e avaliação independente. A revisão considera fidelidade, relevância, força comunicativa, naturalidade, originalidade, consistência e similaridade com o histórico. A nota é consultiva; as validações factuais e estruturais são obrigatórias.</p><p>Em certas falhas técnicas ou rejeições apenas subjetivas do editor, uma candidata Terra aprovada nas validações locais pode ser utilizada. Rejeições factuais ou estruturais bloqueiam esse caminho; falhas de rede do editor aguardam nova tentativa. O Telegram é um painel administrativo opcional, separado da distribuição editorial no WhatsApp pela Evolution API.</p></details>
-          </div>
-          <p className="application-note"><strong>Possibilidades para outros negócios:</strong> curadoria de catálogos, produção de conteúdo comercial, operação de afiliados e integração entre sistemas e canais, com validações de qualidade.</p>
-        </article>
-        <article className="feature-case argos-feature" data-project-feature="argosbase" aria-labelledby="argos-title" hidden={!projects.some(project => project.id === "argosbase")}>
-          <div className="feature-heading">
-            <div><p className="eyebrow">MONITORAMENTO + INTELIGÊNCIA DE MERCADO</p><h3 id="argos-title">Argos.base<span>.</span></h3></div>
-            <span className="maturity">Solução demonstrável</span>
-          </div>
-          <div className="feature-columns">
-            <div className="feature-description">
-              <h4>Acompanhar sinais do mercado de forma simples para você.</h4>
-              <p>O Argos.base coleta indicadores, mantém o histórico e identifica mudanças relevantes. A IA interpreta as evidências, e o Telegram recebe análises diárias e relatórios periódicos.</p>
-              <p>A watchlist documentada acompanha 23 termos no Brasil e nas 27 UFs. Gráficos e PDFs são produzidos por código; orçamento de APIs e recuperação de entregas fazem parte da operação.</p>
-              <div className="data-flow" aria-label="Fluxo do Argos.base"><span>Dados</span><b aria-hidden="true">→</b><span>Processamento</span><b aria-hidden="true">→</b><span>Análise por IA</span><b aria-hidden="true">→</b><span>Relatório</span><b aria-hidden="true">→</b><span>Telegram</span></div>
-              <details><summary>Como são produzidas as entregas</summary><p>A DataForSEO fornece indicadores relativos, persistidos em SQLite. GPT-5.6 Terra interpreta o digest diário, entregue em texto. GPT-5.6 Sol participa dos fechamentos periódicos em PDF. Séries e cálculos são processados antes da interpretação por IA, com registros para retomar entregas e evitar duplicidade.</p></details>
-              <button className="text-link" type="button" data-project="argosbase" aria-haspopup="dialog">Conhecer o sistema <svg><use href="#i-up"></use></svg></button>
-            </div>
-            <div className="evidence-gallery argos-evidence">
-              <figure className="report-evidence"><button type="button" className="evidence-button" data-image="/assets/argos-relatorio.webp" aria-label="Ampliar captura ↗ — análise e relatório do Argos.base no Telegram" aria-haspopup="dialog"><img src="/assets/argos-relatorio.webp" width="608" height="725" loading="lazy" decoding="async" alt="Telegram com análise real do Argos.base e arquivo do relatório semanal em PDF" /><span>Ampliar captura ↗</span></button><figcaption>Entrega real: análise em mensagem e relatório semanal.</figcaption></figure>
-              <figure className="identity-evidence"><button type="button" className="evidence-button" data-image="/assets/argos-identidade.webp" aria-label="Ampliar ↗ — identidade do grupo Argos.base" aria-haspopup="dialog"><img src="/assets/argos-identidade.webp" width="445" height="466" loading="lazy" decoding="async" alt="Identidade do grupo particular Argos Gestão de Tráfego" /><span>Ampliar ↗</span></button></figure>
-            </div>
-          </div>
-          <p className="application-note"><strong>Possibilidades para outros negócios:</strong> monitoramento de mercados, inteligência competitiva, alertas e relatórios executivos recorrentes. Os indicadores são relativos; não representam volume absoluto nem garantia de vendas.</p>
-        </article>
-        <div className="automation-footer"><p>Também desenvolvemos acompanhamento de pedidos, infraestrutura de dados e plataformas em evolução. Cada ficha informa o estágio do projeto.</p><a className="text-link" href="#projetos" data-explore="automacao">Explorar outros sistemas <svg><use href="#i-up"></use></svg></a></div>
-      </div>
-    </section>
-  );
-}
+const capabilities = [
+  {
+    title: 'Sites e presença digital', icon: 'site',
+    description: 'Design, conteúdo e desenvolvimento para apresentar negócios e ofertas.',
+    items: ['Sites institucionais e landing pages', 'SEO técnico e adaptação ao celular', 'Gestão de conteúdo e Perfil da Empresa no Google'],
+    links: [['Sites institucionais', '/servicos/criacao-de-sites/'], ['Landing pages', '/servicos/landing-pages/']],
+  },
+  {
+    title: 'Sistemas e plataformas', icon: 'ops',
+    description: 'Ferramentas sob medida para organizar dados e acompanhar a operação.',
+    items: ['Painéis administrativos e bancos de dados', 'Catálogos, pedidos e fluxos internos', 'Aplicações com regras de negócio próprias'],
+    links: [['Conhecer os sistemas', '/servicos/sistemas-sob-medida/']],
+  },
+  {
+    title: 'Automações e integrações', icon: 'integration',
+    description: 'Conexões entre ferramentas para reduzir etapas manuais e tarefas repetitivas.',
+    items: ['APIs, webhooks e integrações', 'Bots para WhatsApp e Telegram', 'Notificações e relatórios recorrentes'],
+    links: [['Conhecer as automações', '/servicos/automacoes/']],
+  },
+  {
+    title: 'Inteligência artificial aplicada', icon: 'integration',
+    description: 'IA em etapas definidas, com dados de origem e critérios de qualidade.',
+    items: ['Análise, interpretação e classificação', 'Produção e revisão de conteúdo', 'Avaliação de qualidade e validação de dados'],
+    links: [['Conhecer as aplicações de IA', '/servicos/inteligencia-artificial/']],
+  },
+];
 
-function HomeServices() {
-  return (
-<section id="servicos" className="section services">
-      <div className="shell">
-        <p className="eyebrow section-label"><span>03</span> / SERVIÇOS</p>
-        <div className="section-intro">
-          <h2>Do primeiro clique<br />à rotina da empresa<span>.</span></h2>
-          <p>Comece com a solução que seu negócio precisa agora. Cada frente pode virar um projeto independente.</p>
-        </div>
-        <div className="service-grid">
-          <article className="service service-primary">
-            <div className="service-top"><svg><use href="#i-site"></use></svg><span>01 / PRESENÇA</span></div>
-            <h3>Sites &amp;<br />presença digital</h3>
-            <p>Mostre o que você faz, ajude o cliente a encontrar seu negócio e facilite o primeiro contato.</p>
-            <ul><li>Sites profissionais para prestadores de serviços</li><li>Páginas de venda e campanhas</li><li>SEO técnico e otimização de Perfil da Empresa no Google</li></ul>
-            <a href="#contato" className="text-link" data-interest="Site profissional">Quero um site <svg><use href="#i-up"></use></svg></a>
-          <p className="service-detail"><a href="/servicos/criacao-de-sites/">Conhecer o serviço →</a></p>
-          </article>
-          <article className="service">
-            <div className="service-top"><svg><use href="#i-ops"></use></svg><span>02 / OPERAÇÃO</span></div>
-            <h3>Sistemas &amp;<br />plataformas</h3>
-            <p>Organize as informações e etapas que sua equipe precisa acompanhar todos os dias.</p>
-            <ul><li>Aplicações e ferramentas sob medida</li><li>Painéis administrativos e bancos de dados</li><li>Catálogos, pedidos e fluxos internos</li></ul>
-            <a href="#contato" className="text-link light" data-interest="Sistema ou plataforma">Quero organizar minha operação <svg><use href="#i-up"></use></svg></a>
-          <p className="service-detail"><a href="/servicos/sistemas-sob-medida/">Conhecer o serviço →</a></p>
-          </article>
-          <article className="service">
-            <div className="service-top"><svg><use href="#i-integration"></use></svg><span>03 / INTEGRAÇÕES</span></div>
-            <h3>Automações &amp;<br />integrações</h3>
-            <p>Conecte ferramentas que sua empresa já usa e reduza tarefas manuais onde fizer sentido.</p>
-            <ul><li>Bots para WhatsApp e Telegram</li><li>Notificações e relatórios recorrentes</li><li>APIs, webhooks e fluxos comerciais</li></ul>
-            <a href="#contato" className="text-link light" data-interest="Automação ou integração">Quero automatizar um processo <svg><use href="#i-up"></use></svg></a>
-          <p className="service-detail"><a href="/servicos/automacoes/">Conhecer o serviço →</a></p>
-          </article>
-                  <article className="service">
-            <div className="service-top"><svg><use href="#i-integration"></use></svg><span>04 / INTELIGÊNCIA</span></div>
-            <h3>Inteligência<br />artificial aplicada</h3>
-            <p>Use IA em etapas bem definidas, com dados de origem e critérios de qualidade para o seu contexto.</p>
-            <ul><li>Análise e interpretação de dados</li><li>Produção editorial e classificação</li><li>Fluxos de avaliação de qualidade</li></ul>
-            <a href="#contato" className="text-link light" data-interest="Inteligência artificial aplicada">Conversar sobre IA <svg><use href="#i-up"></use></svg></a>
-          <p className="service-detail"><a href="/servicos/inteligencia-artificial/">Conhecer o serviço →</a></p>
-          </article>
-        </div>
-        <p className="service-scope"><a href="/servicos/landing-pages/">Conheça também o serviço de landing pages e páginas de venda →</a></p>
-        <p className="service-scope">Soluções sob demanda: escopo, integrações e viabilidade são definidos para cada negócio.</p>
-        <div className="sectors">
-          <h3>Por tipo de negócio</h3>
-          <div className="sector-grid">
-            <div><strong>Prestadores de serviços</strong><p>Do pedido de orçamento ao agendamento e acompanhamento do serviço.</p></div>
-            <div><strong>Comércio</strong><p>Da consulta ao catálogo até a encomenda, reserva ou pedido.</p></div>
-            <div><strong>Alimentação</strong><p>Do cardápio digital ao pedido direto para retirada ou entrega.</p></div>
-          </div>
-        </div>
+function HomeCapabilities() {
+  return <section id="capacidades" className="section services" aria-labelledby="capabilities-title">
+    <div className="shell">
+      <p className="eyebrow section-label">CAPACIDADES</p>
+      <div className="section-intro">
+        <h2 id="capabilities-title">Design, código<br />e operação<span>.</span></h2>
+        <p>Da presença digital às rotinas de negócio, combinamos experiência visual, engenharia e integrações.</p>
       </div>
-    </section>
-  );
-}
-
-function HomeAbout() {
-  return (
-<section id="sobre" className="section about">
-      <div className="shell">
-        <p className="eyebrow section-label"><span>04</span> / QUEM SOMOS</p>
-        <div className="about-grid">
-          <div>
-            <h2>Design e código.<br />Na mesma conversa<span>.</span></h2>
-            <p className="about-lead">A Pense Diferente é um estúdio de tecnologia de Juiz de Fora, com atendimento remoto para todo o Brasil.</p>
-            <p>Projetamos sites, plataformas, automações e aplicações de IA para pequenos negócios e prestadores de serviços. O trabalho começa entendendo como o cliente chega até você e o que precisa acontecer depois. A partir daí, definimos o que vale construir e como entregar.</p>
-            <a className="text-link" href="#contato">Vamos falar do seu negócio <svg><use href="#i-up"></use></svg></a>
-          </div>
-          <div className="process">
-            <h3>Como trabalhamos</h3>
-            <ol>
-              <li><span>01</span><div><strong>Entender o negócio</strong><p>Mapeamos público, objetivo e o caminho que seu cliente percorre hoje.</p></div></li>
-              <li><span>02</span><div><strong>Definir e aprovar</strong><p>Combinamos escopo, prazo e custos. Você revisa a proposta visual antes da implementação.</p></div></li>
-              <li><span>03</span><div><strong>Construir e entregar</strong><p>Implementamos, testamos o fluxo e combinamos como o projeto será mantido.</p></div></li>
-            </ol>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  );
-}
-
-function HomeContact() {
-  return (
-<section id="contato" className="section contact">
-      <div className="shell">
-        <p className="eyebrow section-label"><span>05</span> / CONTATO</p>
-        <div className="contact-grid">
-          <div className="contact-copy">
-            <h2>O que você <br />quer tirar<br />do papel<span>?</span></h2>
-            <p>Conte o que seu negócio faz e o que você quer resolver. Vamos analisar sua solicitação e conversar sobre suas necessidades, sem compromisso. Quando houver informações suficientes, podemos definir o escopo e preparar uma proposta.</p>
-            <div className="contact-note"><i></i> Atendimento remoto em todo o Brasil</div>
-            <a className="contact-email" href="mailto:contato@pensediferente.tec.br">contato@pensediferente.tec.br</a>
-          </div>
-          <form className="contact-form" id="brief-form" data-clarity-mask="true" action="/api/contato.php" method="post">
-            <h3>Conte sobre seu projeto</h3>
-            <p className="form-intro">Não precisa chegar com uma solução pronta. Conte o que acontece hoje e o que gostaria de melhorar.</p>
-            <label htmlFor="nome">Seu nome</label>
-            <input id="nome" name="nome" required minLength="2" maxLength="100" autoComplete="name" placeholder="Como podemos chamar você?" />
-            <label htmlFor="email">E-mail</label>
-            <input id="email" name="email" type="email" required maxLength="254" autoComplete="email" inputMode="email" placeholder="voce@exemplo.com.br" />
-            <label htmlFor="telefone">Telefone / WhatsApp <span>(opcional)</span></label>
-            <input id="telefone" name="telefone" type="tel" maxLength="30" autoComplete="tel" inputMode="tel" placeholder="DDD + número" />
-            <label htmlFor="interesse">O que você procura?</label>
-            <select id="interesse" name="interesse" required>
-              <option value="">Selecione uma opção</option><option>Site profissional</option><option>Página de venda</option><option>Perfil da Empresa no Google</option><option>Sistema ou plataforma</option><option>Automação ou integração</option><option>Inteligência artificial aplicada</option><option>Quero ajuda para definir</option>
-            </select>
-            <label htmlFor="mensagem">O que você quer resolver?</label>
-            <textarea id="mensagem" name="mensagem" rows="4" minLength="10" maxLength="3000" required placeholder="Conte sobre seu negócio e o que precisa construir ou melhorar."></textarea>
-            <div className="honeypot" aria-hidden="true"><label htmlFor="website">Deixe este campo vazio</label><input id="website" name="website" tabIndex="-1" autoComplete="off" /></div>
-            <div className="contact-security" id="contact-security" hidden>
-              <p className="security-label">Verificação de segurança</p>
-              <div id="turnstile-widget"></div>
-              <p className="form-note" id="security-status" role="status" aria-live="polite"></p>
-              <button type="button" className="text-link light security-retry" id="security-retry" hidden>Tentar verificação novamente</button>
-            </div>
-            <p className="form-note">Usaremos seus dados para responder à solicitação. <a href="/privacidade.html">Leia a política de privacidade.</a></p>
-            <button className="button button-lime" type="submit" id="brief-submit" disabled>Enviar solicitação <svg><use href="#i-up"></use></svg></button>
-            <p className="form-note" id="form-note">Se preferir, escreva diretamente para <a href="mailto:contato@pensediferente.tec.br">nosso e-mail</a>.</p>
-            <p id="brief-status" role="status" aria-live="polite" tabIndex="-1"></p>
-            <noscript><p className="form-note">Para usar o formulário, ative o JavaScript ou envie seu projeto para <a href="mailto:contato@pensediferente.tec.br">contato@pensediferente.tec.br</a>.</p></noscript>
-          </form>
-        </div>
-      </div>
-    </section>
-  );
+      <div className="service-grid capability-grid">{capabilities.map(capability => <article className="service" key={capability.title}>
+        <div className="service-top"><svg aria-hidden="true"><use href={`#i-${capability.icon}`} /></svg></div>
+        <h3>{capability.title}</h3>
+        <p>{capability.description}</p>
+        <ul>{capability.items.map(item => <li key={item}>{item}</li>)}</ul>
+        <div className="capability-links">{capability.links.map(([label, href]) => <a className="text-link light" key={href} href={href}>{label} <svg aria-hidden="true"><use href="#i-up" /></svg></a>)}</div>
+      </article>)}</div>
+      <nav className="capability-paths" aria-label="Explorar aplicações">
+        {solutions.map(solution => <a className="text-link" key={solution.slug} href={`/solucoes/${solution.slug}/`}>{solution.label} <svg aria-hidden="true"><use href="#i-up" /></svg></a>)}
+      </nav>
+    </div>
+  </section>;
 }
 
 function HomeProjectDialogs() {
@@ -312,7 +143,6 @@ function HomeProjectDialogs() {
         <div className="case-detail"><div><h3>O objetivo</h3><p id="case-objective"></p></div><div><h3>A abordagem</h3><p id="case-approach"></p></div></div>
         <div id="case-extra"></div>
         <p id="case-private" className="private-notice" hidden>Projeto particular, sem acesso público. A ficha e as capturas apresentam o funcionamento sem abrir o sistema ou seus canais privados.</p>
-        <div id="case-conversation" className="case-explanation" hidden><p id="case-closing"></p><a className="button button-lime" id="case-contact" href="#contato"></a></div>
         <div className="case-footer"><a className="button button-dark" id="case-url" target="_blank" rel="noopener noreferrer">Visitar site <svg><use href="#i-up"></use></svg></a><span id="case-domain"></span></div>
       </div>
     </div>
@@ -325,21 +155,12 @@ function HomeProjectDialogs() {
   </>);
 }
 
-function HomeGuides() {
-  return <section className="section home-guides" aria-labelledby="guides-title"><div className="shell"><p className="eyebrow section-label">ANTES DE CONTRATAR</p><div className="section-intro"><h2 id="guides-title">Decida com<br />mais clareza<span>.</span></h2><p>Do formato da página às informações para uma proposta.</p></div><GuideCards /><p className="portfolio-all"><a className="text-link" href="/guias/">Explorar os guias →</a></p></div></section>;
-}
-
 export function HomePage() {
   return <>
-    <main id="conteudo">
+    <main id="conteudo" className="portfolio-home">
       <HomeHero />
-      <HomeNeeds />
       <HomeProjects />
-      <HomeAutomation />
-      <HomeServices />
-      <HomeGuides />
-      <HomeAbout />
-      <HomeContact />
+      <HomeCapabilities />
     </main>
     <HomeProjectDialogs />
   </>;

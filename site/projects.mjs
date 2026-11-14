@@ -122,7 +122,7 @@ projectData.push(
     objective: "Reduzir a rotina manual de selecionar ofertas da Amazon Brasil e preparar conteúdo comercial para um canal de afiliados.",
     approach: "O sistema mantém produtos por ASIN, classifica categorias e prioriza oportunidades por scoring. Antes do envio, confere preço, disponibilidade, imagem e link. Rotação editorial, memória de marcas e quarentena evitam repetição. O estado e os registros de envio são persistidos para recuperação após falhas.",
     details: [
-      ["Como a IA participa", "Os fatos verificados do produto alimentam o GPT-5.6 Terra (xhigh), que propõe até três candidatas na implementação atual. Validações locais conferem estrutura, fatos e similaridade com o histórico. O GPT-5.6 Sol (high) edita e avalia de forma independente, considerando fidelidade, clareza, naturalidade, relevância, originalidade e consistência editorial."],
+      ["Como a IA participa", "Os fatos verificados do produto alimentam o GPT-5.6 Terra (xhigh), que propõe até três candidatas na implementação atual. Validações locais conferem estrutura, fatos e similaridade com o histórico. O GPT-5.6 Sol (high) edita e avalia de forma independente, considerando fidelidade, clareza, força comunicativa, naturalidade, relevância, originalidade e consistência editorial."],
       ["Seleção com regras de qualidade", "A avaliação editorial orienta a escolha; a nota é consultiva. Violações factuais ou estruturais bloqueiam a publicação. Certas falhas técnicas ou rejeições apenas subjetivas permitem uma candidata Terra previamente aprovada nas validações locais. Falhas de rede do editor aguardam nova tentativa. O fallback não ignora as regras obrigatórias."],
       ["Canais e aplicações", "A headline compõe a publicação com imagem, descrição, preço e link. A distribuição editorial ocorre no WhatsApp pela Evolution API. O Telegram é apenas um painel administrativo opcional. A mesma engenharia pode apoiar curadoria de catálogos, produção comercial com IA e integrações entre sistemas e canais."]
     ],
@@ -143,7 +143,7 @@ projectData.push(
     details: [
       ["Análise e relatórios", "GPT-5.6 Terra interpreta o digest diário em texto. GPT-5.6 Sol participa dos fechamentos periódicos; gráficos e PDFs são produzidos programaticamente a partir das evidências calculadas. O fluxo diário não gera PDF."],
       ["Operação recorrente", "Agenda, comandos administrativos, tratamento de erros e limite persistente de orçamento de APIs. Conteúdo e estado são salvos antes do envio; recuperações de entrega e chaves idempotentes reduzem duplicidade e novas chamadas desnecessárias."],
-      ["Possibilidades e limites", "Engenharia aplicável a monitoramento de mercados, alertas e relatórios executivos. Os índices representam interesse relativo, não volume absoluto de buscas, vendas ou garantia de conversão."]
+      ["Possibilidades e limites", "Engenharia aplicável a monitoramento de mercados, inteligência competitiva, alertas e relatórios executivos. Os índices representam interesse relativo, não volume absoluto de buscas, vendas ou garantia de conversão."]
     ],
     gallery: [
       {src: "assets/argos-relatorio.webp", width: 608, height: 725, alt: "Captura real do Telegram com análise do Argos.base e entrega de relatório semanal em PDF", caption: "Análise em mensagem e fechamento semanal em PDF."},
