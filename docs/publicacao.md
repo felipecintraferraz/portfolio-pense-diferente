@@ -24,7 +24,7 @@ A chave existente autentica `u927825156@92.113.19.195` na porta 65002. O host co
 6. Troca `.htaccess` por rename, por último, para ativar a publicação após os arquivos estarem prontos.
 7. Registra o identificador da release em arquivo privado.
 
-A integração GitHub existente é preservada. Os commits contêm a `.htaccess` de roteamento, portanto futuros pulls mantêm a arquitetura pública. Push não configura nem substitui a pasta privada do formulário. A publicação exige verificar o domínio e o estado do backend, mesmo depois de uma implantação Git aparentemente bem-sucedida.
+A integração GitHub existente é preservada. As saídas geradas, incluindo a `.htaccess` de roteamento e `dist/`, são ignoradas pelo Git; a publicação a partir de um checkout deve gerar esses arquivos com `npm ci` e `npm run build` antes da ativação. O deploy SSH já realiza o build e transfere a exportação completa. Push não configura nem substitui a pasta privada do formulário. A publicação exige verificar o domínio e o estado do backend, mesmo depois de uma implantação Git aparentemente bem-sucedida.
 
 ## Pontos de restauração
 

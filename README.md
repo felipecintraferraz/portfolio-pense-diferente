@@ -33,7 +33,7 @@ As rotas ficam em `app/`; o conteúdo visual é JSX em `components/`. Cabeçalho
 
 `npm run build` executa o Next, gera `out/` e prepara `dist/` com os arquivos estáticos, backend PHP, sitemap, robots, 404 e regras Apache. A API tem fonte em `server/api/`; ela é copiada após a exportação e não fica em `public/`, evitando servir código PHP como asset no Next. `public/projetos.js` é gerado a partir do catálogo. Os HTMLs, `.htaccess`, `404.html` da raiz e `site/generated.json` também são saídas geradas: não os edite manualmente. `scripts/build-site.mjs` coordena a build, sem templates HTML. As datas editoriais continuam explícitas no conteúdo; não as atualize artificialmente.
 
-A publicação via Git deve incluir a exportação completa de `dist/`, incluindo `dist/_next/` e as `.htaccess` de cada página, ou executar `npm ci` e `npm run build` no destino. Esses arquivos permanecem incluídos no versionamento da publicação existente. O deploy SSH já regenera e transfere a exportação completa.
+As saídas do build são ignoradas pelo Git. A publicação a partir de um checkout deve executar `npm ci` e `npm run build` no destino ou transferir a exportação completa gerada localmente, incluindo `dist/_next/` e as `.htaccess`. O deploy SSH já regenera e transfere a exportação completa.
 
 Os scripts de interação são inicializados por um componente cliente após a hidratação do React. A navegação usa links `<a>` completos para preservar a inicialização e o comportamento atuais em cada página.
 

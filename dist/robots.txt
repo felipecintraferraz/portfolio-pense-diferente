@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /metricas/
-Disallow: /revisao/
-Sitemap: https://pensediferente.tec.br/sitemap.xml

@@ -7,25 +7,30 @@ core.*
 .env
 .env.*
 !.env.example
-dist/.revisao.html
 .backups/
 .private/
 .hostinger/upload*.json
 vendor/
 node_modules/
+
+# Saídas geradas pelo build
 .next/
 out/
+dist/
 build/
+/.htaccess
+/404.html
+/site/generated.json
 public/privacy-config.js
 public/projetos.js
 server/api/metrics-pages.php
 public/sitemap.xml
 public/robots.txt
+
 cypress/screenshots/
 cypress/videos/
 cypress/downloads/
 revisao/expansao/requests-private*
-
 !revisao/expansao/deploy.log
 
 # Imported dotenv files remain private even if accidentally renamed.
