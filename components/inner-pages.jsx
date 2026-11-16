@@ -88,6 +88,24 @@ function ProjectGallery({ images }) {
   </figure>)}</div></Section>;
 }
 
+function ProjectEvolution({ steps }) {
+  if (!steps?.length) return null;
+  return <Section title="Antes e depois">
+    <ol className="project-evolution-list" role="list">{steps.map((step, index) => <li className="project-evolution-step" key={step.id}>
+      <div className="project-evolution-heading"><span className="project-evolution-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <div><p className="project-evolution-status">{step.status}</p><h3>{step.title}</h3></div>
+      </div>
+      <p className="project-evolution-description">{step.description}</p>
+      {step.image ? <figure>
+        <a href={absoluteAsset(step.image.src)} className="evidence-button" data-image={absoluteAsset(step.image.src)} aria-label={`Ampliar captura: ${step.image.alt}`} aria-haspopup="dialog">
+          <img src={absoluteAsset(step.image.src)} width={step.image.width} height={step.image.height} alt={step.image.alt} loading="lazy" decoding="async" /><span>Ampliar captura ↗</span>
+        </a><figcaption>{step.image.caption}</figcaption>
+      </figure> : null}
+      {step.link ? <a className="text-link" href={step.link.url} target="_blank" rel="noopener noreferrer" aria-label={`${step.link.label}, nova aba`}>{step.link.label} <Arrow /></a> : null}
+    </li>)}</ol>
+  </Section>;
+}
+
 export function ProjectPage({ project }) {
   const notes = caseNotes[project.id];
   const selectedServices = notes.services.filter(slug => services.some(service => service.slug === slug));
@@ -96,11 +114,12 @@ export function ProjectPage({ project }) {
     {project.cover.image ? <figure className="case-page-cover"><ProjectCover project={project} lazy={false} /><figcaption>{project.private ? 'Imagem real fornecida para apresentação do projeto.' : 'Composição do portfólio com a imagem fornecida para o projeto; não representa uma captura integral do site.'}</figcaption></figure> : <div className="case-page-cover"><ProjectCover project={project} lazy={false} /></div>}
     <div className="reading-content">
       <Section title="Contexto e objetivo"><p>{project.objective}</p></Section>
-      <Section title="A solução desenvolvida"><p>{project.approach}</p></Section>
+      <Section title={project.solutionTitle || 'A solução desenvolvida'}><p>{project.approach}</p></Section>
       <Section title="Decisões do projeto"><ul>{notes.decisions.map(decision => <li key={decision}>{decision}</li>)}</ul></Section>
+      <ProjectEvolution steps={project.evolution} />
       <TextSections sections={project.details || []} />
       {notes.tech.length ? <Section title="Tecnologias e integrações documentadas"><p>{notes.tech.join(' · ')}.</p></Section> : null}
-      <Section title="Estágio e limites do case"><p>{notes.limit}</p>{project.url ? <><p><a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">Visitar o site de {project.title} <Arrow /></a></p><p>O destino externo tem operação e políticas próprias; a existência deste case não comprova sua disponibilidade atual.</p></> : null}</Section>
+      <Section title="Estágio e limites do case"><p>{notes.limit}</p>{project.url ? <><p><a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">{project.siteLinkLabel || `Visitar o site de ${project.title}`} <Arrow /></a></p><p>O destino externo tem operação e políticas próprias; a existência deste case não comprova sua disponibilidade atual.</p></> : null}</Section>
     </div>
     {project.gallery ? <ProjectGallery images={project.gallery} /> : null}
     <Section title="Como essa experiência se relaciona aos serviços"><p>O projeto reúne competências que também fazem parte destas frentes de trabalho.</p><ServiceLinks slugs={selectedServices} /></Section>

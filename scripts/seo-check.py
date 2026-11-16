@@ -11,7 +11,7 @@ class Document(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.links=[]; self.images=[]; self.meta={}; self.ids=set(); self.headings=[]
         self.canonical=[]; self.title=''; self.text=[]; self.inline_scripts=[]; self.resources=[]; self.stack=[]
-        self.forms=[]
+        self.forms=[]; self.script_urls=[]; self.frames=[]; self.styles=[]
         self.active_script=None
         self.feed(html)
     @property
@@ -23,12 +23,14 @@ class Document(HTMLParser):
         if tag=='a' and a.get('href'): self.links.append(a['href'])
         if tag=='img': self.images.append(a)
         if tag=='form': self.forms.append(a)
+        if tag in ['iframe','object','embed']: self.frames.append(a)
+        if a.get('style'): self.styles.append(a['style'])
         if tag=='meta': self.meta[a.get('name',a.get('property',''))]=a.get('content','')
         if tag=='link':
             if a.get('rel')=='canonical': self.canonical.append(a.get('href'))
             elif a.get('rel') in ['stylesheet','icon']: self.resources.append(a['href'])
         if tag=='script':
-            if a.get('src'): self.resources.append(a['src'])
+            if a.get('src'): self.resources.append(a['src']); self.script_urls.append(a['src'])
             self.active_script={'type':a.get('type',''), 'body':''}
             if not a.get('src'): self.inline_scripts.append(self.active_script)
         if tag=='html': self.lang=a.get('lang')
@@ -41,6 +43,7 @@ class Document(HTMLParser):
     def handle_data(self,data):
         if self.stack and self.stack[-1]=='title': self.title+=data
         if self.active_script is not None: self.active_script['body']+=data
+        if self.stack and self.stack[-1]=='style': self.styles.append(data)
         if 'main' in self.stack and 'script' not in self.stack: self.text.append(data)
 
 def filename(url):
@@ -66,6 +69,9 @@ def script_sources(policy):
         if tokens and tokens[0]=='script-src': return set(tokens[1:])
     return set()
 
+def css_resources(css):
+    return re.findall(r'url\(\s*[\'"]?([^\s\)\'"]+)',css,re.I)+re.findall(r'@import\s+[\'"]([^\'"]+)',css,re.I)
+
 def routes_asset(configuration, asset, target):
     for line in configuration.splitlines():
         match=re.match(r'^RewriteRule\s+(\S+)\s+(\S+)\s+\[([^\]]+)\]',line)
@@ -82,6 +88,21 @@ def check():
         nonlocal total
         total+=1
         if not condition: failures.append(message)
+    archive_file=DIST/'versoes/manifest.json'
+    archive_manifest=json.loads(archive_file.read_text()) if archive_file.is_file() else {'schemaVersion':1,'snapshots':[]}
+    expect(archive_manifest.get('schemaVersion')==1 and isinstance(archive_manifest.get('snapshots'),list),'Manifesto de versões inválido')
+    snapshots={}; snapshot_ids=set()
+    for snapshot in archive_manifest.get('snapshots',[]):
+        url=snapshot.get('path',''); snapshot_id=snapshot.get('id','')
+        valid=isinstance(url,str) and bool(re.fullmatch(r'/versoes/(?:[a-z0-9][a-z0-9-]*/)+',url))
+        valid=valid and snapshot.get('stage') in ['antes','depois'] and url.endswith('/'+snapshot['stage']+'/')
+        valid=valid and isinstance(snapshot_id,str) and bool(re.fullmatch(r'[a-z0-9][a-z0-9-]*',snapshot_id))
+        expect(valid,'Versão com caminho ou id inválido: '+str(snapshot_id))
+        if not valid: continue
+        expect(url not in snapshots and snapshot_id not in snapshot_ids,'Versão duplicada: '+url)
+        expect(filename(url).is_file(),'Versão não exportada: '+url)
+        expect(url not in pages,'Versão registrada como página indexável: '+url)
+        snapshots[url]=snapshot; snapshot_ids.add(snapshot_id)
     title_seen=set(); description_seen=set(); graph={u:set() for u in pages}
     def check_csp(url,document):
         policies=page_policies(filename(url))
@@ -146,6 +167,46 @@ def check():
     expect(set(sitemap)=={ORIGIN+u for u in pages},'Sitemap difere das páginas canônicas')
     expect(len(sitemap)==len(set(sitemap)),'Sitemap contém duplicatas')
     expect(all('#' not in u and '?' not in u for u in sitemap),'Sitemap com fragmentos/filtros')
+    expect(not any(ORIGIN+url in sitemap for url in snapshots),'Versão arquivada incluída no sitemap')
+    for url in snapshots:
+        if not filename(url).is_file(): continue
+        document=Document(filename(url).read_text())
+        expect(robots(document)=={'noindex','nofollow'},url+': versão precisa de noindex,nofollow')
+        expect(not document.canonical,url+': versão não deve declarar canonical')
+        expect(not document.forms,url+': versão arquivada contém formulário ativo')
+        expect(not document.frames,url+': versão arquivada contém conteúdo incorporado')
+        expect(not document.inline_scripts and not document.script_urls,url+': versão arquivada contém scripts')
+        check_csp(url,document)
+        policies=page_policies(filename(url))
+        if len(policies)==1:
+            expect(script_sources(policies[0])=={"'none'"},url+': CSP da versão permite executar scripts')
+            expect("connect-src 'none'" in policies[0] and "frame-src 'none'" in policies[0] and "form-action 'none'" in policies[0],url+': CSP da versão permite conexão, frame ou envio')
+        headers=(filename(url).parent/'.htaccess').read_text() if (filename(url).parent/'.htaccess').is_file() else ''
+        expect(bool(re.search(r'Header\s+always\s+set\s+X-Robots-Tag\s+"noindex, nofollow"',headers,re.I)),url+': cabeçalho noindex,nofollow ausente')
+        # Historical markup keeps its original images and headings. Check only
+        # preservation of local resources, not current editorial conventions.
+        for href in document.links+document.resources+[image['src'] for image in document.images if image.get('src')]:
+            target=urllib.parse.urlsplit(urllib.parse.urljoin(ORIGIN+url,href))
+            if target.scheme not in ['http','https'] or target.netloc!=urllib.parse.urlsplit(ORIGIN).netloc: continue
+            target_path=urllib.parse.unquote(target.path)
+            expect(filename(target_path).is_file(),url+': link/asset arquivado inexistente '+href)
+            if href in document.links:
+                expect(target_path in pages or target_path in snapshots or target_path==url,url+': link para página fora do manifesto '+href)
+        archive_resources=document.resources+[image['src'] for image in document.images if image.get('src')]
+        archive_resources+=css_resources('\n'.join(document.styles))
+        for resource in archive_resources:
+            target=urllib.parse.urlsplit(urllib.parse.urljoin(ORIGIN+url,resource))
+            if target.scheme=='data' or resource.startswith('#'): continue
+            expect(target.scheme in ['http','https'] and target.netloc==urllib.parse.urlsplit(ORIGIN).netloc,url+': recurso de versão depende de origem externa '+resource)
+    archived_css=list((DIST/'versoes').rglob('*.css')) if (DIST/'versoes').is_dir() else []
+    for stylesheet in archived_css:
+        css_url='/'+stylesheet.relative_to(DIST).as_posix()
+        for resource in css_resources(stylesheet.read_text()):
+            if resource.startswith('data:') or resource.startswith('#'): continue
+            target=urllib.parse.urlsplit(urllib.parse.urljoin(ORIGIN+css_url,resource))
+            expect(target.scheme in ['http','https'] and target.netloc==urllib.parse.urlsplit(ORIGIN).netloc,css_url+': CSS arquivado depende de origem externa '+resource)
+            if target.scheme in ['http','https'] and target.netloc==urllib.parse.urlsplit(ORIGIN).netloc:
+                expect(filename(urllib.parse.unquote(target.path)).is_file(),css_url+': recurso CSS arquivado inexistente '+resource)
     for entry in tree.findall('s:url',ns):
         url=entry.findtext('s:loc',namespaces=ns)
         canonical=urllib.parse.urlsplit(url).path
@@ -174,7 +235,11 @@ def check():
         route=asset.relative_to(DIST).as_posix()
         expect(routes_asset(root_router,route,'dist/$1'),route+': asset Next não roteável pela implantação na raiz')
         expect(routes_asset(dist_router,route,'-'),route+': asset Next não roteável pela implantação em dist')
-    result={'checks':total,'passed':not failures,'pages':len(pages),'cases':len(case_urls),'reachable':len(reached),'failures':failures}
+    for url in snapshots:
+        route=url.strip('/')+'/'
+        expect(routes_asset(root_router,route,'dist/$1/index.html'),url+': versão não roteável pela implantação na raiz')
+        expect(routes_asset(dist_router,route,'$1/index.html'),url+': versão não roteável pela implantação em dist')
+    result={'checks':total,'passed':not failures,'pages':len(pages),'cases':len(case_urls),'reachable':len(reached),'snapshots':len(snapshots),'failures':failures}
     out=ROOT/'revisao/seo/static.json';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(result,ensure_ascii=False));return 1 if failures else 0
 

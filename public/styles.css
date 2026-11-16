@@ -539,6 +539,25 @@ body,.hero,.projects,.automation,.services,.about,.contact,.site-footer,.privacy
 .case-page-gallery img{max-height:650px;width:auto;margin:0 auto 15px;height:auto;object-fit:contain}
 .case-page-cover .technical-image{object-fit:contain}
 .case-page-cover .technical-visual{width:100%;aspect-ratio:auto;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:300px}
+.project-evolution-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:24px 0}
+.project-evolution-list>.project-evolution-step{min-width:0;margin:0;padding:22px;border:1px solid var(--line);border-radius:9px;background:#111}
+.project-evolution-step:last-child:nth-child(odd){grid-column:1/-1}
+.project-evolution-heading{display:flex;align-items:flex-start;gap:12px}
+.project-evolution-number{font:500 12px/1.4 var(--mono);color:var(--lime);padding-top:3px}
+.project-evolution-heading h3,.project-evolution-heading h4{font:700 clamp(22px,2.4vw,29px)/1.12 var(--display);letter-spacing:-.04em;margin:6px 0 0;overflow-wrap:anywhere}
+.project-evolution-heading .project-evolution-status{font:500 10px/1.5 var(--mono);letter-spacing:.04em;color:var(--lime);margin:0}
+.project-evolution-step .project-evolution-description{font-size:14px;line-height:1.75;margin:17px 0;color:#c5cebb}
+.project-evolution-step figure{margin:20px 0}
+.project-evolution-step .evidence-button{display:block;width:100%;padding:0 0 11px;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#161a13;text-align:center;color:var(--lime);font-size:11px;line-height:1.5}
+.project-evolution-step .evidence-button img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;object-position:top;background:#20231d;margin:0 0 10px}
+.project-evolution-step figcaption{font-size:11px;line-height:1.6;color:var(--muted);margin-top:10px}
+.project-evolution-step .text-link{font-size:12px;margin:5px 0 0;overflow-wrap:anywhere}
+.project-evolution-step .text-link svg{width:14px;height:14px;vertical-align:middle}
+.case-dialog .project-evolution-list{grid-template-columns:minmax(0,1fr);gap:13px;margin:20px 0}
+.case-dialog .project-evolution-step{padding:17px}
+.case-dialog .project-evolution-heading h4{font-size:24px}
+.case-dialog .project-evolution-description{font-size:13px}
+@media(max-width:640px){.project-evolution-list{grid-template-columns:minmax(0,1fr)}.project-evolution-list>.project-evolution-step{padding:18px}.project-evolution-step .evidence-button img{max-height:none}}
 .image-dialog-heading p{font-size:14px;color:var(--ink)}
 .metrics-table-wrap{overflow-x:auto;max-width:100%}
 .metrics-table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}

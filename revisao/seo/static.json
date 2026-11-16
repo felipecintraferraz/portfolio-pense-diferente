@@ -1,8 +1,9 @@
 {
-  "checks": 2474,
+  "checks": 3273,
   "passed": true,
-  "pages": 28,
-  "cases": 13,
-  "reachable": 28,
+  "pages": 30,
+  "cases": 15,
+  "reachable": 30,
+  "snapshots": 4,
   "failures": []
 }

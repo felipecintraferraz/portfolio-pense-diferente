@@ -14,6 +14,36 @@ const filename = url => url.endsWith('/') ? `${url.slice(1)}index.html` : url.sl
 const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const privacy = privacyConfig(root);
 
+// Archived homepages are presentation assets, never canonical portfolio pages.
+// Only explicitly registered directories are routed; the public manifest holds
+// provenance without adding snapshots to the sitemap or navigation metrics.
+const archiveManifestPath = path.join(root, 'public/versoes/manifest.json');
+const archiveManifest = fs.existsSync(archiveManifestPath)
+  ? JSON.parse(fs.readFileSync(archiveManifestPath, 'utf8')) : { schemaVersion: 1, snapshots: [] };
+if (archiveManifest.schemaVersion !== 1 || !Array.isArray(archiveManifest.snapshots)) {
+  throw new Error('Manifesto de versões inválido.');
+}
+const snapshotIds = new Set(), snapshotPaths = new Set();
+const snapshotPages = archiveManifest.snapshots.map(snapshot => {
+  if (!snapshot || typeof snapshot.id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(snapshot.id)
+    || typeof snapshot.projectId !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(snapshot.projectId)
+    || !['antes', 'depois'].includes(snapshot.stage)
+    || typeof snapshot.source !== 'string' || !snapshot.source.trim()
+    || typeof snapshot.capturedAt !== 'string' || !Number.isFinite(Date.parse(snapshot.capturedAt))
+    || typeof snapshot.path !== 'string' || !/^\/versoes\/(?:[a-z0-9][a-z0-9-]*\/)+$/.test(snapshot.path)
+    || !snapshot.path.endsWith(`/${snapshot.stage}/`)
+    || snapshotIds.has(snapshot.id) || snapshotPaths.has(snapshot.path)) {
+    throw new Error(`Versão estática inválida ou duplicada: ${snapshot?.id || '(sem id)'}`);
+  }
+  const source = path.join(root, 'public', filename(snapshot.path));
+  if (!fs.existsSync(source) || !fs.statSync(source).isFile()
+    || !fs.realpathSync(source).startsWith(fs.realpathSync(path.join(root, 'public/versoes')) + path.sep)) {
+    throw new Error(`Página de versão ausente ou fora de public/versoes: ${snapshot.path}`);
+  }
+  snapshotIds.add(snapshot.id); snapshotPaths.add(snapshot.path);
+  return { url: snapshot.path, archive: true };
+});
+
 if (!fs.existsSync(path.join(out, 'index.html'))) throw new Error('Export do Next ausente: execute o build antes de empacotar.');
 
 // Next versions may append .html to a route that already ends in .html.
@@ -43,12 +73,19 @@ for (const name of ['metricas.php', 'metricas-painel.php', 'metrics-store.php', 
   fs.copyFileSync(path.join(root, 'server/api', name), path.join(apiDirectory, name));
 }
 const directoryPaths = pageRecords.filter(record => record.url !== '/' && record.url.endsWith('/'))
-  .map(record => record.url.slice(1, -1)).concat('metricas');
+  .map(record => record.url.slice(1, -1)).concat('metricas', snapshotPages.map(record => record.url.slice(1, -1)));
 const routePattern = directoryPaths.map(escapeRegex).join('|');
 const relative = file => path.relative(out, file).split(path.sep).join('/');
 // Only files in the completed public export can be served. _next is restricted
 // to the generated asset namespace, never arbitrary files in the checkout.
-const staticFiles = files(out).map(relative).filter(file => !file.endsWith('.html') && !file.startsWith('_next/') && path.basename(file) !== '.htaccess');
+const exportedFiles = files(out).map(relative);
+for (const file of exportedFiles.filter(file => file.startsWith('versoes/'))) {
+  const registered = snapshotPages.some(record => file.startsWith(record.url.slice(1)));
+  if (file !== 'versoes/manifest.json' && (!registered || (file.endsWith('.html') && !snapshotPages.some(record => file === filename(record.url))))) {
+    throw new Error(`Arquivo de versão fora do manifesto: ${file}`);
+  }
+}
+const staticFiles = exportedFiles.filter(file => !file.endsWith('.html') && !file.startsWith('_next/') && path.basename(file) !== '.htaccess');
 const allowedFiles = `(?:${[...new Set([...staticFiles, 'privacidade.html', '404.html'])].map(escapeRegex).join('|')}|_next/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9._-]*)`;
 
 function policy(hashes = []) {
@@ -65,8 +102,11 @@ function scriptHashes(html) {
     .map(([, , body]) => `'sha256-${createHash('sha256').update(body).digest('base64')}'`))];
 }
 
-function pagePolicy(name, html) {
-  return `<IfModule mod_headers.c>\n  <Files "${name}">\n    Header always set Content-Security-Policy "${policy(scriptHashes(html))}"\n  </Files>\n</IfModule>\n`;
+function pagePolicy(name, html, archive = false) {
+  const selectedPolicy = archive
+    ? "default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+    : policy(scriptHashes(html));
+  return `<IfModule mod_headers.c>\n  <Files "${name}">\n    Header always set Content-Security-Policy "${selectedPolicy}"\n${archive ? '    Header always set X-Robots-Tag "noindex, nofollow"\n' : ''}  </Files>\n</IfModule>\n`;
 }
 
 const common = `Options -Indexes -MultiViews
@@ -157,11 +197,11 @@ RewriteRule ^ - [R=404,L]
 // Each HTML gets only its own Next bootstrap/Flight/JSON-LD hashes. Parent
 // policies are replaced in the page directory, keeping response headers small.
 const policies = new Map();
-for (const record of [...pageRecords, { url: '/404.html' }]) {
+for (const record of [...pageRecords, { url: '/404.html' }, ...snapshotPages]) {
   const page = filename(record.url);
   const html = fs.readFileSync(path.join(out, page), 'utf8');
   const directory = path.dirname(page);
-  policies.set(directory, (policies.get(directory) || '') + pagePolicy(path.basename(page), html));
+  policies.set(directory, (policies.get(directory) || '') + pagePolicy(path.basename(page), html, record.archive));
 }
 for (const [directory, headers] of policies) {
   fs.writeFileSync(path.join(out, directory, '.htaccess'), (directory === '.' ? exportRouter : '') + headers);

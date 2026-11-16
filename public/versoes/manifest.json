@@ -1,0 +1,1329 @@
+{
+  "schemaVersion": 1,
+  "snapshots": [
+    {
+      "id": "fundacao-rmj-antes-2026-11-15",
+      "projectId": "fundacao-rmj",
+      "stage": "antes",
+      "source": "https://fundacao.ricardomoysesjr.org.br/",
+      "capturedAt": "2026-11-15",
+      "path": "/versoes/fundacao-rmj/2026-11-15/antes/",
+      "scope": "Página inicial",
+      "resources": [
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/animations/styles/fadeIn.min.css?ver=3.35.8",
+          "file": "assets/459f7fb8c47f286bc3bb.css",
+          "bytes": 77,
+          "sha256": "d9c370831c74b1850d70f5b1c99453d6cda21e5099428a3f21c43bd96c3acb5d"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=3.35.8",
+          "file": "assets/447386a04c1e11f65b8e.css",
+          "bytes": 54666,
+          "sha256": "0a5d398672e25dc7f020f69df92a985481b248a60e301fee232d0c8afd648dc5"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=3.35.8",
+          "file": "assets/c8eb956b55ff64fd4f41.css",
+          "bytes": 214,
+          "sha256": "fb8690e594b2f9b841585895d811e8cb839667a1a63963d1a1cdea11e2aa2abb"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor-pro/assets/css/widget-nav-menu.min.css?ver=3.32.2",
+          "file": "assets/c4bdbe556503cc88230f.css",
+          "bytes": 27364,
+          "sha256": "831fcb7e2c6b85c8d03216bbf02ce85a9357d60f2b21ad3ef331498f56997ed2"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor-pro/assets/css/modules/sticky.min.css?ver=3.32.2",
+          "file": "assets/cecb4576178401ebc8a7.css",
+          "bytes": 162,
+          "sha256": "6f0b2e96bd88c2d8512dfd204adaf2251376467a1f834a51c66ce85f0051979d"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-pulse.min.css?ver=3.35.8",
+          "file": "assets/f147ce2bf2480c36f90f.css",
+          "bytes": 318,
+          "sha256": "b304de7cdb731ce27ebf9eebbcd9024537dfbf596cbfef35ee2ad5ce5116715c"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/css/widget-heading.min.css?ver=3.35.8",
+          "file": "assets/9b1fd64cb7392009b9bc.css",
+          "bytes": 560,
+          "sha256": "f68e889145cb0e47b7b190b2fdf087a9213a264ad33951512880c9f8bb6d0cd8"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInUp.min.css?ver=3.35.8",
+          "file": "assets/767d328ccf065de498c1.css",
+          "bytes": 130,
+          "sha256": "7263363f11b6184fe306b05a849db2de5a674258610578e594068bec72b4f2a9"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/css/widget-social-icons.min.css?ver=3.35.8",
+          "file": "assets/9a109dcd57315d08a285.css",
+          "bytes": 5110,
+          "sha256": "91079644ee1e76145b30c207470b56866770b0564f0fbf1373ab8b11d94f8c9f"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/css/conditionals/apple-webkit.min.css?ver=3.35.8",
+          "file": "assets/c5f3b2c2243c10e1b424.css",
+          "bytes": 6713,
+          "sha256": "cf502b45ef8bcae37a65822f78546f6cc7db74faf8f48850bf8a860262817fe6"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/css/widget-icon-list.min.css?ver=3.35.8",
+          "file": "assets/cb9731851207e53253d2.css",
+          "bytes": 10255,
+          "sha256": "1b34d4c7324321e36db5d35f05bb011238a1326f89058a4399d028d1f6c47dd5"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor-pro/assets/css/modules/motion-fx.min.css?ver=3.32.2",
+          "file": "assets/75b5063f765c7fe3777b.css",
+          "bytes": 778,
+          "sha256": "830e206b42444c7bad7bf3ce729c00a11e0f4cb76b01f94f2d5d2c4578f7ee79"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInDown.min.css?ver=3.35.8",
+          "file": "assets/1651e17ea128105678bc.css",
+          "bytes": 137,
+          "sha256": "13037a61480cee3d2149c59c4f6ddddce6cec4653016cb189bc6bedd42aca2fd"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor-pro/assets/css/conditionals/popup.min.css?ver=3.32.2",
+          "file": "assets/e924965692a42f437cf2.css",
+          "bytes": 995,
+          "sha256": "3e86e49c78cd2befb9c7e7b27ee263298290728f7489b17077f00c25e37a5838"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css?ver=5.47.0",
+          "file": "assets/d8cda0df821245a001d5.css",
+          "bytes": 21641,
+          "sha256": "71ef4851bd7779a1d1749d8a07b3a89db72a6d07ccf5f1504a298da847ca5024"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/eicons/fonts/eicons.eot?5.47.0",
+          "file": "assets/794db9d3e93019167262.eot",
+          "bytes": 235564,
+          "sha256": "157f29e7ea7ce184b5d3588d179a3abf9955e7e6bf26887e8403d6fff759b73f"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/eicons/fonts/eicons.woff2?5.47.0",
+          "file": "assets/d5532c74d73575b2135c.woff2",
+          "bytes": 105172,
+          "sha256": "796d113e380bfefdda09fd8c6670cd6b1cfa3417da09db1b078126d54889d8f9"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/eicons/fonts/eicons.woff?5.47.0",
+          "file": "assets/08e9aa9f75c945c4ebef.woff",
+          "bytes": 129620,
+          "sha256": "33fbb2fa3248d5b146b5335e8befe4bbd0ebd854549f8966a1399f80044ff825"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/eicons/fonts/eicons.ttf?5.47.0",
+          "file": "assets/ba80f4ff3cc2d14414ea.ttf",
+          "bytes": 235404,
+          "sha256": "32e0c82933cbc293cb06984631a1cd539e6aed2f02961fd086e528a48903ee5d"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/eicons/fonts/eicons.svg?5.47.0",
+          "file": "assets/319fa1ee8b3c1dfec2e7.svg",
+          "bytes": 361523,
+          "sha256": "33bb11771034a397cf8e15cb2950c2b04918cd589e8ffc4bcccd7004d9053105"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/css/post-5.css?ver=1794732192",
+          "file": "assets/7c239eca7605c9295188.css",
+          "bytes": 15296,
+          "sha256": "cd5eed0e75f5d608adb7f026d6b4f40795756918476e6a9b3a86149366380f74"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/custom-icons/theme-icons/style.css?ver=1.0.0",
+          "file": "assets/f2caef2c3a5004b7ae35.css",
+          "bytes": 1745,
+          "sha256": "3fcedc4cc98fcc09fda619258c88f38efc21bdfed81b7818fb7bcef65fc8613c"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/custom-icons/theme-icons/fonts/theme-icons.ttf?5n00zn",
+          "file": "assets/5edb9894790ad716f6f5.ttf",
+          "bytes": 14936,
+          "sha256": "02e8b8789db75ac7fc378f2b00dbd81e40931d0bf0c7f5cff8b9f9d7037b7fa5"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/custom-icons/theme-icons/fonts/theme-icons.woff?5n00zn",
+          "file": "assets/ddf5a8482b6dfa3f3866.woff",
+          "bytes": 15012,
+          "sha256": "4c124495ae974c4164554052e037616c0cd79b70797b5f3ebb8368234c927e0a"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/custom-icons/theme-icons/fonts/theme-icons.svg?5n00zn",
+          "file": "assets/d704032add0fb65e2403.svg",
+          "bytes": 58515,
+          "sha256": "71f15662bf0fab162495ff86cd10ac8a52995a5d32542aedf3f2bdf1210b7835"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/all.min.css?ver=4.11.71",
+          "file": "assets/df76d7206da0feb4ff9c.css",
+          "bytes": 59344,
+          "sha256": "d87ddf917b7a1449ab45e2b8e3c98354629bdd65b6659c37e6023bbea1ce1386"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-brands-400.eot",
+          "file": "assets/b6327172a9dd211cca89.eot",
+          "bytes": 151556,
+          "sha256": "52633a4bd205e19c3cd09c8d2ee281557bc6242a99e7f69cad6c49a4d1fa9c06"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-brands-400.eot?",
+          "file": "assets/d4049de1fd390768f829.eot",
+          "bytes": 151556,
+          "sha256": "52633a4bd205e19c3cd09c8d2ee281557bc6242a99e7f69cad6c49a4d1fa9c06"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-brands-400.woff2",
+          "file": "assets/e0943f9a9f9bcdab0ef6.woff2",
+          "bytes": 81612,
+          "sha256": "6b2680fab784d245cbb23d3b51e8d18740e8fc1c7c1c8eadcf0b2b7612125ff8"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-brands-400.woff",
+          "file": "assets/6b6949c62184ddf1c576.woff",
+          "bytes": 97804,
+          "sha256": "284ec4299d1c93376385ef74c2aeaf7af4e1c6e63f5163a5e1e85ab4c5c79d76"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-brands-400.ttf",
+          "file": "assets/642adb690b0ae62f19f9.ttf",
+          "bytes": 151368,
+          "sha256": "7c6ce17d6e55fb2b5267880fd0939c7e2be6de99bb57fa56a7fe2f40146c0137"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-brands-400.svg",
+          "file": "assets/b691ebff97754c56d23f.svg",
+          "bytes": 749223,
+          "sha256": "5accc59868cdb3e81386c2f325823e8a82ce3b553912e2d43fb9abb4cd5a1e94"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-regular-400.eot",
+          "file": "assets/0c4e45ec4e3de84207ca.eot",
+          "bytes": 34034,
+          "sha256": "cf83ffb8cf0023bd439dfdd5d02f1954b6ee027e85897d6cfc5f90bbca9ec1d2"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-regular-400.eot?",
+          "file": "assets/ee038d66d25ca16a0c4c.eot",
+          "bytes": 34034,
+          "sha256": "cf83ffb8cf0023bd439dfdd5d02f1954b6ee027e85897d6cfc5f90bbca9ec1d2"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-regular-400.woff2",
+          "file": "assets/1f105f6634da5df0c211.woff2",
+          "bytes": 13276,
+          "sha256": "8afc6e5e842baab16010c2ce6fcf48ec4ded8e1579a37c1f1bc027e120d04951"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-regular-400.woff",
+          "file": "assets/08ee56c5af106341fdf1.woff",
+          "bytes": 16276,
+          "sha256": "14c9db4ff87fde08f67b0a69dd594bab6d87174812a0dbd34c59833bfed8cc0e"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-regular-400.ttf",
+          "file": "assets/de5ee5bb93c61422d806.ttf",
+          "bytes": 33736,
+          "sha256": "c651b8a67d3193206f622c3c3b0fbca4a2f2727108c4212b52c1e2a2e84c9b31"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-regular-400.svg",
+          "file": "assets/02693eb5592793058f43.svg",
+          "bytes": 144714,
+          "sha256": "2326849b6c3dfa217a0e9ecaec9553c910a4e2987c87315c85073d2b95a484f3"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-solid-900.eot",
+          "file": "assets/8eedfa3513b0bdeaca92.eot",
+          "bytes": 203030,
+          "sha256": "75a761159ae266c5332a4f266e07a5543712ffb76ee0260b07782195c04dc364"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-solid-900.eot?",
+          "file": "assets/abfa81765edf4f27c34a.eot",
+          "bytes": 203030,
+          "sha256": "75a761159ae266c5332a4f266e07a5543712ffb76ee0260b07782195c04dc364"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-solid-900.woff2",
+          "file": "assets/e62de5b81560903f90d9.woff2",
+          "bytes": 78196,
+          "sha256": "d0b4256abed72481585662971262eabee345c19f837af00d7ce24239d3b40eef"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-solid-900.woff",
+          "file": "assets/9615824196847942a5ed.woff",
+          "bytes": 101652,
+          "sha256": "74edc18b67c487e32f181719fdb347e2e77020744651f446e9acd7bd6821e2e7"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-solid-900.ttf",
+          "file": "assets/9c109107be5e27860dd0.ttf",
+          "bytes": 202744,
+          "sha256": "3d06af1f31cd83ace7a265a014b8fb5dee15770ecac8f7a55555190e627e03c2"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-solid-900.svg",
+          "file": "assets/cec6554d4450b0b1c1bb.svg",
+          "bytes": 918991,
+          "sha256": "fa498fb2596a5235c5c86d7b68a7fbe76e9855c01af4b0e5ab41c41047c648e0"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/v4-shims.min.css?ver=3.35.8",
+          "file": "assets/0087da79c0ded996a5e0.css",
+          "bytes": 26702,
+          "sha256": "c55902832fb84522d02ea1a60a30747403a140d8651fa748f13ba398b0c0df3a"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementskit-lite/widgets/init/assets/css/widget-styles.css?ver=3.8.0",
+          "file": "assets/622bd4f79f6cd03cce04.css",
+          "bytes": 465807,
+          "sha256": "c89f4f5cf6dee20d46924a862e5c34261c1010cb0a79364c2951cacef9ee7ff4"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementskit-lite/widgets/init/assets/img/arrow.png",
+          "file": "assets/90e3971e3210e02f7872.png",
+          "bytes": 201,
+          "sha256": "3e016c23ae51417382b640ae2d19eb48047532c37ad53894bd185586559ccffb"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementskit-lite/widgets/init/assets/img/sort_asc.png",
+          "file": "assets/ef754c991dae9ba7d98a.png",
+          "bytes": 160,
+          "sha256": "595704c3f3cf4cb65c7d9c8508a99e7480e150095473faed31a07c21b13389b8"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementskit-lite/widgets/init/assets/img/sort_desc.png",
+          "file": "assets/7772e994b68ecf16e288.png",
+          "bytes": 158,
+          "sha256": "d08ed0e21f187dd309030d465224da8085119a15a17d616ba0e477bb50c6f10d"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementskit-lite/widgets/init/assets/img/sort_asc_disabled.png",
+          "file": "assets/9d3b2b45aaacf11c7ec2.png",
+          "bytes": 148,
+          "sha256": "a65b8f4f84d6427a81c360282fc5394d51bf99dada5f159e6aa0fce3c396825c"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementskit-lite/widgets/init/assets/img/cross-out.svg",
+          "file": "assets/b6fe36f81ec2b6261a89.svg",
+          "bytes": 257,
+          "sha256": "7b136998787dd550a20e08b10cce45536da4cc78298ae3049da101a47add15b4"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementskit-lite/widgets/init/assets/css/responsive.css?ver=3.8.0",
+          "file": "assets/809890c946f93bd9dd74.css",
+          "bytes": 30348,
+          "sha256": "6ad20c3bdbc5071b927748e82b8ab7ec643d989e137a25e1415c784a3eadc339"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/css/widget-icon-box.min.css?ver=3.35.8",
+          "file": "assets/f8ff744d41eda9b86b16.css",
+          "bytes": 4726,
+          "sha256": "398e2425ac154b75384c55af3fcb40cf68ef50e15714b9dda11bf54ee0b9fc35"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/css/widget-toggle.min.css?ver=3.35.8",
+          "file": "assets/caab9023a06110351635.css",
+          "bytes": 1547,
+          "sha256": "5426b5addc14c28268cfc7157b81a7d8d4cb0d4fc2fe5cd9642b59c942439273"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/animations/styles/bounceIn.min.css?ver=3.35.8",
+          "file": "assets/27a5daf7629d67ed3d20.css",
+          "bytes": 367,
+          "sha256": "02ae6101096a037cafe3c0bb64a0cb7faf1d617bf6afe35b3405f02f03096b42"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/animations/styles/slideInLeft.min.css?ver=3.35.8",
+          "file": "assets/e0a28021f12bbc828c3c.css",
+          "bytes": 153,
+          "sha256": "ce63909f7c431b77f0232fb908d7bf020718d2e0b66de60a41a85f45300d92de"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/animations/styles/slideInRight.min.css?ver=3.35.8",
+          "file": "assets/17905b8d4b7be79640fa.css",
+          "bytes": 155,
+          "sha256": "377461349f66b2ccbd1e1f289cee9ebe37b81a366f5cda5846fd289996a7ec7e"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/css/widget-divider.min.css?ver=3.35.8",
+          "file": "assets/18368728e31b03da7ac9.css",
+          "bytes": 4258,
+          "sha256": "f042f3243af9c3e339447b3aa8acf5776c9c12bf03b67e87013750ca5ad7fb0a"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/css/post-37603.css?ver=1794732192",
+          "file": "assets/82fe6fb9c5f683181e30.css",
+          "bytes": 87789,
+          "sha256": "03980c7902af54c8bcebf462f4441dcee2c7d06713d94f2d878c6f5daea441cc"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2024/02/Foto-Home-2.png",
+          "file": "assets/582f0e28b68718cae8b6.png",
+          "bytes": 242090,
+          "sha256": "bf04d13eb9360e60eb4517a0c74c736a3d616a4cf3c108d70e520f48d3dbfe52"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2021/04/shape-3.svg",
+          "file": "assets/6e4522910dc6b0ef34c7.svg",
+          "bytes": 854,
+          "sha256": "9282406e7011a9aa964cd056f16afe9f1df2dd64f38b50a7bdc0c0103841b838"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2024/09/Capa-video-setembro-amarelo-2024.jpg",
+          "file": "assets/69297e67d5bccc96fe28.jpg",
+          "bytes": 202454,
+          "sha256": "c688e2ab9c10bacfe48bbfdd4132846df49c60d4dc69319519b65a84bba4c93e"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2023/10/capa-Vt-02.jpg",
+          "file": "assets/171b8b5c325949b7eb21.jpg",
+          "bytes": 172382,
+          "sha256": "8ca3667dbbeaf461dd434581f68e2acc031520a0d03e4868b22a452d0cdd4493"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2024/04/Capa-vt3.jpg",
+          "file": "assets/47d43f81af4a274b4dfa.jpg",
+          "bytes": 116727,
+          "sha256": "7fe3bab3d28867697a61f4e878cd89ad39f294d00de5c0414691a222fcedcfd9"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2024/04/Capa-vt4.jpg",
+          "file": "assets/526ef12b651bbe666e09.jpg",
+          "bytes": 118096,
+          "sha256": "81441150fc5b0a2d000ff7bc89ab676d060a7a10f152c54feb07e7a6dc2c39fe"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2021/04/shape-2-1.svg",
+          "file": "assets/9a7acb9dde3d498ff029.svg",
+          "bytes": 355,
+          "sha256": "a6fd9db1d032d12131da0993bfafffe205910f8cf8600b853f46fabc402d8c1b"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2024/02/Seja-Um.jpg",
+          "file": "assets/001dff2795c2f6f5cc44.jpg",
+          "bytes": 89444,
+          "sha256": "e7697c00b40a72697aa6881a2f2f34c65cb9a3e6e6c3932cdd2c1cff5f6a779f"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/css/post-38471.css?ver=1794732192",
+          "file": "assets/72ae0de2859298ab808d.css",
+          "bytes": 33129,
+          "sha256": "d271a7f43271c3bd9725cc1b6ae73dc7b691c0314cc810f748e9e27caa871f13"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/css/post-38612.css?ver=1794732192",
+          "file": "assets/1b69f7a58ffa9fb6bcd5.css",
+          "bytes": 11703,
+          "sha256": "b525cf4e7795524146217e1374c11091f9e68b1f07f242ade3b91b396edc901d"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/css/post-988929.css?ver=1794732192",
+          "file": "assets/aac12473c23da5a9eceb.css",
+          "bytes": 10433,
+          "sha256": "6d874fc6a5df88a4a86f2a2f459e0c8c3c0cb27ccea6e22697f12ae701b34c32"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2023/10/Fundo-Quadro-768x576.png",
+          "file": "assets/c1407e822b6a2e55c102.png",
+          "bytes": 511309,
+          "sha256": "4aa825629227f75b7821f74efe2d559402661c553af739a9a01183156dcf2fd0"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2023/10/Fundo-Quadro.png",
+          "file": "assets/604a398c214c1884a314.png",
+          "bytes": 594486,
+          "sha256": "075010f4d9c7924aa7a1a801abf4748fec233bb303086a0563f532b91a63941f"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2023/10/Fundo.png",
+          "file": "assets/3dd7ca30e5b591568dd6.png",
+          "bytes": 280509,
+          "sha256": "ebac00786c056e130fc239b9f233e08c10b1b77cc64360a107adfba81c122c6f"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/css/dist/all.css?ver=1697056920",
+          "file": "assets/07520c0ca6b41bdb2b89.css",
+          "bytes": 154336,
+          "sha256": "b93bf00388c2936a9978b1227efa176523aeb90dc3e67415c64e54ea7d4ff6dd"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/images/blob-mask-slider-bg-1.svg",
+          "file": "assets/b8d80e9062ea488b75c2.svg",
+          "bytes": 544,
+          "sha256": "f1d23a9a682fafb90904e71bf620ff4e195b60ebe02e0d45fed01bffc48e0cfc"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/images/blob-mask-slider-1.svg",
+          "file": "assets/8e2abe8a50764d290291.svg",
+          "bytes": 529,
+          "sha256": "f477a4c6c138723930263070317af16fe3e288f67efaec2b4cc668ec504b5ccd"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/css/dist/responsive/layout-max-low.css?ver=1697056920",
+          "file": "assets/f56daa4d766df0e345e4.css",
+          "bytes": 251,
+          "sha256": "6b1eda042d4b2e87e97ffa06e7c2838efae0b9b232da3724c4cd02741740e47d"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/css/dist/responsive/layout-max.css?ver=1697056920",
+          "file": "assets/815192d43cd960732035.css",
+          "bytes": 3159,
+          "sha256": "b04938d7df1f424b84f54511fb97f6febed33c30ad46d4aa22bfa409bf1e5675"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/css/dist/responsive/layout-below-max.css?ver=1697056920",
+          "file": "assets/b920e68496ad7f62a693.css",
+          "bytes": 24627,
+          "sha256": "933b76caca3b0d2ad7e2bd75a3ae732a349fff31ca300e119a713cbd9a2a935f"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/css/dist/responsive/layout-small.css?ver=1697056920",
+          "file": "assets/0afbf1a2a33374e049bf.css",
+          "bytes": 20919,
+          "sha256": "691647ca442fb7d813e0ef1252df27bd4b8e89a3b69e8c223bb6f228652f2a2e"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/css/poppins.css?ver=1744655652",
+          "file": "assets/abd5abb7c5128d92533b.css",
+          "bytes": 17268,
+          "sha256": "d3d7db6ec404feadd81a9be6c2e8cd79586acd8c2a09eacf0de58865e64484b6"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxiayp8kv8jhgfvrjjlme0tmmpkzsq.woff2",
+          "file": "assets/c5c643378f7f45a70580.woff2",
+          "bytes": 5720,
+          "sha256": "541e2d0cd4e67f7adec2779c88a4dfaecd86d65ec55b98fd0b3ab9a9d221ec75"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxiayp8kv8jhgfvrjjlme0tcmpi.woff2",
+          "file": "assets/25dc3ec09f5003ef98d1.woff2",
+          "bytes": 8404,
+          "sha256": "d80200523e723113f1802f7eb3258d5b922e6546d637d502f0fd2ea470201df5"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlmv1pvgdeoceg.woff2",
+          "file": "assets/bf32603b327ed518419b.woff2",
+          "bytes": 5980,
+          "sha256": "5dfaf84dcae2a3083bc95295a87d8ec16b406bbf52abe5b894dbdf360a91f645"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlmv1pvf9eo.woff2",
+          "file": "assets/1402e2b1e53d7ca89c51.woff2",
+          "bytes": 8720,
+          "sha256": "28d28631a83de4ed8567b99ae8f9d895c0cc8a083cb42ae9c2c152367d3acd29"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlm21lvgdeoceg.woff2",
+          "file": "assets/b5880484a39a5d3361b5.woff2",
+          "bytes": 5956,
+          "sha256": "f1f727141c2243e9c7792df5ed2dd6c441705bfbcf742257347f93683d8d61a3"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlm21lvf9eo.woff2",
+          "file": "assets/34818c5e4d44fd40eb43.woff2",
+          "bytes": 8712,
+          "sha256": "f0ae296f5c19db047491f1311d621ff18960b34cfa9cb07b69932a02ec298366"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxigyp8kv8jhgfvrjjlufntakpy.woff2",
+          "file": "assets/0623805b7249e68aa7f3.woff2",
+          "bytes": 5964,
+          "sha256": "1e91b430ebe5aa347934e70dcd76ca3c594e34d41d14ba3e2f1a7e1dcbc0cfc6"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxigyp8kv8jhgfvrjjluchta.woff2",
+          "file": "assets/2539cee0938229b329ff.woff2",
+          "bytes": 8668,
+          "sha256": "50d0c1742d80ac71f4cde20e8c04d41a24806af342831f479938b527fbff0972"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlmg1hvgdeoceg.woff2",
+          "file": "assets/a000f6b65c259168d023.woff2",
+          "bytes": 5856,
+          "sha256": "248a4c140325101536a69bff763665e7356390cbf0ce326b35bad968e42b5743"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlmg1hvf9eo.woff2",
+          "file": "assets/db7bc67288345f15579f.woff2",
+          "bytes": 8504,
+          "sha256": "1ddb074f9963be8f6275c42dbd54d18625da8f91c85803121094ec81649f488b"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlmr19vgdeoceg.woff2",
+          "file": "assets/01e78de5a087595e60ec.woff2",
+          "bytes": 6012,
+          "sha256": "10a9b6414cbebd6948c3a3a96838480b1ee019e0468033245ea1ddf1143bcda8"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlmr19vf9eo.woff2",
+          "file": "assets/b4dab6768fd0def17332.woff2",
+          "bytes": 8724,
+          "sha256": "3ad6c8bd3624555dd79177efe91f0aca20e7f28597fa6b49762c27f337500d8d"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlmy15vgdeoceg.woff2",
+          "file": "assets/ddfd64dd848d07120463.woff2",
+          "bytes": 5860,
+          "sha256": "4c05ae2d20c308c3b949b4578256e5438d0af62a7d32ac6dfcc63a230246adb0"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlmy15vf9eo.woff2",
+          "file": "assets/dbd5bacfff802d79d1f7.woff2",
+          "bytes": 8596,
+          "sha256": "4b0864712c6e7ca75f8c003f7bc1a9270af33d6becd4119463771593274c48d2"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlm111vgdeoceg.woff2",
+          "file": "assets/75db1fa09b29ca9c0f5e.woff2",
+          "bytes": 5932,
+          "sha256": "fabc455f55219e7fd5c5f69adfc5b073868fa45b09dfcb24bfdf1060575f9df1"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlm111vf9eo.woff2",
+          "file": "assets/1e5ef68eafac3093b7c4.woff2",
+          "bytes": 8680,
+          "sha256": "494d66c1f510af5609c852b228a4ad3e0f12ccf93126b5f437f8e4ac14def828"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlm81xvgdeoceg.woff2",
+          "file": "assets/79a6aac2ae9b0acc8586.woff2",
+          "bytes": 5812,
+          "sha256": "596b940732c1bd30d2e58ea2ecc62035f6a3de5693d7801085483e1698206c21"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxidyp8kv8jhgfvrjjlm81xvf9eo.woff2",
+          "file": "assets/1a7c49f0b3577922d86e.woff2",
+          "bytes": 8488,
+          "sha256": "ed79248088783dd5be147808b6f904dc55122f18e80cc0780da3d3e6152ea1b1"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxigyp8kv8jhgfvrlptufntakpy.woff2",
+          "file": "assets/37a262a43a7dc2deebfa.woff2",
+          "bytes": 5364,
+          "sha256": "b49bddf0704c9a43e05aec3017a719e1f5739a45add8b88b1c9d726e90ea6900"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxigyp8kv8jhgfvrlptuchta.woff2",
+          "file": "assets/a69eefbe4921dc475e36.woff2",
+          "bytes": 7484,
+          "sha256": "a9220f99b916978e5d7934b73be5ab91444871ba52a89032e4dd90e42b0a96e1"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrlfj_z1jlfc-k.woff2",
+          "file": "assets/c27947dff4066e838fc9.woff2",
+          "bytes": 5508,
+          "sha256": "385e10dd29173c677ef4c50e8348f823878a71a63af5b3f629431c5f2a9c7bac"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrlfj_z1xlfq.woff2",
+          "file": "assets/c1ec7ed204f8dab39bfb.woff2",
+          "bytes": 7932,
+          "sha256": "6f0c572590421075878908e0b380c5a6d404f72aa7d6d125385943be658f8399"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrldz8z1jlfc-k.woff2",
+          "file": "assets/86b02c51c05604f7f754.woff2",
+          "bytes": 5524,
+          "sha256": "33ff412e573782b800c68bb81a6be6f987ad40c36b681aeeaf188e723a9fc46c"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrldz8z1xlfq.woff2",
+          "file": "assets/54f0ff3cd6e24b9f8453.woff2",
+          "bytes": 7840,
+          "sha256": "78bc3aa78faec288bbb3bf26c9a0fa4eb67b1e69da94a17233c5cab60525efdb"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxieyp8kv8jhgfvrjjnecmne.woff2",
+          "file": "assets/81281978f172baf5630c.woff2",
+          "bytes": 5644,
+          "sha256": "0b1fcab42c18b69bcfe9ce4799fcbff5af1621c53ffcfdc4723c6f5ec4ee3ffb"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxieyp8kv8jhgfvrjjfecg.woff2",
+          "file": "assets/c6d4911ba86735c4b88e.woff2",
+          "bytes": 7884,
+          "sha256": "7d93459d86585bfcdbb7e0376056226adb25821ee54b96236fe2123e9560929f"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrlgt9z1jlfc-k.woff2",
+          "file": "assets/b2da668fb19388f1edd0.woff2",
+          "bytes": 5484,
+          "sha256": "af5fda16a19169e029a132374616728e1bf326d90bef5a552395c5053e21cd0f"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrlgt9z1xlfq.woff2",
+          "file": "assets/c253b48ec1fbfae0f981.woff2",
+          "bytes": 7748,
+          "sha256": "cd36de204aca2d5fa263a731f7c20009b5e3d754ba1f1e03c33e93a48f3e7446"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrlej6z1jlfc-k.woff2",
+          "file": "assets/62b7a69d4ec16aea0bd4.woff2",
+          "bytes": 5524,
+          "sha256": "bb1f2d582e7fba586ab70c91ef062d3becaf78b887654953863521b73665d171"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrlej6z1xlfq.woff2",
+          "file": "assets/38755bf0552b45e4684f.woff2",
+          "bytes": 8000,
+          "sha256": "f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrlcz7z1jlfc-k.woff2",
+          "file": "assets/b6cfa12ddeae1a0dc3a2.woff2",
+          "bytes": 5432,
+          "sha256": "ccfd87f69ef00d811da3d06488cec4e79ec99d289cfbcbe4be42031cecae775a"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrlcz7z1xlfq.woff2",
+          "file": "assets/e4ac21e2104e418f09b4.woff2",
+          "bytes": 7816,
+          "sha256": "9338e65fc077355c7a87ae0d64cc101e23b9bf8ad78ae65f0f319c857311b526"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrldd4z1jlfc-k.woff2",
+          "file": "assets/5e5cd1fb08ade6a0385a.woff2",
+          "bytes": 5492,
+          "sha256": "a72eccfa6cfa9c26b4004e98dbf8592ea0fb3704b2fc749e8bd60a996e2e5a7c"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrldd4z1xlfq.woff2",
+          "file": "assets/64369a816f2e1eb47b01.woff2",
+          "bytes": 7824,
+          "sha256": "60bf0aba6526436f3930c58c12047687fbb6bff4dd180cce4613458ed3439ea2"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrlbt5z1jlfc-k.woff2",
+          "file": "assets/f3ab785aa2959bdcd161.woff2",
+          "bytes": 5380,
+          "sha256": "0270140e6150b816366ba81ba043edb066089bea037a34516105d281722e772f"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrlbt5z1xlfq.woff2",
+          "file": "assets/6c98ca85322d24ed14fb.woff2",
+          "bytes": 7632,
+          "sha256": "17ea10196a490a8d3b8da162c7d4af9c301c5229f70af90dad6fa33eb951d83f"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/css/chelseamarket.css?ver=1753275149",
+          "file": "assets/c8fd0dea7bca5cfd0c5d.css",
+          "bytes": 995,
+          "sha256": "a3756fd19ed351bf3edb1538653fea2e4caa537fa8a27067b0a8676d670f3c37"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/chelseamarket-bcawqzshqfr89wnp_iapc8tzkchsjg8ekg.woff2",
+          "file": "assets/b893b225a97b74dccf6a.woff2",
+          "bytes": 5784,
+          "sha256": "731bfc328b74a2e0ff3f3e48eac60e3f1cccb1ae873e2776ea9acaddbc10de2c"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/google-fonts/fonts/chelseamarket-bcawqzshqfr89wnp_iapc8tzkchijg8.woff2",
+          "file": "assets/98932e0d1252b5951f45.woff2",
+          "bytes": 61504,
+          "sha256": "c74227d556a0967c1be9c42926de92bbd82b09f650d583c520c2d9a4b98cf307"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementskit-lite/modules/elementskit-icon-pack/assets/css/ekiticons.css?ver=3.8.0",
+          "file": "assets/8386307da8871288ceda.css",
+          "bytes": 83414,
+          "sha256": "884925b41aed4b4adbf07022026e1affb9ecb0a0130c62eab0f7581b105642e2"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementskit-lite/modules/elementskit-icon-pack/assets/fonts/elementskit.woff?itek3h",
+          "file": "assets/3c21d6057dd86a9be157.woff",
+          "bytes": 464288,
+          "sha256": "54e01b6d472040d4fdb2b20ac9dd5d5355849838fe1c8280e960e0701d7ceb53"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css?ver=5.15.3",
+          "file": "assets/c37d99eb187634cb231c.css",
+          "bytes": 58071,
+          "sha256": "fafc4160788beca657ec3e3041976281fb6d54a0e82bb4d22a433f7c6bb8b1d6"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css?ver=5.15.3",
+          "file": "assets/a5a36920ea9eb94058b1.css",
+          "bytes": 669,
+          "sha256": "37bab6cd583982e8eff58501a99d7c5c4d63664c1ca34f9e3b7cf526c5b73ae2"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/brands.min.css?ver=5.15.3",
+          "file": "assets/8030d1d2e528533e0ada.css",
+          "bytes": 675,
+          "sha256": "9cd63b8cea25045c14623c538d26752518a58c0c682795ce6ad3078976c65a37"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2023/10/cropped-Rosto_512x512-32x32.png",
+          "file": "assets/1375c23a25a5e2ae1c56.png",
+          "bytes": 1871,
+          "sha256": "cb69dad7bc2435ad062b1c8828b82beba23d2ccd4c2f6ff861ae3368ac84fea7"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2023/10/cropped-Rosto_512x512-192x192.png",
+          "file": "assets/161bf9d95d4f497e4275.png",
+          "bytes": 23491,
+          "sha256": "cb9e8dbac14f953e471423b15ccffa766374ca203126b1ee6d382405cd6cf340"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2023/10/cropped-Rosto_512x512-180x180.png",
+          "file": "assets/a13e27a355ec000ec8e4.png",
+          "bytes": 21353,
+          "sha256": "166d6f4480de19e8d068e001b64ef8b71f1fe9eed55f7a735e555410f08ac574"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/elementor/css/post-22594.css?ver=1794732192",
+          "file": "assets/a67d33439f0fc4301bae.css",
+          "bytes": 10339,
+          "sha256": "39dffb8318a5a627daf12839d72a59d66e258ad4d9b00a403a56b5bcab37e066"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/images/loader-ring.gif",
+          "file": "assets/1b377c62f5a6c7b03175.gif",
+          "bytes": 18544,
+          "sha256": "5b8e0f4b69b3079dd162b2d3703a7e493c167e3d2bae8b58647b2439012a180d"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/fonts/icons/icomoon.woff2",
+          "file": "assets/0ade4a0066a6bad12dd9.woff2",
+          "bytes": 71044,
+          "sha256": "16e77b32728b028f122732d05adbb5e231446e4b7da75f398e511824548c328a"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/fonts/icons/icomoon.woff",
+          "file": "assets/0870c3b8d9afa22913e6.woff",
+          "bytes": 205804,
+          "sha256": "72877a76550c7d72454c5f2dc9f0a942e2866d73932c3008a09e8b6ac786a758"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/fonts/icons/icomoon.ttf",
+          "file": "assets/e922a8e260600b8f0bfc.ttf",
+          "bytes": 205728,
+          "sha256": "b1568c7fb73d2d69dc734661c9dbf77f05ec45ab0ba8a9c1d6a6b829367f79f4"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/fonts/theme-icons/theme-icons.woff2",
+          "file": "assets/f4ed0dc4e1bd4f79e335.woff2",
+          "bytes": 131892,
+          "sha256": "37f5aa444391da5f860deb4964d1055bef9c7a7091d692a8122b4cfaf35f5a07"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/themes/caridad/vamtam/assets/fonts/theme-icons/theme-icons.woff",
+          "file": "assets/d2c24b0a9505558fcf14.woff",
+          "bytes": 347800,
+          "sha256": "b22a1ce12845f2c9ae2057f07b4c19a7aef89d5c4f45fead9251eccdd45a0631"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2020/04/Logo_350x100.png",
+          "file": "assets/cb7a151c48e4d2ecb041.png",
+          "bytes": 11882,
+          "sha256": "8777dd6a4e9bdfb95e0ea3106043cddab4dc2b7384b0278c395b42c436780820"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2023/10/cropped-Rosto_512x512-300x300.png",
+          "file": "assets/f6aeecb5dd51823e9303.png",
+          "bytes": 45201,
+          "sha256": "e0a606b071e7e27931209a078465bc2a0ccbc9f1c0d1eafcba968c136bc560fd"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2024/02/Foto-Home_V3.jpg",
+          "file": "assets/5d7c71f0d18d2ffd8dbe.jpg",
+          "bytes": 205258,
+          "sha256": "ba72221f45f8235b996cefed2dbf0899ea4383e81ad994fa4c3b1505f2fe5d56"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2023/10/Detalhe.png",
+          "file": "assets/64d09deffa32b2251496.png",
+          "bytes": 2053,
+          "sha256": "54b5d0af0b816c6902d7c09cb1f8a03b2c3ff7e6c2f4e6e41bdaf1e67cd6827e"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2023/10/laco.png",
+          "file": "assets/074c53bdc7cb1d090aa7.png",
+          "bytes": 4438,
+          "sha256": "9e5b112837425a58a3efc351c26e7389a8b043e3f52bbfbba2891b57d62b5193"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2024/12/Capa.png",
+          "file": "assets/57a468db6e2962ae5b55.png",
+          "bytes": 708687,
+          "sha256": "e197ff8f404e097cda390b27fcb8ca2c5206973dd06a0cefccf5e7172dafb45a"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2024/12/capa.jpg",
+          "file": "assets/0c47bb9fdb5f2bc2b8a2.jpg",
+          "bytes": 133758,
+          "sha256": "f33e8c1e8660f7e615e7ef91152648dfc3c6fc62b0667240a96209684d611554"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2024/11/Combate-cancer.jpg",
+          "file": "assets/cb6881c920cfdf397197.jpg",
+          "bytes": 108147,
+          "sha256": "130b28f88aecb2a527efdaf92a668f17c818f062027fbc114db7387570f59627"
+        },
+        {
+          "source": "https://fundacao.ricardomoysesjr.org.br/wp-content/uploads/2024/10/Capa-Home.jpg",
+          "file": "assets/6902655373d48a18e76d.jpg",
+          "bytes": 139174,
+          "sha256": "08432fd9526f6f0b55286eb7064c136059f52434d49d0fac73f986449940b3aa"
+        }
+      ],
+      "missingAssets": [],
+      "presentationSha256": "1f3a10e384da5455ee6fde0df7e221dab06a551a64e1c6d60a3015bcfde11555",
+      "archiveSha256": "51a08ee0c6c964868e2ec282aacd779720c559704e30f86bcffed8a387181864"
+    },
+    {
+      "id": "fundacao-rmj-depois-2026-11-15",
+      "projectId": "fundacao-rmj",
+      "stage": "depois",
+      "source": "Proposta desenvolvida pela Pense Diferente",
+      "capturedAt": "2026-11-15",
+      "path": "/versoes/fundacao-rmj/2026-11-15/depois/",
+      "scope": "Página inicial",
+      "resources": [
+        {
+          "source": "/_next/static/css/fac148b7d901bdc7.css",
+          "file": "assets/09ffd6dde99e86a7c848.css",
+          "bytes": 104852,
+          "sha256": "18dcf18435b828674ba885a69c153cfe8d116fb492b052576d0b2a395351b40b"
+        },
+        {
+          "source": "/fonts/inter.woff2",
+          "file": "assets/89e2df83de2010741624.woff2",
+          "bytes": 48256,
+          "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+        },
+        {
+          "source": "/logofrmjr.png",
+          "file": "assets/145c650e14f57303afde.png",
+          "bytes": 39916,
+          "sha256": "46839315a48e7f7d5363a18c5746430ddb14a72c35c68d0bcb8d92e66b40502a"
+        },
+        {
+          "source": "/logo-oficial.png",
+          "file": "assets/73692de1561245950a81.png",
+          "bytes": 11882,
+          "sha256": "8777dd6a4e9bdfb95e0ea3106043cddab4dc2b7384b0278c395b42c436780820"
+        },
+        {
+          "source": "/hero-original.jpg",
+          "file": "assets/dbae3012144a492e3acd.jpg",
+          "bytes": 205258,
+          "sha256": "ba72221f45f8235b996cefed2dbf0899ea4383e81ad994fa4c3b1505f2fe5d56"
+        },
+        {
+          "source": "/fundacao-fachada-a.jpg",
+          "file": "assets/e6899a286aa168e9aa75.jpg",
+          "bytes": 222728,
+          "sha256": "9f46a8b669772b64540e8d213df2f88b8254ac93960b05b7625141b979202542"
+        },
+        {
+          "source": "/programa-atendimento.jpg",
+          "file": "assets/2c143efe00dc8f9ad7b7.jpg",
+          "bytes": 26334,
+          "sha256": "c47e6e62eb846c0d06aea7a739f9ac822571bcce3805b4d76fc93d1bf8f956f6"
+        },
+        {
+          "source": "/noticia-natal.png",
+          "file": "assets/7074a88bbe2f3b2b4606.png",
+          "bytes": 708687,
+          "sha256": "e197ff8f404e097cda390b27fcb8ca2c5206973dd06a0cefccf5e7172dafb45a"
+        },
+        {
+          "source": "/aniversario-vivencia.jpg",
+          "file": "assets/878c432e04547bab2c32.jpg",
+          "bytes": 281384,
+          "sha256": "c9d5f24c895f0ce27391faaba75f43792bd515e4bf4f0a55e3bec2cc668d7334"
+        },
+        {
+          "source": "/noticia-criancas.jpg",
+          "file": "assets/a48dfb4abb865fee8258.jpg",
+          "bytes": 139174,
+          "sha256": "08432fd9526f6f0b55286eb7064c136059f52434d49d0fac73f986449940b3aa"
+        }
+      ],
+      "missingAssets": [],
+      "sourceRevision": "daf87c7e92d6c3b354da44df6e9d02991a74d46e",
+      "presentationSha256": "6f79c3c2b639dacaae2e3df159a70f92bc431c86fdebc3eecda80edb6aabf0d4",
+      "archiveSha256": "8e20eb4f9755b7452b6d96fe0aa4cb9c6b3120945abda6a10cc3a62c5f14b4af"
+    },
+    {
+      "id": "centro-educacional-rmj-antes-2026-11-15",
+      "projectId": "centro-educacional-rmj",
+      "stage": "antes",
+      "source": "https://novo.centroeducacionalrmjr.com.br/",
+      "capturedAt": "2026-11-15",
+      "path": "/versoes/centro-educacional-rmj/2026-11-15/antes/",
+      "scope": "Página inicial",
+      "resources": [
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.1.7",
+          "file": "assets/3c84978e20d0cd2e11a6.css",
+          "bytes": 3077,
+          "sha256": "765b4163a5a1a4a94f21c27912c10df2f9976a6707c80621fb2112d15b1d47ac"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/themes/flatsome/assets/css/flatsome.css?ver=3.19.12",
+          "file": "assets/ea1d5aaba9e0525a84df.css",
+          "bytes": 152153,
+          "sha256": "e0cbc1f1348f8837d641aaa34e4337bcab3682b7d00b02b2e1f73c66e6e1ce86"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/themes/flatsome/assets/img/shadow@2x.png",
+          "file": "assets/4928232c4fbfce14747f.png",
+          "bytes": 3790,
+          "sha256": "d709b32c752a60ec4eff7bc66b510a93983eb4611f8ae82de98658bcbd31057a"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/themes/flatsome/assets/img/underline.png",
+          "file": "assets/1c2e99f974c596e3967f.png",
+          "bytes": 1020,
+          "sha256": "d772eda3430d031bfea1576d68fceb9813226ddd63857cceeba00205014a8538"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/themes/flatsome-child/style.css?ver=3.0",
+          "file": "assets/c67cc41b57637e8ce30b.css",
+          "bytes": 303,
+          "sha256": "61971a06f7ba6959fa232b1137d1de182bf156368ca45164f90dfb1a48941ab3"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/06/cropped-Logo_CERMJR.fw_-1-32x32.png",
+          "file": "assets/39a6e79d1d38285f5929.png",
+          "bytes": 3089,
+          "sha256": "3f44b8073f254533e9648a9fc99ee1dd45142df9a39e80f110c95ea069bf58b7"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/06/cropped-Logo_CERMJR.fw_-1-192x192.png",
+          "file": "assets/fbf5f10eb15ad740eca3.png",
+          "bytes": 38405,
+          "sha256": "8d862eb4f3808d26bc0379428f9b45ec1f7c52fc0429d4d2f3275584276cb75c"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/06/cropped-Logo_CERMJR.fw_-1-180x180.png",
+          "file": "assets/9dbde6d35a859bf614bf.png",
+          "bytes": 35295,
+          "sha256": "5f4dca81ce269a146acf0732d31e4425af07b9c6b3bd8cc0acc6712e966f6b5c"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/themes/flatsome/assets/css/icons/fl-icons.eot?v=3.19.12",
+          "file": "assets/cedcc1a027b6c151afec.eot",
+          "bytes": 13526,
+          "sha256": "b902dfcaf84c9d64008ba5828bbc2ed0f3fd09cca3da042a5f4a021291048280"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/themes/flatsome/assets/css/icons/fl-icons.eot",
+          "file": "assets/6cd6b84edc2b67591446.eot",
+          "bytes": 13526,
+          "sha256": "b902dfcaf84c9d64008ba5828bbc2ed0f3fd09cca3da042a5f4a021291048280"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/themes/flatsome/assets/css/icons/fl-icons.woff2?v=3.19.12",
+          "file": "assets/a99259a62b4bcfca14b7.woff2",
+          "bytes": 7560,
+          "sha256": "3c5b7d55b56f4bdee9e362078497694a9605b716868eb907b7e9c39bc5b5b9cc"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/themes/flatsome/assets/css/icons/fl-icons.ttf?v=3.19.12",
+          "file": "assets/39c49b91ffe89664fff6.ttf",
+          "bytes": 13356,
+          "sha256": "98e09c9953f900bf1c51793cc117961c90f39c3ed8ec95e535d6eee851743330"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/themes/flatsome/assets/css/icons/fl-icons.woff?v=3.19.12",
+          "file": "assets/82cae7f8d4bc2c0208ee.woff",
+          "bytes": 13432,
+          "sha256": "04f63919c46678aa48a4086c865a369aa1e75b1229752e3a6b6555f4e8eb88e9"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/themes/flatsome/assets/css/icons/fl-icons.svg?v=3.19.12",
+          "file": "assets/f8374bbc91196e552209.svg",
+          "bytes": 39084,
+          "sha256": "b9c84470cbfef5b92af9ce427bcc450d8b77c1df7a3cac8df213a307df987b20"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/fonts/montserrat/JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2",
+          "file": "assets/b3a409080173972e9ee7.woff2",
+          "bytes": 26368,
+          "sha256": "0f7f5f2fbb4eae126790fe6f01659ab3ee0806e8038a941908e893020569f51a"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/fonts/montserrat/JTUSjIg1_i6t8kCHKm459W1hyzbi.woff2",
+          "file": "assets/5453c7c9555ec13fecb4.woff2",
+          "bytes": 23828,
+          "sha256": "a187b077090fe8ae3fd2d7496aabbeae604819c718a282e0afc92df72b450766"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/fonts/montserrat/JTUSjIg1_i6t8kCHKm459WZhyzbi.woff2",
+          "file": "assets/ac1ff3fcb778ed2d0e7e.woff2",
+          "bytes": 12928,
+          "sha256": "26b2403f995ed65fb49037a6498c074d3ec3c36031a69fc368c4c2180e2c01fa"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/fonts/montserrat/JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2",
+          "file": "assets/f94c0bd3eb809ede5fc2.woff2",
+          "bytes": 70688,
+          "sha256": "54d9a78b7ff60b689ad9f3017ffac8547b5d871afec733f6c1c3ae36577ee504"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/fonts/montserrat/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2",
+          "file": "assets/25676533319162c56396.woff2",
+          "bytes": 37956,
+          "sha256": "06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/06/Logo_CERMJR.fw_-1.png",
+          "file": "assets/772dabdab6c0aecce700.png",
+          "bytes": 40905,
+          "sha256": "d1e5f790386d780243686aba4e8a0b9a5c722fb12c8126680c7c7ec8fd8d24e2"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/07/graduacao-300x300.png",
+          "file": "assets/821123ed216743c3f4ab.png",
+          "bytes": 11168,
+          "sha256": "d18ec66ed4ac934b27fbeeeb674a9da147c99ce4805b1f01dad8aaf7f4758b4a"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/07/professor-1-300x300.png",
+          "file": "assets/6e9f892f1d147e34d034.png",
+          "bytes": 10796,
+          "sha256": "08a3ffac816f5bda3b6830a620b83a48149d61f0b64012dfb1d3d5a979411ac6"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2023/08/WhatsApp-Image-2023-08-22-at-14.05.14.jpeg",
+          "file": "assets/60dcc93d1e131e6a8ecb.jpeg",
+          "bytes": 221876,
+          "sha256": "3ba5f87ac26f60def5295ede06c2b263f8f82c92f62edfd7b0aafa7623f07704"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2023/08/IMG-20230721-WA0025.jpg",
+          "file": "assets/c86a6e2d04cc284373d0.jpg",
+          "bytes": 136038,
+          "sha256": "2d3babb229f4a07e9d936cf7c6c8c23fc7f91c2f1fdc44abad771b1082996011"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/07/banner04.jpg",
+          "file": "assets/37da8e74b5e221e67999.jpg",
+          "bytes": 176935,
+          "sha256": "ce7295d095b1d61c66e8f3359a6e339da8b522a20cf875c119c68b392c84a765"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2024/01/banner-site-CERMJR-jan-24.png",
+          "file": "assets/1490da49807aa0a4c4c0.png",
+          "bytes": 1047545,
+          "sha256": "af1db3808fc465375e4eebe1742b7e0572c06991ca8bb2cc918e987e14cd7479"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/07/WhatsApp-Image-2022-07-18-at-20.14.39.jpeg",
+          "file": "assets/17de0a556857de5bf2e0.jpeg",
+          "bytes": 59606,
+          "sha256": "aae57ba03b89817509613bb5c105e69029199404baeea1c092b6b0fd9001affd"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2023/08/Bilingue-02-250p.png",
+          "file": "assets/7a7c83b0e0f533fa29d4.png",
+          "bytes": 93787,
+          "sha256": "da6596b955067c5b1d15592b01ee5ad3f24f14c1a1304c1762ada2dc1b5cd88d"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/07/png-transparent-cartoon-school-season-welcomes-new-students-campus-publicity-banner-cartoon-school-opens-school-season.png",
+          "file": "assets/654960b6c48b3ee01776.png",
+          "bytes": 103440,
+          "sha256": "eba07d12b44cfa85c5d66d5bb2bd29cc136ff511950d565ac3b1d0b20d37758d"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2023/08/Bilingue-01.png",
+          "file": "assets/60d03aa23b0ac225b9d9.png",
+          "bytes": 140152,
+          "sha256": "fe9127e31fe8c33c1a79a28b6b0c7b391b9b925da1b06b219a9418d8e855fc5a"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2023/08/Robotica-02.png",
+          "file": "assets/2e79199b1843a80e725a.png",
+          "bytes": 137729,
+          "sha256": "c524ab85ae8f11c83ed46506b98f4aca5c1223b67e1f10884281e3c8458bb055"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/07/informatica_pagina-min.jpg",
+          "file": "assets/d4b82a37e7ef9ac7e4be.jpg",
+          "bytes": 112451,
+          "sha256": "650493735e10cf9dd4acf94fcd7d96ab5a6f81ae94514152c9c38ed1cb001104"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/07/contacao_pagina-min.jpg",
+          "file": "assets/d30e1551d3ff83311580.jpg",
+          "bytes": 165488,
+          "sha256": "9d5d87a307f488745fdf5a29679a34dad6750e4f904bd0a3cdd76f8bdc53bd83"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/07/recreacao_pagina-min.jpg",
+          "file": "assets/e3e8b796f982afd53475.jpg",
+          "bytes": 161909,
+          "sha256": "04d969463fb6fec8ac399bba7a5e8645d85efa2608d3bf4766e7729ad04b8257"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/07/MG_3289.jpg",
+          "file": "assets/9a623b8bd589188af33c.jpg",
+          "bytes": 1045022,
+          "sha256": "f54c90955e2d091c370c639c297d7883d3d2d36da3cd10de7813554d96c3e41c"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2023/08/Bale-02.png",
+          "file": "assets/68ee08d46ecc18df3a02.png",
+          "bytes": 156937,
+          "sha256": "ba3951fff453c8e0fc0f318c7355328605b7ac34d48973610a6ad55682e43926"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2023/08/Capoeira-01.png",
+          "file": "assets/1da8acbaa98c20691b99.png",
+          "bytes": 129059,
+          "sha256": "a138138248624458ac9bf012667ecfb079b3a7aaa6dbd20ece38cf9c5f2512b6"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2023/08/Judo.png",
+          "file": "assets/92d82590094a8d87ce74.png",
+          "bytes": 138550,
+          "sha256": "1648fa7c0d72cc082f0a22b01b89f0384d2a1707aa8092d1e93d6f9901e75f78"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/02/VIOLETA-300x200.jpg",
+          "file": "assets/71dfa48164122b9924ca.jpg",
+          "bytes": 22080,
+          "sha256": "66fb421ce14f7690abc7b5fcc9e852518a18249f1ab3c5db710e1dfa5d6cc8b3"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/02/VERDE-300x200.jpg",
+          "file": "assets/b162e6ae54a5307d5208.jpg",
+          "bytes": 22498,
+          "sha256": "64fd662c2e7f9706148239ccc6da2bb4e12b3048abdefd304dfac545a1427b58"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2020/07/AZUL-300x200.jpg",
+          "file": "assets/f0db24396766f038e49e.jpg",
+          "bytes": 22646,
+          "sha256": "23d1cd1b822e015b32cf35fc31dac4ac81bd19cb18cdb085ee719d5df3b88139"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/02/LARANJA-300x200.jpg",
+          "file": "assets/17a0ec893937d0b58998.jpg",
+          "bytes": 23118,
+          "sha256": "49de7063b26b19b95680c2b8df1950eccaa1a1589e029750ddce58568b308e4b"
+        },
+        {
+          "source": "https://novo.centroeducacionalrmjr.com.br/wp-content/uploads/2022/06/Logo_FA-300x277.png",
+          "file": "assets/be717d78412b60fcfc22.png",
+          "bytes": 19650,
+          "sha256": "1329485b9fe3d8a52a15610af4b583662980e12ae559168136b760f442831375"
+        }
+      ],
+      "missingAssets": [],
+      "presentationSha256": "8f3f45fb6bb5927cc7c58bdbed48068ec9900a1fe9cc92229d722d7e8a71b69e",
+      "archiveSha256": "dbee0f4a19c65f1528722515c861212198dfd51511cfe51e3f2b3326dc080e99"
+    },
+    {
+      "id": "centro-educacional-rmj-depois-2026-11-15",
+      "projectId": "centro-educacional-rmj",
+      "stage": "depois",
+      "source": "Proposta desenvolvida pela Pense Diferente",
+      "capturedAt": "2026-11-15",
+      "path": "/versoes/centro-educacional-rmj/2026-11-15/depois/",
+      "scope": "Página inicial",
+      "resources": [
+        {
+          "source": "/_next/static/chunks/1ik843rwu5brn.css",
+          "file": "assets/699a946d0fd07cf53322.css",
+          "bytes": 9712,
+          "sha256": "6ff37e2fd149ea484ede2bce38fd2ef3958c262c341d0406850e8d4da451cf05"
+        },
+        {
+          "source": "/fonts/baloo-2-latin.woff2",
+          "file": "assets/eb865bbc58d525649a08.woff2",
+          "bytes": 33188,
+          "sha256": "26fb4610d4bc976d2584ca15e66c11465dbc1f267a10dca668fcb3080dfe59c1"
+        },
+        {
+          "source": "/fonts/inter-latin.woff2",
+          "file": "assets/9afa48997a5f301c5ef6.woff2",
+          "bytes": 48256,
+          "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+        },
+        {
+          "source": "/_next/static/chunks/2l83m9mai1zlf.css",
+          "file": "assets/ea336a1d9662f0cd8ad5.css",
+          "bytes": 32325,
+          "sha256": "bc99f927853e220ce739bd659ddc734238af95da3d3886b66f930ce73dfd86d7"
+        },
+        {
+          "source": "/assets/media/772dabda-Logo_CERMJR.fw_-1.png",
+          "file": "assets/e56b581513ca611cc5e7.png",
+          "bytes": 40905,
+          "sha256": "d1e5f790386d780243686aba4e8a0b9a5c722fb12c8126680c7c7ec8fd8d24e2"
+        },
+        {
+          "source": "/assets/media/17de0a55-WhatsApp-Image-2022-07-18-at-20.14.39.jpeg",
+          "file": "assets/fb8d23bb125d3096bf75.jpeg",
+          "bytes": 59606,
+          "sha256": "aae57ba03b89817509613bb5c105e69029199404baeea1c092b6b0fd9001affd"
+        },
+        {
+          "source": "/assets/media/8a23334f-IMG_5463-1024x683-min.jpg",
+          "file": "assets/7fbdc96d430b2812cb02.jpg",
+          "bytes": 97773,
+          "sha256": "42ec6966a14b071101ff24071156cab363a32b7597b7334a0b1dc13e2ef2cfa5"
+        },
+        {
+          "source": "/assets/media/b75d3443-banner-site-CERMJR-jan-24-1024x653.png",
+          "file": "assets/0c7c2fb1de49f928580d.png",
+          "bytes": 672601,
+          "sha256": "3e5738b30bfc17c1207239b660d5a8c80265ca28654716a415c34abf3a44728b"
+        },
+        {
+          "source": "/assets/media/2ff4c090-IMG-20230525-WA0083-768x576.jpg",
+          "file": "assets/e0b57e27f688fd0c78fa.jpg",
+          "bytes": 50662,
+          "sha256": "e4a8ae335ea55b1c4864691545cfd8fee85c45f07e44c2d7be1ea0581ac8ec72"
+        },
+        {
+          "source": "/assets/media/3c83ec7f-IMG-20230721-WA0033-768x576.jpg",
+          "file": "assets/0a614c195b8e6f468bdb.jpg",
+          "bytes": 97835,
+          "sha256": "e2b7a01cc2f2d78ed6fa2088399934e3e2ab5a969e1f1792c22b6c47974e38d9"
+        },
+        {
+          "source": "/assets/media/d59ccd94-IMG-20230525-WA0069-768x576.jpg",
+          "file": "assets/8fb232251900661db337.jpg",
+          "bytes": 63629,
+          "sha256": "bbf9660a86d8e7e405564c07d37cbbf23eb15b3e5547aa76ec818d1ab54b0ac2"
+        },
+        {
+          "source": "/assets/media/99c72cc3-IMG-20230721-WA0029-768x576.jpg",
+          "file": "assets/83b0e75762d29b8f0ba5.jpg",
+          "bytes": 50221,
+          "sha256": "b071e9d8e51a7980d542bad66412893a55c6c3dcade012825c1f0bf0d9f820f1"
+        },
+        {
+          "source": "/assets/media/bc13c389-IMG-20230525-WA0054-768x576.jpg",
+          "file": "assets/f2c4ebd1a4fb130667b5.jpg",
+          "bytes": 45323,
+          "sha256": "592d85e7ddba9a2cac764010a5379300185d1732568b9afe23ebf5f1ce630292"
+        },
+        {
+          "source": "/assets/media/ce0256a0-IMG-20230721-WA0025-768x576.jpg",
+          "file": "assets/175812458c88d395f88c.jpg",
+          "bytes": 53577,
+          "sha256": "1c1ac938c3259da3c0fb46751a974243e30c07ea802d721aac045b91545a9b57"
+        }
+      ],
+      "missingAssets": [],
+      "sourceRevision": "6770c537b40bd8df6d8b047b24dea68fa6d6a07f",
+      "presentationSha256": "7f31d5e82e490641c5000c3d3f7e6b845c79af5dbb487f11293b72b11472becf",
+      "archiveSha256": "e9efdc8a63255640aebfbafffce72720f56dcb15759b0cd652b71197ebf8c0b3"
+    }
+  ]
+}

@@ -42,3 +42,37 @@ O escopo inicial cita cinco candidatas, mas o código vigente tem `GENERATOR_SCH
 ### Capturas
 
 As quatro imagens foram fornecidas pelo proprietário e convertidas em WebP. Os recortes removem fundo irrelevante, entrada de mensagens e convite do grupo WhatsApp. Não há alteração generativa, distorção nem reconstituição de texto. Links visíveis de produtos fazem parte da evidência, não são hiperlinks da página. Identidades exibidas são dos próprios projetos; não há participantes identificados, IDs de chat, tokens ou credenciais. As imagens mantêm proporções e podem ser ampliadas em `dialog` por teclado ou toque.
+
+## Inclusão da Fundação e do Centro Educacional — 2026-11-14
+
+Em 14/11/2026, foram acrescentados dois cases ao catálogo: **Fundação Ricardo Moysés Jr.** (`fundacao-rmj`) e **Centro Educacional Ricardo Moysés Jr.** (`centro-educacional-rmj`). O catálogo passa a ter **16 registros, 15 projetos visíveis e 15 páginas de cases**, totalizando **30 páginas indexáveis**. São dez projetos web cadastrados, contando os oito anteriores e as duas propostas; a Rota do Faturamento permanece oculta. Esta inclusão foi preparada localmente, sem deploy.
+
+Os dois cases organizam a apresentação em **site antigo → nova proposta → CMS previsto**. Os links oficiais identificam a referência anterior; não são links para a nova proposta. A comparação descreve a reorganização do conteúdo e a direção visual, sem apresentar a nova versão como publicada ou o CMS como disponível em produção.
+
+| Case | Evidências locais consultadas | Referência pública anterior | Estágio e limites |
+| --- | --- | --- | --- |
+| Fundação Ricardo Moysés Jr. | `/home/ferraz/Repositories/forgejo/fundacao-rmj/README.md`; `src/data/content.ts`; `src/components/admin-shell.tsx`; `src/components/admin-dashboard.tsx`; `src/lib/types.ts`; `docs/asset-sources.json` | [fundacao.ricardomoysesjr.org.br](https://fundacao.ricardomoysesjr.org.br/) | Portal e painel editorial demonstrativo em Next.js, React e TypeScript, exportados como arquivos estáticos. A demonstração contém notícias, destaques, página inicial, mídias, programas, eventos, transparência, mensagens, perfis e histórico. Edições ficam no `localStorage`; não há backend, banco de dados ou autenticação real. O agendamento não publica automaticamente e os formulários não enviam mensagens. A implementação do CMS para produção permanece futura. O endereço de rede interna documentado no repositório não é oferecido como acesso público. |
+| Centro Educacional Ricardo Moysés Jr. | `/home/ferraz/Repositories/forgejo/NEW_CERMJR/.docs/design-systems.md`; `.docs/site-estatico.md`; `src/components/sections/hero.jsx`; componentes de notícias, galeria, tour e contato; `public/assets/media-sources.json`. O repositório `/home/ferraz/Repositories/forgejo/CERMJR` registra a versão visual anterior. | [novo.centroeducacionalrmjr.com.br](https://novo.centroeducacionalrmjr.com.br/) | Nova proposta de frontend com composição editorial, creme, amarelo e fotografias reais, preservando marca, conteúdo, rotas e serviços próprios. Apesar do subdomínio `novo`, a referência pública é o site anterior à proposta local. O CMS é uma etapa futura; não existe painel implementado nessa aplicação. O formulário prepara uma mensagem no aplicativo de e-mail, sem backend, confirmação de recebimento ou agendamento automático. A navegação pública aos portais acadêmicos não comprova integração ou autenticação nesses serviços. |
+
+As duas referências públicas foram consultadas em 14/11/2026. O documento `site-estatico.md` da escola registra a origem do conteúdo em 22/09/2026 e a versão estática anterior; a implementação corrente consultada usa Next.js. As datas históricas do conteúdo não foram tratadas como atualização editorial atual nem como disponibilidade vigente de matrículas.
+
+### Fotografias institucionais
+
+As capas adicionadas são fotografias existentes nos repositórios de origem, convertidas em WebP: `fundacao-rmj/public/hero-original.jpg`, com saída de **900 × 705 px**, e `NEW_CERMJR/public/assets/media/17de0a55-WhatsApp-Image-2022-07-18-at-20.14.39.jpeg`, com saída de **640 × 461 px**. As referências originais estão em `docs/asset-sources.json` da Fundação e `public/assets/media-sources.json` da escola. **Não são screenshots dos sites antigos ou das novas propostas.** A apresentação não atribui às fotografias evidência de uma interface publicada. Nenhuma imagem de painel administrativo com dados pessoais foi copiada.
+
+## Preservação das versões antes e depois — 2026-11-15
+
+Foram salvas as páginas iniciais dos sites oficiais em uso em 15/11/2026 e das duas propostas locais. O escopo é a página inicial com seus recursos de apresentação, não um espelhamento de todas as páginas, serviços ou áreas administrativas. As cópias de apresentação ficam disponíveis pelos links Antes e Depois dos cases e das fichas da home.
+
+| Instituição | Antes | Depois | Recursos locais |
+| --- | --- | --- | --- |
+| Fundação | `/versoes/fundacao-rmj/2026-11-15/antes/`, obtida de `https://fundacao.ricardomoysesjr.org.br/` | `/versoes/fundacao-rmj/2026-11-15/depois/`, obtida da exportação de `fundacao-rmj`, revisão `daf87c7e92d6c3b354da44df6e9d02991a74d46e` | 144 no antes; 10 no depois |
+| Centro Educacional | `/versoes/centro-educacional-rmj/2026-11-15/antes/`, obtida de `https://novo.centroeducacionalrmjr.com.br/` | `/versoes/centro-educacional-rmj/2026-11-15/depois/`, obtida do HTML pré-renderizado e recursos de `NEW_CERMJR`, revisão `6770c537b40bd8df6d8b047b24dea68fa6d6a07f` | 43 no antes; 14 no depois |
+
+O [manifesto público](../public/versoes/manifest.json) registra as origens, a data, o escopo, as revisões das propostas, o inventário e hashes SHA-256. Não houve falha na obtenção dos 211 recursos. Os quatro ZIPs em `revisao/antes-depois/2026-11-15/` preservam o HTML e os recursos originais, com manifesto próprio; não são copiados para `dist/`.
+
+As apresentações derivadas mantêm o conteúdo e os estilos, com os recursos visuais resolvidos localmente. Scripts, incorporações externas, rastreadores, envio de formulários e navegação do site de origem estão desativados. Uma faixa identifica a versão, a data, o escopo e os links para o case e a outra versão. Isso permite consultar o registro sem depender de alterações futuras nos domínios oficiais. A versão Depois continua identificada como proposta; o CMS não passou a ser operacional.
+
+O arquivador está em [scripts/archive-institution-sites.py](../scripts/archive-institution-sites.py), com dependências `requests` e `beautifulsoup4`. Uma versão registrada não é sobrescrita; futuras preservações devem usar outra data. `--resume-incomplete` recupera somente capturas interrompidas ainda não registradas. A exportação valida o manifesto, gera rotas explícitas e aplica CSP sem scripts, formulários, conexões ou frames às cópias. As versões recebem `noindex,nofollow` e permanecem fora do sitemap e do cadastro de métricas.
+
+A build passou, assim como **3.273 verificações estáticas**, incluindo quatro versões, recursos locais, links, CSP e roteamento. A integridade dos ZIPs e dos hashes foi conferida. A revisão visual em navegador ficou indisponível nesta sessão. Não houve publicação remota.

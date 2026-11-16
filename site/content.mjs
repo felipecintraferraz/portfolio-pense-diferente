@@ -19,7 +19,7 @@ export const services = [
       ['O que orienta o escopo','Serviços, público, regiões atendidas, identidade visual e materiais disponíveis orientam a estrutura. Domínio, hospedagem e site anterior também entram no planejamento. Quantidade e profundidade das páginas, revisão dos textos, recursos e integrações influenciam custos e prazo.']
     ],
     faq:[['O site garante aparecer na primeira página do Google?','Não há garantia de posição. Estrutura técnica, conteúdo útil e acompanhamento ajudam a tornar o site compreensível e rastreável. A visibilidade também depende da busca, dos concorrentes e do histórico do domínio.'],['Preciso ter todos os textos prontos?','Você pode começar com uma lista dos serviços e materiais existentes. Definimos na proposta o que será fornecido, organizado ou produzido e quem aprova cada informação.'],['Uma página única é suficiente?','Pode ser, quando a oferta é simples. Negócios com serviços que atendem necessidades diferentes podem precisar de páginas próprias. A decisão parte do conteúdo e do objetivo.']],
-    projects:['linave','autokar'], related:['landing-pages','automacoes'], article:'site-institucional-ou-landing-page',
+    projects:['linave','autokar','fundacao-rmj','centro-educacional-rmj'], related:['landing-pages','automacoes'], article:'site-institucional-ou-landing-page',
     cta:'Conte o que sua empresa faz e quais informações seu cliente precisa encontrar.', priority:'P1', overlap:'Abrange intenção local e nacional na mesma página; landing pages cobre uma oferta específica.'
   },
   {
@@ -105,6 +105,20 @@ export const services = [
 ];
 
 export const caseNotes = {
+  'fundacao-rmj':{
+    slug:'fundacao-ricardo-moyses-jr', modified:'2026-11-15',
+    services:['criacao-de-sites','sistemas-sob-medida'], stage:'Nova proposta · CMS a implementar',
+    decisions:['Preservar a história, os programas e os caminhos de participação do site anterior.','Organizar a nova experiência entre conhecer a causa, buscar informações e ajudar.','Planejar a autonomia editorial da equipe a partir de um painel demonstrativo.'],
+    tech:['Next.js','React','TypeScript','Exportação estática'],
+    limit:'A nova proposta possui frontend e painel editorial demonstrativo. O CMS operacional será implementado: a demonstração usa armazenamento local no navegador, sem backend, banco de dados ou autenticação real. As versões Antes e Depois preservam apenas as páginas iniciais, com navegação e formulários desativados para apresentação. O link para o site oficial abre a versão anterior; a nova proposta ainda não substituiu esse portal.',
+  },
+  'centro-educacional-rmj':{
+    slug:'centro-educacional-ricardo-moyses-jr', modified:'2026-11-15',
+    services:['criacao-de-sites','sistemas-sob-medida'], stage:'Nova proposta · CMS planejado',
+    decisions:['Preservar a marca, as fotografias, o conteúdo e os acessos acadêmicos da escola.','Organizar informações pedagógicas e o caminho para solicitar uma visita.','Prever a gestão de conteúdo por CMS como uma etapa futura do projeto.'],
+    tech:['Next.js','React','Galeria de fotos','Acessos externos ao SisAlu'],
+    limit:'O case apresenta o novo frontend e o planejamento do CMS. A escola ainda não possui painel editorial nesta proposta; o escopo da gestão será detalhado com a instituição. As versões Antes e Depois preservam apenas as páginas iniciais, com navegação e formulários desativados para apresentação. Os portais acadêmicos são serviços externos. O endereço oficial com “novo” corresponde à versão anterior; a nova proposta ainda não a substituiu.',
+  },
   linave:{slug:'linave-vieira',services:['criacao-de-sites'],stage:'Projeto web apresentado no portfólio',decisions:['Organização das áreas de atuação para consulta por famílias.','Retrato profissional usado como referência visual da apresentação.','Contato e atendimento com espaço próprio na experiência móvel.'],limit:'O case apresenta a estrutura e a comunicação do site. Não há métricas comprovadas de agendamentos ou aquisição de pacientes.',tech:[]},
   autokar:{slug:'autokar',services:['criacao-de-sites'],stage:'Projeto web apresentado no portfólio',decisions:['Serviços automotivos organizados para quem procura uma oficina.','Explicação das etapas de diagnóstico antes do contato.','Fachada real como referência para o contexto local de Juiz de Fora.'],limit:'O objetivo é facilitar a compreensão dos serviços. Não foram fornecidos dados que comprovem aumento de contatos ou vendas.',tech:[]},
   nagomi:{slug:'nagomi',services:['sistemas-sob-medida','criacao-de-sites'],stage:'Projeto web apresentado no portfólio',decisions:['Sequência de escolha do produto, criação da arte e acompanhamento.','Vitrine que relaciona produto e possibilidades de personalização.','Organização da jornada para tornar as etapas reconhecíveis ao comprador.'],limit:'A descrição corresponde à experiência registrada no portfólio. Este case não atesta a disponibilidade atual de cada etapa de pedido, pagamento ou produção.',tech:[]},

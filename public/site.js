@@ -5,16 +5,28 @@ const count = document.getElementById("project-count");
 const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
 const caseDialog = document.getElementById("case-dialog");
 const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const escapeMarkup = (value) => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+const projectAsset = (source) => source.startsWith('assets/') ? `/${source}` : source;
 for (const control of document.querySelectorAll("[data-home-controls]")) control.hidden = false;
 
 let currentFilter = "todos";
 let lastCaseTrigger = null;
 
+function evolutionMarkup(steps) {
+  if (!steps?.length) return "";
+  return `<section class="case-explanation project-evolution"><h3>Antes e depois</h3><ol class="project-evolution-list" role="list">${steps.map((step, index) => `<li class="project-evolution-step">
+    <div class="project-evolution-heading"><span class="project-evolution-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><div><p class="project-evolution-status">${escapeMarkup(step.status)}</p><h4>${escapeMarkup(step.title)}</h4></div></div>
+    <p class="project-evolution-description">${escapeMarkup(step.description)}</p>
+    ${step.image ? `<figure><button type="button" class="evidence-button" data-image="${escapeMarkup(projectAsset(step.image.src))}" aria-label="Ampliar captura: ${escapeMarkup(step.image.alt)}" aria-haspopup="dialog"><img src="${escapeMarkup(projectAsset(step.image.src))}" width="${step.image.width}" height="${step.image.height}" alt="${escapeMarkup(step.image.alt)}" loading="lazy" decoding="async"><span>Ampliar captura ↗</span></button><figcaption>${escapeMarkup(step.image.caption)}</figcaption></figure>` : ""}
+    ${step.link ? `<a class="text-link" href="${escapeMarkup(step.link.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeMarkup(step.link.label)}, nova aba">${escapeMarkup(step.link.label)} ${icon("up")}</a>` : ""}
+  </li>`).join("")}</ol></section>`;
+}
+
 // Dialog content comes from the local editorial project catalog.
 function coverMarkup(project, lazy = true) {
   const number = String(getVisibleProjects().indexOf(project) + 1).padStart(2, "0");
   const { cover } = project;
-  const imageSizes = {linave:[600,900],nagomi:[791,288],autokar:[960,540],magnatas:[640,640],dpv:[576,900],nautubone:[379,900],varixly:[800,800]};
+  const imageSizes = {linave:[600,900],nagomi:[791,288],autokar:[960,540],magnatas:[640,640],dpv:[576,900],nautubone:[379,900],varixly:[800,800],"fundacao-rmj":[900,705],"centro-educacional-rmj":[640,461]};
   const size = imageSizes[project.id] || [800,800];
   if (project.private) {
     return `<span class="project-visual technical-visual visual-${project.id}">
@@ -85,13 +97,14 @@ document.addEventListener("click", (event) => {
   document.getElementById("case-intro").textContent = project.summary;
   document.getElementById("case-objective").textContent = project.objective;
   document.getElementById("case-approach").textContent = project.approach;
+  document.getElementById("case-approach").previousElementSibling.textContent = project.solutionTitle || "A abordagem";
   document.getElementById("case-domain").textContent = project.maturity || project.domain;
   const caseUrl = document.getElementById("case-url");
-  caseUrl.hidden = Boolean(project.private);
+  caseUrl.hidden = Boolean(project.private) || !project.url;
   document.getElementById("case-private").hidden = !project.private;
   if (project.url) caseUrl.href = project.url;
   else caseUrl.removeAttribute("href");
-  document.getElementById("case-extra").innerHTML = (project.details || []).map(([title, text]) => `<section class="case-explanation"><h3>${title}</h3><p>${text}</p></section>`).join("") + (project.gallery ? `<div class="evidence-gallery case-gallery">${project.gallery.map(img => `<figure><button type="button" class="evidence-button" data-image="${img.src}" aria-label="Ampliar captura ↗ — ${img.alt}" aria-haspopup="dialog"><img src="${img.src}" width="${img.width}" height="${img.height}" alt="${img.alt}" loading="lazy" decoding="async"><span>Ampliar captura ↗</span></button><figcaption>${img.caption}</figcaption></figure>`).join("")}</div>` : "");
+  document.getElementById("case-extra").innerHTML = evolutionMarkup(project.evolution) + (project.details || []).map(([title, text]) => `<section class="case-explanation"><h3>${title}</h3><p>${text}</p></section>`).join("") + (project.gallery ? `<div class="evidence-gallery case-gallery">${project.gallery.map(img => `<figure><button type="button" class="evidence-button" data-image="${img.src}" aria-label="Ampliar captura ↗ — ${img.alt}" aria-haspopup="dialog"><img src="${img.src}" width="${img.width}" height="${img.height}" alt="${img.alt}" loading="lazy" decoding="async"><span>Ampliar captura ↗</span></button><figcaption>${img.caption}</figcaption></figure>`).join("")}</div>` : "");
   if (project.relatedLink) {
     const link = document.createElement("a");
     link.href = project.relatedLink.url;
@@ -102,7 +115,8 @@ document.addEventListener("click", (event) => {
     link.setAttribute("aria-label", `${project.relatedLink.label}, nova aba`);
     document.getElementById("case-extra").append(link);
   }
-  document.getElementById("case-url").setAttribute("aria-label", `Visitar site de ${project.title}, nova aba`);
+  caseUrl.innerHTML = `${escapeMarkup(project.siteLinkLabel || "Visitar site")} ${icon("up")}`;
+  caseUrl.setAttribute("aria-label", `${project.siteLinkLabel || `Visitar site de ${project.title}`}, nova aba`);
   let fullCase = document.getElementById("case-full-page");
   if (!fullCase) { fullCase = document.createElement("a"); fullCase.id = "case-full-page"; fullCase.className = "text-link"; document.querySelector(".case-footer").prepend(fullCase); }
   fullCase.href = project.casePath || "/projetos/";
