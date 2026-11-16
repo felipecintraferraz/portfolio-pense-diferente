@@ -9,9 +9,9 @@
     "dist/__next._full.txt",
     "dist/__next._index.txt",
     "dist/__next._tree.txt",
-    "dist/_next/static/1A5A8JmQH5rz6ZEVQeQld/_buildManifest.js",
-    "dist/_next/static/1A5A8JmQH5rz6ZEVQeQld/_clientMiddlewareManifest.js",
-    "dist/_next/static/1A5A8JmQH5rz6ZEVQeQld/_ssgManifest.js",
+    "dist/_next/static/EMSs_pxurdSwxFwMZYj6Z/_buildManifest.js",
+    "dist/_next/static/EMSs_pxurdSwxFwMZYj6Z/_clientMiddlewareManifest.js",
+    "dist/_next/static/EMSs_pxurdSwxFwMZYj6Z/_ssgManifest.js",
     "dist/_next/static/chunks/0cz1d0mv5g_q7.js",
     "dist/_next/static/chunks/0j1we3cwg31qe.js",
     "dist/_next/static/chunks/0rtja88-efmss.js",
@@ -585,22 +585,6 @@
       "lastmod": "2026-11-06"
     },
     {
-      "url": "/projetos/autokar/",
-      "title": "AutoKar — projeto | Pense Diferente",
-      "description": "Os serviços da oficina, explicados antes do primeiro contato. Conheça o objetivo, a solução e o estágio do projeto.",
-      "h1": "AutoKar",
-      "type": "case",
-      "lastmod": "2026-11-06"
-    },
-    {
-      "url": "/projetos/clube-dos-magnatas/",
-      "title": "Clube dos Magnatas — projeto | Pense Diferente",
-      "description": "Experiências digitais para conteúdo editorial e comunidades. Conheça o objetivo, a solução e o estágio do projeto.",
-      "h1": "Clube dos Magnatas",
-      "type": "case",
-      "lastmod": "2026-11-06"
-    },
-    {
       "url": "/projetos/fundacao-ricardo-moyses-jr/",
       "title": "Fundação Ricardo Moyses Jr. — projeto | Pense Diferente",
       "description": "Do site antigo a um novo portal, com gestão de conteúdo pensada para a equipe da Fundação. Conheça o objetivo, a solução e o estágio do projeto.",
@@ -615,6 +599,22 @@
       "h1": "Centro Educacional Ricardo Moyses Jr.",
       "type": "case",
       "lastmod": "2026-11-15"
+    },
+    {
+      "url": "/projetos/autokar/",
+      "title": "AutoKar — projeto | Pense Diferente",
+      "description": "Os serviços da oficina, explicados antes do primeiro contato. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "AutoKar",
+      "type": "case",
+      "lastmod": "2026-11-06"
+    },
+    {
+      "url": "/projetos/clube-dos-magnatas/",
+      "title": "Clube dos Magnatas — projeto | Pense Diferente",
+      "description": "Experiências digitais para conteúdo editorial e comunidades. Conheça o objetivo, a solução e o estágio do projeto.",
+      "h1": "Clube dos Magnatas",
+      "type": "case",
+      "lastmod": "2026-11-06"
     },
     {
       "url": "/projetos/codigo-dpv/",

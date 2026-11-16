@@ -16,7 +16,7 @@ import shutil
 from urllib.parse import unquote, urljoin, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Comment
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +30,57 @@ CONFIG = [
     ('centro-educacional-rmj', 'Centro Educacional Ricardo Moyses Jr.',
      'https://novo.centroeducacionalrmjr.com.br/', '/projetos/centro-educacional-ricardo-moyses-jr/'),
 ]
+
+
+def materialize_streamed_content(soup, stream_source=None):
+    """Place completed React stream segments in the page without executing JS.
+
+    A saved stream can contain only a loading message in main, with the actual
+    sections hidden after the footer. Resolve the explicit $RC pairs before
+    removing scripts; stream_source also allows repairing a presentation from
+    its preserved original without changing the original archive.
+    """
+    source = stream_source if stream_source is not None else soup
+    completed = re.compile(r'\$RC\(\s*"([A-Za-z0-9_:.-]+)"\s*,\s*"([A-Za-z0-9_:.-]+)"\s*\)')
+    resolved = 0
+    for script in source.find_all('script'):
+        for boundary_id, segment_id in completed.findall(script.get_text()):
+            boundary = soup.find('template', id=boundary_id)
+            if boundary is None:
+                continue
+            segment = soup.find(id=segment_id)
+            if segment is None or not segment.has_attr('hidden'):
+                raise ValueError(f'Conteúdo de streaming ausente: {segment_id}')
+            opening = boundary.previous_sibling
+            fallback, depth = [], 0
+            node = boundary.next_sibling
+            while node is not None:
+                if isinstance(node, Comment):
+                    marker = str(node)
+                    if marker == '/$':
+                        if depth == 0:
+                            break
+                        depth -= 1
+                    elif marker in ('$', '$?', '$~', '$!'):
+                        depth += 1
+                fallback.append(node)
+                node = node.next_sibling
+            if node is None:
+                raise ValueError(f'Limite de streaming incompleto: {boundary_id}')
+            for child in list(segment.contents):
+                boundary.insert_before(child.extract())
+            for child in fallback:
+                child.extract()
+            boundary.decompose()
+            node.extract()
+            if isinstance(opening, Comment) and str(opening) in ('$', '$?', '$~', '$!'):
+                opening.extract()
+            segment.decompose()
+            resolved += 1
+    pending = soup.find('template', id=re.compile(r'^B:'))
+    if pending is not None:
+        raise ValueError(f'Conteúdo de streaming ainda não concluído: {pending["id"]}')
+    return resolved
 
 
 class Snapshot:
@@ -127,6 +178,7 @@ class Snapshot:
 
     def save(self):
         soup = BeautifulSoup(self.html, 'html.parser')
+        materialize_streamed_content(soup)
         for tag in soup.select('script, iframe, object, embed, noscript, base'):
             tag.decompose()
         for tag in soup.select('meta[http-equiv], link'):

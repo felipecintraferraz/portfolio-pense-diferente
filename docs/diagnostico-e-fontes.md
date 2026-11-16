@@ -76,3 +76,11 @@ As apresentações derivadas mantêm o conteúdo e os estilos, com os recursos v
 O arquivador está em [scripts/archive-institution-sites.py](../scripts/archive-institution-sites.py), com dependências `requests` e `beautifulsoup4`. Uma versão registrada não é sobrescrita; futuras preservações devem usar outra data. `--resume-incomplete` recupera somente capturas interrompidas ainda não registradas. A exportação valida o manifesto, gera rotas explícitas e aplica CSP sem scripts, formulários, conexões ou frames às cópias. As versões recebem `noindex,nofollow` e permanecem fora do sitemap e do cadastro de métricas.
 
 A build passou, assim como **3.273 verificações estáticas**, incluindo quatro versões, recursos locais, links, CSP e roteamento. A integridade dos ZIPs e dos hashes foi conferida. A revisão visual em navegador ficou indisponível nesta sessão. Não houve publicação remota.
+
+### Correção da apresentação da Fundação — 2026-11-16
+
+A cópia Depois da Fundação continha os sete blocos da página inicial em um segmento oculto de streaming do React, depois do rodapé. O conteúdo principal exibia apenas “Preparando esta história...”, pois o script que moveria os blocos para o lugar correto foi removido durante a preservação. A verificação anterior de arquivos e links não detectava essa dependência.
+
+Os blocos foram colocados dentro do conteúdo principal, na posição da mensagem de carregamento, antes do rodapé. O arquivador agora resolve os segmentos concluídos antes de retirar os scripts e rejeita capturas com conteúdo ainda pendente. A validação da exportação também verifica se restaram segmentos ocultos ou limites de streaming por resolver.
+
+A correção altera somente a apresentação derivada e seu `presentationSha256` no manifesto público. A data de captura, os recursos visuais, o ZIP original e seu `archiveSha256` permanecem preservados. A cópia continua sem scripts ativos, formulários ou navegação do site de origem.

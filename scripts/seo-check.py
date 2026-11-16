@@ -12,6 +12,7 @@ class Document(HTMLParser):
         self.links=[]; self.images=[]; self.meta={}; self.ids=set(); self.headings=[]
         self.canonical=[]; self.title=''; self.text=[]; self.inline_scripts=[]; self.resources=[]; self.stack=[]
         self.forms=[]; self.script_urls=[]; self.frames=[]; self.styles=[]
+        self.stream_boundaries=[]; self.hidden_stream_segments=[]
         self.active_script=None
         self.feed(html)
     @property
@@ -20,6 +21,8 @@ class Document(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a=dict(attrs); self.stack.append(tag)
         if a.get('id'): self.ids.add(a['id'])
+        if tag=='template' and a.get('id','').startswith('B:'): self.stream_boundaries.append(a['id'])
+        if 'hidden' in a and a.get('id','').startswith('S:'): self.hidden_stream_segments.append(a['id'])
         if tag=='a' and a.get('href'): self.links.append(a['href'])
         if tag=='img': self.images.append(a)
         if tag=='form': self.forms.append(a)
@@ -176,6 +179,7 @@ def check():
         expect(not document.forms,url+': versão arquivada contém formulário ativo')
         expect(not document.frames,url+': versão arquivada contém conteúdo incorporado')
         expect(not document.inline_scripts and not document.script_urls,url+': versão arquivada contém scripts')
+        expect(not document.stream_boundaries and not document.hidden_stream_segments,url+': conteúdo de streaming permanece oculto ou pendente')
         check_csp(url,document)
         policies=page_policies(filename(url))
         if len(policies)==1:

@@ -49,26 +49,6 @@ export const projectData = [
     cover: { image: "assets/nagomi.webp", alt: "Caneca personalizada exibida pela Nagomi", kicker: "PRODUTOS PERSONALIZADOS", line: "Sua ideia. Feita para ficar.", caption: "Da escolha ao primeiro café" },
   },
   {
-    id: "autokar", casePath: "/projetos/autokar/", visible: true, category: "institucional", sector: "Automotivo · Negócio local",
-    title: "AutoKar", domain: "autokarjf.com.br", url: "https://autokarjf.com.br/",
-    summary: "Os serviços da oficina, explicados antes do primeiro contato.",
-    objective: "Quem procura uma oficina precisa entender o que ela faz e como começar o atendimento. Para a AutoKar, em Juiz de Fora, organizamos os serviços, as etapas de diagnóstico e o caminho de contato em uma apresentação direta.",
-    approach: "Usamos a fachada da oficina como referência visual e trouxemos o contexto local para a página. Os tipos de serviço e as etapas de diagnóstico ajudam o visitante a conhecer a oficina antes de entrar em contato.",
-    closing: "Seu cliente precisa entender melhor o que você oferece antes de pedir um orçamento? Vamos conversar sobre como apresentar os serviços do seu negócio.",
-    cta: "Conversar sobre meu site", interest: "Site profissional",
-    cover: { image: "assets/autokar.webp", alt: "Fachada da oficina AutoKar, em Juiz de Fora", kicker: "SERVIÇOS AUTOMOTIVOS", line: "AutoKar", caption: "São Mateus · Juiz de Fora" },
-  },
-  {
-    id: "magnatas", casePath: "/projetos/clube-dos-magnatas/", visible: true, category: "plataforma", sector: "Editorial · Comunidade",
-    title: "Clube dos Magnatas", domain: "clubedosmagnatas.com.br", url: "https://clubedosmagnatas.com.br/",
-    summary: "Experiências digitais para conteúdo editorial e comunidades.",
-    objective: "Reunir a leitura editorial e a participação em comunidades no mesmo ambiente.",
-    approach: "O feed combina espaço editorial, conversas e atalhos de descoberta. As seções têm papéis próprios para orientar o visitante entre leitura e participação.",
-    closing: "Seu conteúdo e sua comunidade precisam de um espaço próprio? Conte como as pessoas participam hoje.",
-    cta: "Conversar sobre minha plataforma", interest: "Sistema ou plataforma",
-    cover: { image: "assets/magnatas.webp", alt: "Marca do Clube dos Magnatas", kicker: "REVISTA E COMUNIDADE", line: "Clube dos Magnatas", caption: "Editorial · Feed · Comunidades" },
-  },
-  {
     id: "fundacao-rmj", casePath: "/projetos/fundacao-ricardo-moyses-jr/", visible: true,
     category: "institucional", categories: ["institucional", "plataforma"],
     sector: "Terceiro setor · Redesign e gestão de conteúdo",
@@ -83,12 +63,12 @@ export const projectData = [
       {
         id: "site-antigo", title: "Antes · O site em uso", status: "Versão salva em 15/11/2026",
         description: "O portal anterior reúne a história da instituição, programas, atendimentos, doações, voluntariado, eventos e notícias. Preservamos sua página inicial com estilos e imagens, para que a referência continue disponível mesmo após a renovação do site oficial.",
-        link: { url: "/versoes/fundacao-rmj/2026-11-15/antes/", label: "Abrir o antes salvo" },
+        link: { url: "/versoes/fundacao-rmj/2026-11-15/antes/", label: "Veja como era" },
       },
       {
         id: "nova-proposta", title: "Depois · A nova proposta", status: "Proposta salva em 15/11/2026",
         description: "O novo portal reorganiza a leitura entre conhecer a causa, entender os programas e encontrar uma forma de ajudar. Fotografias da instituição, títulos com mais espaço e chamadas visíveis orientam a navegação. A versão salva apresenta a página inicial da proposta, ainda sem substituir o site oficial.",
-        link: { url: "/versoes/fundacao-rmj/2026-11-15/depois/", label: "Abrir o depois salvo" },
+        link: { url: "/versoes/fundacao-rmj/2026-11-15/depois/", label: "Veja como ficou depois de nossa intervenção" },
       },
       {
         id: "cms", title: "O CMS que será implementado", status: "Painel demonstrativo · operação futura",
@@ -114,12 +94,12 @@ export const projectData = [
       {
         id: "site-antigo", title: "Antes · O site em uso", status: "Versão salva em 15/11/2026",
         description: "A versão anterior contém a apresentação da escola, proposta pedagógica, segmentos, diferenciais, notícias, fotos e acessos ao SisAlu. Preservamos sua página inicial com estilos e imagens. A origem usa o subdomínio “novo”, mas corresponde ao site anterior à proposta deste case.",
-        link: { url: "/versoes/centro-educacional-rmj/2026-11-15/antes/", label: "Abrir o antes salvo" },
+        link: { url: "/versoes/centro-educacional-rmj/2026-11-15/antes/", label: "Veja como era" },
       },
       {
         id: "nova-proposta", title: "Depois · A nova proposta", status: "Proposta salva em 15/11/2026",
         description: "O novo frontend preserva a marca e o conteúdo da escola em uma navegação reorganizada. A proposta inclui segmentos de ensino, notícias, fotos e contato, com destaque para a solicitação de visita. A versão salva apresenta a página inicial dessa proposta; o CMS e a publicação definitiva continuam como etapas futuras.",
-        link: { url: "/versoes/centro-educacional-rmj/2026-11-15/depois/", label: "Abrir o depois salvo" },
+        link: { url: "/versoes/centro-educacional-rmj/2026-11-15/depois/", label: "Veja como ficou depois de nossa intervenção" },
       },
       {
         id: "cms", title: "O CMS que será implementado", status: "Etapa futura · escopo a definir",
@@ -129,6 +109,26 @@ export const projectData = [
     closing: "Sua escola precisa apresentar melhor sua proposta e organizar a atualização de informações? Vamos conversar sobre essa rotina.",
     cta: "Conversar sobre meu site", interest: "Site profissional",
     cover: { image: "assets/centro-educacional-rmj.webp", alt: "Atividade com blocos de montar em fotografia utilizada na proposta do Centro Educacional Ricardo Moyses Jr.", kicker: "CENTRO EDUCACIONAL RICARDO MOYSES JR.", line: "Conhecer. Aprender. Crescer.", caption: "Site antigo → Nova proposta → CMS" },
+  },
+  {
+    id: "autokar", casePath: "/projetos/autokar/", visible: true, category: "institucional", sector: "Automotivo · Negócio local",
+    title: "AutoKar", domain: "autokarjf.com.br", url: "https://autokarjf.com.br/",
+    summary: "Os serviços da oficina, explicados antes do primeiro contato.",
+    objective: "Quem procura uma oficina precisa entender o que ela faz e como começar o atendimento. Para a AutoKar, em Juiz de Fora, organizamos os serviços, as etapas de diagnóstico e o caminho de contato em uma apresentação direta.",
+    approach: "Usamos a fachada da oficina como referência visual e trouxemos o contexto local para a página. Os tipos de serviço e as etapas de diagnóstico ajudam o visitante a conhecer a oficina antes de entrar em contato.",
+    closing: "Seu cliente precisa entender melhor o que você oferece antes de pedir um orçamento? Vamos conversar sobre como apresentar os serviços do seu negócio.",
+    cta: "Conversar sobre meu site", interest: "Site profissional",
+    cover: { image: "assets/autokar.webp", alt: "Fachada da oficina AutoKar, em Juiz de Fora", kicker: "SERVIÇOS AUTOMOTIVOS", line: "AutoKar", caption: "São Mateus · Juiz de Fora" },
+  },
+  {
+    id: "magnatas", casePath: "/projetos/clube-dos-magnatas/", visible: true, category: "plataforma", sector: "Editorial · Comunidade",
+    title: "Clube dos Magnatas", domain: "clubedosmagnatas.com.br", url: "https://clubedosmagnatas.com.br/",
+    summary: "Experiências digitais para conteúdo editorial e comunidades.",
+    objective: "Reunir a leitura editorial e a participação em comunidades no mesmo ambiente.",
+    approach: "O feed combina espaço editorial, conversas e atalhos de descoberta. As seções têm papéis próprios para orientar o visitante entre leitura e participação.",
+    closing: "Seu conteúdo e sua comunidade precisam de um espaço próprio? Conte como as pessoas participam hoje.",
+    cta: "Conversar sobre minha plataforma", interest: "Sistema ou plataforma",
+    cover: { image: "assets/magnatas.webp", alt: "Marca do Clube dos Magnatas", kicker: "REVISTA E COMUNIDADE", line: "Clube dos Magnatas", caption: "Editorial · Feed · Comunidades" },
   },
   {
     id: "rota", visible: false, category: "vendas", sector: "Consultoria · Página de venda",
