@@ -99,9 +99,14 @@ document.addEventListener("click", (event) => {
   document.getElementById("case-title").textContent = project.title;
   document.getElementById("case-intro").textContent = project.summary;
   document.getElementById("case-objective").textContent = project.objective;
+  window.pdPrivacy?.recordProject?.(project.casePath);
   document.getElementById("case-approach").textContent = project.approach;
   document.getElementById("case-approach").previousElementSibling.textContent = project.solutionTitle || copy.projects.approachTitle;
   document.getElementById("case-domain").textContent = project.maturity || project.domain;
+  document.getElementById("case-conversation").hidden = !project.cta;
+  document.getElementById("case-closing").textContent = project.closing || "";
+  document.getElementById("case-contact").textContent = project.cta || "";
+  document.getElementById("case-contact").dataset.interest = project.interest || "";
   const caseUrl = document.getElementById("case-url");
   caseUrl.hidden = Boolean(project.private) || !project.url;
   document.getElementById("case-private").hidden = !project.private;
@@ -132,7 +137,20 @@ caseDialog.querySelector(".case-close").addEventListener("click", () => caseDial
 caseDialog.addEventListener("click", (event) => {
   if (event.target === caseDialog) caseDialog.close();
 });
-caseDialog.addEventListener("close", () => lastCaseTrigger?.focus({ preventScroll: true }));
+let caseContactRequested = false;
+document.getElementById("case-contact").addEventListener("click", event => {
+  event.preventDefault();
+  window.pdContact?.selectInterest(event.currentTarget.dataset.interest);
+  caseContactRequested = true;
+  caseDialog.close();
+  window.location.hash = "contato";
+  document.getElementById("contato").scrollIntoView();
+  document.getElementById("nome").focus({ preventScroll: true });
+});
+caseDialog.addEventListener("close", () => {
+  if (caseContactRequested) caseContactRequested = false;
+  else lastCaseTrigger?.focus({ preventScroll: true });
+});
 
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.getElementById("menu");

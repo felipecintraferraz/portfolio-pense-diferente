@@ -45,11 +45,12 @@ Para validar envio sem usar credenciais ou destinatários reais, prefira `tests/
 | Home, navegação e modelos de páginas | `components/`; preservar classes, IDs, âncoras e contratos dos scripts |
 | Serviços, guias e notas dos cases | `site/services.mjs`, `site/articles.mjs` e `site/case-notes.mjs`; preservar datas editoriais e relações entre páginas |
 | Hero, introduções e cards da home | `site/home.mjs` e `site/capabilities.mjs` |
+| Textos do formulário e mensagens de envio | `site/contact.mjs`; preservar valores de interesse aceitos pelo backend |
 | Navegação, legendas e rótulos compartilhados | `site/navigation.mjs` e `site/interface.mjs` |
 | Metadados, idioma e mídia | `site/pages.mjs`, `site/settings.mjs` e `site/media.mjs` |
 | Aparência, responsividade e movimento | `public/styles.css`; conferir foco, grades, diálogos e movimento reduzido |
 | Projetos, visibilidade, estágio e capturas | `site/projects.mjs` e `public/assets/`; revisar filtros e evidência editorial |
-| Filtros, galerias e interface de contato | `public/site.js`, `public/internal.js` e runtime cliente; preservar ordem e inicialização após hidratação |
+| Filtros, galerias e interface de contato | `public/site.js`, `public/internal.js`, `public/contact.js` e runtime cliente; preservar ordem e inicialização após hidratação |
 | Validação, limites e envio | `server/api/`; revisar testes de integração e política de privacidade |
 | Dependências SMTP | `server/composer.json` e lockfile; revisar implantação do vendor privado |
 | Origem, SMTP e segredo HMAC | Configuração privada real; usar somente o exemplo versionado como referência |
@@ -78,6 +79,8 @@ A origem e as revisões usadas para os sistemas estão em [Diagnóstico e fontes
 ## Atualizar serviços e formulário
 
 Os valores de `data-interest` precisam corresponder às opções de `#interesse`. A allowlist do PHP deve acompanhar as opções comerciais. Se mudar campos, limites ou o texto do e-mail, revise os três pontos: JSX, JavaScript progressivo e backend, além de testes e privacidade.
+
+A fonte de conteúdo valida as opções contra `lib/contact-contract.mjs` e rejeita assuntos inválidos em CTAs antes da publicação. Rótulos e mensagens ficam em `site/contact.mjs`; o endpoint e as regras de envio permanecem na estrutura. `npm run test:contact-client` cobre preparação, payload, retentativas e segurança do controlador sem rede externa. `python3 tests/contact_integration.py` verifica PHP e SMTP com dados sintéticos, usando PHP com PDO/SQLite, mbstring e OpenSSL e a dependência de `server/composer.lock`.
 
 O endereço institucional aparece nos componentes, na política e no backend. Alterar o catálogo não reconfigura o destinatário SMTP. Não existe o ramo de preparação local/cópia ou redirecionamento `wa.me` da versão inicial.
 

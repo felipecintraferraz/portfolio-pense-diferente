@@ -1,0 +1,64 @@
+{
+  "purpose": "Validate the preserved contact backend before integrating content changes into main.",
+  "environment": {
+    "php": {
+      "version": "8.3.36",
+      "image": "php@sha256:628102249d93494233b54490b785f12db9cd60f4dc89416dfca15973f2125f10",
+      "requiredExtensions": [
+        "PDO",
+        "pdo_sqlite",
+        "sqlite3",
+        "mbstring",
+        "curl",
+        "openssl"
+      ]
+    },
+    "composer": {
+      "version": "2.9.0",
+      "sha256": "9c3982569587a4d976486635d4b5bbe794156b37b8b205131b00607045332ef1",
+      "officialChecksum": "https://getcomposer.org/download/2.9.0/composer.phar.sha256sum",
+      "installerImage": "composer@sha256:0c8e663f14c94d07b3c45b175c51f5a14718508f21fe4dd7e54f09488dd0ed71",
+      "pluginsEnabled": false,
+      "scriptsEnabled": false
+    },
+    "phpmailer": {
+      "version": "v7.1.1",
+      "reference": "1bc1716a507a65e039d4ac9d9adebbbd0d346e15",
+      "sourceLock": "server/composer.lock"
+    }
+  },
+  "reproduction": {
+    "prepare": "Use a temporary Composer project containing server/composer.json and server/composer.lock; install with the verified Composer PHAR using --no-dev --prefer-dist --no-scripts --no-plugins --no-interaction.",
+    "phpWrapper": "Run the pinned PHP image with --rm --init --read-only --network host --user <uid>:<gid> and a /tmp tmpfs. Bind dist/, tests/, and temporary vendor read-only at their repository paths. Bind only the synthetic PD_PRIVATE_DIR parent read-write; reject non-synthetic private paths.",
+    "contactCommand": "PATH=<isolated-php-wrapper-directory>:$PATH python3 tests/contact_integration.py",
+    "turnstileCommand": "<isolated-php-wrapper-directory>/php tests/turnstile.php"
+  },
+  "results": {
+    "contactIntegration": {
+      "tests": 17,
+      "passed": 17,
+      "failures": 0,
+      "errors": 0,
+      "exitCode": 0,
+      "durationSeconds": 71.748
+    },
+    "turnstile": {
+      "checks": 27,
+      "result": "passed",
+      "externalRequests": 0,
+      "exitCode": 0
+    },
+    "externalEmails": 0
+  },
+  "isolation": {
+    "smtp": "Local TLS SMTP sink created by the test suite; all recipients and credentials are synthetic.",
+    "realPrivateConfigurationRead": false,
+    "applicationSourceModifiedForTests": false,
+    "systemPackagesInstalled": false
+  },
+  "cleanup": {
+    "activeTestContainers": 0,
+    "wrapperSignalCleanupVerified": true,
+    "note": "The PHP wrapper uses --init; a startup/termination smoke check confirmed clean SIGTERM shutdown."
+  }
+}

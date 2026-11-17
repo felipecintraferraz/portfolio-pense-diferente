@@ -1,4 +1,4 @@
-import { projects, solutions, ui, formatText } from '../lib/content.mjs';
+import { projects, solutions, ui, formatText, contactUrl } from '../lib/content.mjs';
 import { ProjectCover } from './projects';
 
 function Icon({ name = 'up' }) {
@@ -77,6 +77,16 @@ export default function SolutionPage({ solution }) {
             ))}
           </div>
         </section>
+        <aside className="page-cta" aria-labelledby="proximo-passo-title">
+          <p className="eyebrow">{ui.contact.eyebrow}</p>
+          <h2 id="proximo-passo-title">{solution.ctaTitle}</h2>
+          <p>{solution.ctaText}</p>
+          <div className="solution-actions">
+            <a className="button button-lime" data-solution-contact="" href={contactUrl(solution.interest)}>{solution.cta} <Icon /></a>
+            {solution.secondaryInterest ? <a className="text-link light" data-solution-secondary="" href={contactUrl(solution.secondaryInterest)}>{solution.secondaryCta} <Icon /></a> : null}
+          </div>
+          <p className="cta-note">{ui.contact.note}</p>
+        </aside>
         <nav className="solution-next" aria-label={ui.solutions.nextLabel}>
           <h2>{ui.solutions.nextTitle}</h2>
           <div className="related-links">

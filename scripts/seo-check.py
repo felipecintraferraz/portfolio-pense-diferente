@@ -9,7 +9,7 @@ ORIGIN = 'https://pensediferente.tec.br'
 class Document(HTMLParser):
     def __init__(self, html):
         super().__init__(convert_charrefs=True)
-        self.links=[]; self.images=[]; self.meta={}; self.ids=set(); self.headings=[]
+        self.links=[]; self.images=[]; self.meta={}; self.ids=set(); self.headings=[]; self.elements={}
         self.canonical=[]; self.title=''; self.text=[]; self.inline_scripts=[]; self.resources=[]; self.stack=[]
         self.forms=[]; self.script_urls=[]; self.frames=[]; self.styles=[]
         self.stream_boundaries=[]; self.hidden_stream_segments=[]
@@ -20,7 +20,8 @@ class Document(HTMLParser):
         return [script['body'] for script in self.inline_scripts if script['type']=='application/ld+json']
     def handle_starttag(self, tag, attrs):
         a=dict(attrs); self.stack.append(tag)
-        if a.get('id'): self.ids.add(a['id'])
+        if a.get('id'):
+            self.ids.add(a['id']); self.elements[a['id']]={'tag':tag,**a}
         if tag=='template' and a.get('id','').startswith('B:'): self.stream_boundaries.append(a['id'])
         if 'hidden' in a and a.get('id','').startswith('S:'): self.hidden_stream_segments.append(a['id'])
         if tag=='a' and a.get('href'): self.links.append(a['href'])
@@ -66,11 +67,14 @@ def page_policies(page):
         policies.extend(re.findall(r'Header\s+always\s+set\s+Content-Security-Policy\s+"([^"]+)"',match.group(4),re.I))
     return policies
 
-def script_sources(policy):
+def directive_sources(policy, name):
     for directive in policy.split(';'):
         tokens=directive.split()
-        if tokens and tokens[0]=='script-src': return set(tokens[1:])
+        if tokens and tokens[0]==name: return set(tokens[1:])
     return set()
+
+def script_sources(policy):
+    return directive_sources(policy,'script-src')
 
 def css_resources(css):
     return re.findall(r'url\(\s*[\'"]?([^\s\)\'"]+)',css,re.I)+re.findall(r'@import\s+[\'"]([^\'"]+)',css,re.I)
@@ -107,24 +111,50 @@ def check():
         expect(url not in pages,'Versão registrada como página indexável: '+url)
         snapshots[url]=snapshot; snapshot_ids.add(snapshot_id)
     title_seen=set(); description_seen=set(); graph={u:set() for u in pages}
-    def check_csp(url,document):
+    def check_csp(url,document,contact_enabled=False):
         policies=page_policies(filename(url))
         expect(len(policies)==1,url+': política CSP específica ausente ou duplicada')
         if len(policies)!=1: return
         sources=script_sources(policies[0])
         expect("'unsafe-inline'" not in sources,url+': CSP libera scripts inline sem hash')
         expect(len(policies[0].encode())<8192,url+': cabeçalho CSP excede 8 KiB')
+        if contact_enabled:
+            expect('https://challenges.cloudflare.com' in sources,url+': CSP impede carregar Turnstile')
+            expect('https://challenges.cloudflare.com' in directive_sources(policies[0],'frame-src'),url+': CSP impede o frame Turnstile')
+            expect(directive_sources(policies[0],'form-action')=={"'self'"},url+': formulário precisa enviar somente à própria origem')
         for index,script in enumerate(document.inline_scripts):
             digest=base64.b64encode(hashlib.sha256(script['body'].encode()).digest()).decode()
             expect("'sha256-"+digest+"'" in sources,url+': script inline '+str(index+1)+' não permitido pela CSP da página')
-    def check_no_contact(url, document, html):
-        expect(not document.forms,url+': formulário publicado')
-        expect('contato' not in document.ids,url+': seção de contato publicada')
-        expect(not any(urllib.parse.urlsplit(href).scheme in ['mailto','tel'] for href in document.links),url+': link de e-mail ou telefone publicado')
-        expect(not any(urllib.parse.urlsplit(href).fragment=='contato' for href in document.links),url+': chamada de contato publicada')
-        expect('contato@pensediferente.tec.br' not in html.lower(),url+': e-mail institucional publicado no HTML ou JSON-LD')
-        for block in document.scripts:
-            expect(not re.search(r'"(?:email|telephone|contactPoint)"\s*:',block),url+': dados de contato no JSON-LD')
+    def has_contact_path(url, document):
+        return any((target:=urllib.parse.urlsplit(urllib.parse.urljoin(ORIGIN+url,href))).scheme in ['http','https']
+                   and target.netloc==urllib.parse.urlsplit(ORIGIN).netloc
+                   and target.path=='/' and target.fragment=='contato' for href in document.links)
+    home=docs.get('/')
+    expect(home is not None,'Página inicial ausente')
+    if home is not None:
+        expect('contato' in home.ids,'Home sem seção de contato')
+        expect(len(home.forms)==1,'Home deve preservar um formulário de contato')
+        form=next((form for form in home.forms if form.get('id')=='brief-form'),{})
+        expect(form.get('method','').lower()=='post','Formulário de contato sem método POST')
+        expect(urllib.parse.urljoin(ORIGIN+'/',form.get('action',''))==ORIGIN+'/api/contato.php','Formulário aponta para endpoint incorreto')
+        expect(form.get('data-clarity-mask')=='true','Formulário sem máscara de privacidade')
+        for name in ['nome','email','telefone','interesse','mensagem','website']:
+            field=home.elements.get(name,{})
+            expect(field.get('name')==name,'Campo de contato ausente: '+name)
+        for name in ['nome','email','interesse','mensagem']:
+            expect('required' in home.elements.get(name,{}),'Campo obrigatório sem validação: '+name)
+        expect(home.elements.get('email',{}).get('type')=='email','Campo de e-mail sem tipo apropriado')
+        expect(home.elements.get('telefone',{}).get('type')=='tel','Campo de telefone sem tipo apropriado')
+        expect('required' not in home.elements.get('telefone',{}),'Telefone opcional tornou-se obrigatório')
+        expect(home.elements.get('mensagem',{}).get('maxlength')=='3000','Limite da mensagem difere do backend')
+        expect(home.elements.get('website',{}).get('tabindex')=='-1','Honeypot acessível por teclado')
+        expect('disabled' in home.elements.get('brief-submit',{}),'Envio deve começar desativado até a preparação segura')
+        for element in ['brief-status','contact-security','turnstile-widget','security-status','security-retry']:
+            expect(element in home.ids,'Controle de contato ausente: '+element)
+        expect(any(urllib.parse.urlsplit(href).scheme=='mailto' for href in home.links),'Home sem alternativa de contato por e-mail')
+        home_html=filename('/').read_text()
+        expect('contact.js?v=' in home_html,'Controlador de contato não incluído na home')
+        expect('interface-content.js?v=' in home_html and home_html.find('interface-content.js?v=')<home_html.find('contact.js?v='),'Conteúdo do contato deve carregar antes do controlador')
     for u,d in docs.items():
         html=filename(u).read_text(); record=pages[u]
         expect(d.lang=='pt-BR',u+': idioma')
@@ -139,8 +169,8 @@ def check():
         expect('{{' not in html,u+': placeholder não substituído')
         expect(len(' '.join(d.text).strip())>250,u+': conteúdo inicial ausente')
         expect(bool(d.scripts),u+': dados estruturados ausentes')
-        check_csp(u,d)
-        check_no_contact(u,d,html)
+        check_csp(u,d,contact_enabled=True)
+        expect(has_contact_path(u,d),u+': caminho para o formulário de contato ausente')
         for block in d.scripts:
             try:
                 data=json.loads(block);entities=data['@graph'];ids={e['@id'] for e in entities}
@@ -225,14 +255,26 @@ def check():
     expect('Rota do Faturamento' not in ''.join(filename(u).read_text() for u in pages),'Projeto oculto exposto')
     not_found=Document((DIST/'404.html').read_text())
     expect(robots(not_found)=={'noindex','follow'},'404 indexável')
-    check_csp('/404.html',not_found)
-    check_no_contact('/404.html',not_found,(DIST/'404.html').read_text())
+    check_csp('/404.html',not_found,contact_enabled=True)
+    expect(has_contact_path('/404.html',not_found),'404 sem caminho para contato')
     expect(not not_found.canonical,'404 com canonical indexável')
     expect('Disallow: /dist/' not in (DIST/'robots.txt').read_text(),'Legado bloqueado impede leitura de redirects')
     expect(not list((ROOT/'public').rglob('*.php')),'PHP exposto como arquivo estático em public/')
     for endpoint in ['contato.php','contact-app.php','turnstile.php']:
-        expect(not (DIST/'api'/endpoint).exists(),'Endpoint de contato publicado: '+endpoint)
+        target=DIST/'api'/endpoint
+        expect(target.is_file(),'Endpoint de contato não exportado: '+endpoint)
+        if target.is_file():
+            expect(target.read_bytes()==(ROOT/'server/api'/endpoint).read_bytes(),'Endpoint de contato difere da fonte: '+endpoint)
+    contact_script=DIST/'contact.js'
+    expect(contact_script.is_file(),'Controlador de contato não exportado')
+    interface_content=DIST/'interface-content.js'
+    expect(interface_content.is_file() and 'window.pdContactContent = ' in interface_content.read_text(),'Conteúdo público do formulário não exportado')
     root_router=(ROOT/'.htaccess').read_text();dist_router=(DIST/'.htaccess').read_text()
+    for endpoint in ['contato.php','contact-app.php','turnstile.php']:
+        route='api/'+endpoint
+        expect(routes_asset(root_router,route,'dist/$1'),route+': contato não roteável pela implantação na raiz')
+        expect(routes_asset(dist_router,route,'-'),route+': contato não roteável pela implantação em dist')
+    expect('api/(?:contato|contact-app|turnstile)' not in root_router and 'api/(?:contato|contact-app|turnstile)' not in dist_router,'Roteamento ainda contém bloqueio explícito do contato')
     next_assets=[file for file in (DIST/'_next').rglob('*') if file.is_file()]
     expect(bool(next_assets),'Assets do Next ausentes no export')
     for asset in next_assets:

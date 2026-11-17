@@ -2,17 +2,16 @@
 (() => {
   if (window.pdPrivacy) return;
   const KEY = "pd_privacy_v1", DISMISSED = "pd_privacy_dismissed_v1";
-  const FAILED = "pd_privacy_storage_failed_v1";
-  const VALIDITY = 180 * 86400000;
+  const JOURNEY = "pd_contact_context_v1", FAILED = "pd_privacy_storage_failed_v1";
+  const VALIDITY = 180 * 86400000, CONTEXT_TTL = 30 * 60000, MAX_EVENTS = 20;
   const dialog = document.getElementById("privacy-dialog");
   if (!dialog) return;
   const config = window.pdPrivacyConfig || {};
   const scopes = config.scopes || {};
-  const denied = () => ({statistics: false, navigationAnalysis: false});
+  const denied = () => ({statistics: false, navigationAnalysis: false, contactContext: false});
   const dismissalScope = JSON.stringify(scopes);
-  let failed = false, origin, expiryTimer, dismissed = false, closingChoice = false;
+  let failed = false, origin, expiryTimer, contextTimer, dismissed = false, closingChoice = false;
   const signals = () => navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true;
-  try { sessionStorage.removeItem("pd_contact_context_v1"); } catch { /* Legacy session data expires with the tab. */ }
   try {
     const probe = KEY + "_probe";
     localStorage.setItem(probe, "1"); localStorage.removeItem(probe);
@@ -36,10 +35,48 @@
     return result;
   }
   function validChoice() { const saved = stored(); return saved && Object.keys(denied()).every(k => saved.scopes[k] === scopes[k]); }
-  function allowed(purpose) { return choices()[purpose] === true && !signals(); }
+  function allowed(purpose) { return choices()[purpose] === true && (purpose === "contactContext" || !signals()); }
+  function clearContext() {
+    clearTimeout(contextTimer);
+    try { sessionStorage.removeItem(JOURNEY); } catch { /* Storage failure never enables collection. */ }
+  }
+  function context() {
+    if (!allowed("contactContext")) { clearContext(); return null; }
+    try {
+      const data = JSON.parse(sessionStorage.getItem(JOURNEY));
+      if (!data || !Number.isSafeInteger(data.startedAt) || data.startedAt > Date.now()
+        || Date.now() - data.startedAt >= CONTEXT_TTL || !Array.isArray(data.events) || data.events.length > MAX_EVENTS
+        || !data.events.every(e => ["page", "project"].includes(e.kind) && typeof e.path === "string" && /^\/(?:[a-z0-9-]+\/)*[a-z0-9.-]*$/.test(e.path))) {
+        clearContext(); return null;
+      }
+      clearTimeout(contextTimer);
+      contextTimer = setTimeout(clearContext, Math.max(0, data.startedAt + CONTEXT_TTL - Date.now()));
+      return data;
+    } catch { clearContext(); return null; }
+  }
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const page = canonical ? new URL(canonical.href).pathname : null;
+  // Only the canonical generated page or a catalog link may enter the local summary.
+  // Never read location.search, referrer, form values, click text or arbitrary URLs.
+  function record(kind, path) {
+    if (!allowed("contactContext") || !page) return;
+    if (kind === "page" ? path !== page : kind !== "project" || ![...document.querySelectorAll('#project-grid a[data-project][href]')].some(a => a.getAttribute("href") === path)) return;
+    const data = context() || {startedAt: Date.now(), events: []};
+    const previous = data.events.at(-1);
+    if (previous?.kind === kind && previous.path === path) return;
+    data.events.push({kind, path}); data.events = data.events.slice(-MAX_EVENTS);
+    try { sessionStorage.setItem(JOURNEY, JSON.stringify(data)); context(); }
+    catch { clearContext(); }
+  }
+  function snapshot() {
+    const data = context();
+    return data?.events.length ? {version: 1, events: data.events.map(({kind, path}) => ({kind, path}))} : null;
+  }
   let previous = denied();
   function refresh() {
-    const current = {statistics: allowed("statistics"), navigationAnalysis: allowed("navigationAnalysis")};
+    const current = {statistics: allowed("statistics"), navigationAnalysis: allowed("navigationAnalysis"), contactContext: allowed("contactContext")};
+    if (!current.contactContext) clearContext();
+    if (current.contactContext && !previous.contactContext) record("page", page);
     const changed = Object.keys(current).some(k => current[k] !== previous[k]);
     previous = current;
     window.pdPrivacyVendors?.sync(current);
@@ -90,7 +127,7 @@
     }
     refresh(); close(true);
   }
-  window.pdPrivacy = Object.freeze({allowed, open});
+  window.pdPrivacy = Object.freeze({allowed, snapshot, recordProject: path => record("project", path), open});
   document.addEventListener("click", event => {
     const trigger = event.target.closest("[data-privacy-open]");
     if (trigger) { event.preventDefault(); open(trigger); }
@@ -101,11 +138,12 @@
   dialog.addEventListener("close", () => { if (!closingChoice) dismiss(); closingChoice = false; if (origin?.isConnected && origin !== document.body) origin.focus({preventScroll: true}); });
   dialog.querySelector("[data-privacy-customize]").addEventListener("click", () => screen("preferences"));
   dialog.querySelector("[data-privacy-back]").addEventListener("click", () => screen("summary"));
-  dialog.querySelector("[data-privacy-accept]").addEventListener("click", () => save({statistics: true, navigationAnalysis: Boolean(config.clarityProjectId)}));
+  dialog.querySelector("[data-privacy-accept]").addEventListener("click", () => save({statistics: true, navigationAnalysis: Boolean(config.clarityProjectId), contactContext: true}));
   dialog.querySelector("[data-privacy-reject]").addEventListener("click", () => save(denied()));
   dialog.querySelector("[data-privacy-save]").addEventListener("click", () => save({
     statistics: dialog.querySelector('[name="statistics"]').checked,
-    navigationAnalysis: dialog.querySelector('[name="navigationAnalysis"]')?.checked === true
+    navigationAnalysis: dialog.querySelector('[name="navigationAnalysis"]')?.checked === true,
+    contactContext: dialog.querySelector('[name="contactContext"]').checked
   }));
   dialog.addEventListener("keydown", event => {
     if (event.key !== "Tab") return;
@@ -123,6 +161,7 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
   window.addEventListener("pageshow", refresh);
   refresh();
+  if (allowed("contactContext")) record("page", page);
   // Fragment navigation may move focus after deferred scripts. Open after that navigation.
   const autoOpen = () => { if (!validChoice() && !dismissed) open(); };
   if (document.readyState === "complete") autoOpen();

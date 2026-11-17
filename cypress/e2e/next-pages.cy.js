@@ -47,10 +47,13 @@ beforeEach(() => {
   cy.viewport(1440, 1000);
   cy.on("window:before:load", watchConsole);
   cy.intercept("POST", "**/api/metricas.php", { statusCode: 202, body: { ok: true } });
+  cy.intercept("GET", "**/api/contato.php", { statusCode: 200, body: { ok: true, token: "csrf-pages-test", turnstile: { enabled: false } } }).as("prepareContact");
+  cy.intercept("POST", "**/api/contato.php", { statusCode: 200, body: { ok: true, message: "Solicitação sintética aceita." } }).as("contactSubmission");
 });
 
 afterEach(() => {
   expectNoReactErrors();
+  cy.get('@contactSubmission.all').should('have.length', 0);
 });
 
 describe("Páginas e navegação após a migração para Next", () => {
@@ -77,7 +80,7 @@ describe("Páginas e navegação após a migração para Next", () => {
     cy.get("[data-privacy-customize]").click();
     cy.get('[data-privacy-screen="preferences"]').should("be.visible");
     cy.get('input[name="statistics"]').should("not.be.checked");
-    cy.get('input[name="contactContext"]').should("not.exist");
+    cy.get('input[name="contactContext"]').should("exist").and("not.be.checked");
     cy.get("[data-privacy-close]").click();
     cy.get("#privacy-dialog").should("have.prop", "open", false);
   });
@@ -124,7 +127,23 @@ describe("Páginas e navegação após a migração para Next", () => {
     visitPage("/");
     cy.get("#capacidades").scrollIntoView();
     cy.get("#capacidades .service").should("have.length", 4);
+    cy.get('#contato').scrollIntoView();
+    cy.get('#brief-form').should('be.visible');
     cy.get("body").should(($body) => expect($body[0].scrollWidth).to.be.at.most(320));
+  });
+
+  it('leva o assunto de uma página de serviço ao contato', () => {
+    visitPage('/servicos/criacao-de-sites/');
+    cy.get('main a[href*="?servico="]').first().then(($link) => {
+      const destination = new URL($link.attr('href'), origin);
+      const expectedInterest = destination.searchParams.get('servico');
+      expect(expectedInterest).to.be.a('string').and.not.be.empty;
+      cy.wrap($link).click();
+      cy.location('pathname').should('eq', '/');
+      cy.location('hash').should('eq', '#contato');
+      cy.window().its('pdContact').should('exist');
+      cy.get('#interesse').should('have.value', expectedInterest);
+    });
   });
 
   it("fecha o menu móvel por Escape e devolve o foco ao botão", () => {

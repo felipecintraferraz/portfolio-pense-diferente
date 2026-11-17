@@ -87,6 +87,16 @@ export const uiContent = {
     nextTitle: 'Seu negócio precisa de outra solução?',
     capabilitiesLink: 'Veja outras formas de ajudar seu negócio',
   },
+  contact: {
+    eyebrow: 'VAMOS CONVERSAR',
+    title: 'Vamos pensar no que seu projeto precisa?',
+    action: 'Conversar sobre meu projeto',
+    serviceAction: 'Conversar sobre este serviço',
+    note: 'O formulário abre com o assunto selecionado. Você pode alterá-lo e contar seu contexto antes de enviar.',
+    servicesDescription: 'Conte o que seu negócio precisa apresentar, organizar ou simplificar. Vamos entender sua rotina e avaliar por onde começar.',
+    portfolioDescription: 'Seu desafio pode pedir um caminho diferente. Conte o que acontece hoje e o que você gostaria de melhorar.',
+    guidesDescription: 'Não precisa chegar com tudo definido. Conte o que você já sabe sobre seu projeto e o que ainda precisa entender.',
+  },
   notFound: {
     homeLink: 'Voltar ao início',
     servicesLink: 'Conhecer os serviços →',

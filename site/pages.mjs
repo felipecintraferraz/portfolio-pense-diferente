@@ -66,7 +66,7 @@ export const pageContent = {
     "url": "/privacidade.html",
     "title": "Privacidade — Pense Diferente",
     "description": "Conheça as preferências de privacidade e o uso de métricas de navegação no portfólio da Pense Diferente.",
-    "modified": "2026-11-14"
+    "modified": "2026-11-17"
   },
   "notFound": {
     "url": "/404.html",

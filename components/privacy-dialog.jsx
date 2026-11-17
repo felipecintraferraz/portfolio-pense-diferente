@@ -32,6 +32,11 @@ export function PrivacyDialog({settings}) {
         <details><summary>{copy.statistics.detailsLabel}</summary><p>{copy.statistics.details}{settings.googleAnalyticsId ? copy.statistics.googleDetails : ''}{copy.statistics.privacySignals}</p></details>
       </div>
       {settings.clarityProjectId ? <NavigationOption /> : null}
+      <div className="privacy-option">
+        <label><span>{copy.contactContext.label}</span><input type="checkbox" name="contactContext" aria-describedby="privacy-context-help" /></label>
+        <p id="privacy-context-help">{copy.contactContext.help}</p>
+        <details><summary>{copy.contactContext.detailsLabel}</summary><p>{copy.contactContext.details}</p></details>
+      </div>
     </fieldset>
     <p className="privacy-essential">{copy.savedChoices}</p>
     <p className="privacy-essential" data-privacy-signals="" hidden>{copy.disabledBySignals}</p>

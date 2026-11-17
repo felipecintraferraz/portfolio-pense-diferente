@@ -213,3 +213,34 @@ test('content links reject executable schemes and permit relative, fragment and 
     }
   }
 });
+
+test('contact links permit mail and phone actions without allowing non-HTTP media', async t => {
+  const root = fixture(t);
+  for (const href of ['mailto:contato@example.test', 'tel:+553200000000']) {
+    const environment = writeContent(root, { home: { hero: { primaryAction: { href } } } });
+    const content = await prepareContentSnapshot({ root, environment });
+    assert.equal(content.home.hero.primaryAction.href, href);
+    const invalid = writeContent(root, { media: { shareImage: { src: href } } });
+    await assert.rejects(prepareContentSnapshot({ root, environment: invalid }), /Endereço de conteúdo inválido/);
+  }
+});
+
+test('contact copy may change labels while preserving backend interests and CTA references', async t => {
+  const root = fixture(t);
+  const options = structuredClone(localContent.contact.form.interest.options);
+  options[0].label = 'Quero apresentar meu negócio';
+  let environment = writeContent(root, { contact: { form: { interest: { options } } } });
+  const content = await prepareContentSnapshot({ root, environment });
+  assert.equal(content.contact.form.interest.options[0].label, options[0].label);
+  assert.equal(content.contact.form.interest.options[0].value, localContent.contact.form.interest.options[0].value);
+  const invalidOptions = structuredClone(options);
+  invalidOptions[0].value = 'Assunto não aceito pelo servidor';
+  environment = writeContent(root, { contact: { form: { interest: { options: invalidOptions } } } });
+  await assert.rejects(prepareContentSnapshot({ root, environment }), /contact\.form\.interest\.options/);
+  for (const [name, field] of [['projects', 'interest'], ['services', 'interest'], ['solutions', 'interest'], ['solutions', 'secondaryInterest']]) {
+    const records = structuredClone(localContent[name]);
+    records[0][field] = 'Assunto inválido';
+    environment = writeContent(root, { [name]: records });
+    await assert.rejects(prepareContentSnapshot({ root, environment }), /assunto não aceito pelo contato/);
+  }
+});

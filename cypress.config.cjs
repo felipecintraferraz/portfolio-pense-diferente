@@ -17,10 +17,12 @@ const interfacePath = path.join(__dirname, "dist", "interface-content.js");
 const interfaceContext = { window: {} };
 vm.runInNewContext(readFileSync(interfacePath, "utf8"), interfaceContext, { filename: interfacePath });
 const uiCopy = interfaceContext.window.pdInterfaceContent;
+const contactCopy = interfaceContext.window.pdContactContent;
 if (!uiCopy) throw new Error("Interface da build ausente: execute npm run build antes do Cypress.");
+if (!contactCopy) throw new Error("Conteúdo de contato da build ausente: execute npm run build antes do Cypress.");
 
 module.exports = defineConfig({
-  expose: { projectCases, projectRecords, pages, uiCopy },
+  expose: { projectCases, projectRecords, pages, uiCopy, contactCopy },
   video: false,
   scrollBehavior: "center",
   e2e: {

@@ -4,6 +4,8 @@
 
 Next.js 16 + React 19 com App Router e exportação estática, mantendo o backend PHP com SMTP autenticado. A identidade visual foi preservada: Manrope/Space Grotesk locais, fundos pretos com acentos verde-lima, capa animada, navegação desktop após a marca à esquerda, CTA à direita e menu móvel. Node.js é necessário no desenvolvimento e na build; a publicação estática continua compatível com a hospedagem PHP existente, sem servidor Node em produção.
 
+A versão principal reúne os textos e a apresentação personalizados com o formulário de contato. As chamadas dos cases, serviços e soluções abrem o formulário com o assunto selecionado. O envio mantém sessão/CSRF, Turnstile, prevenção de duplicidade e preservação do preenchimento em caso de falha. O contexto de navegação continua opcional e depende de consentimento próprio.
+
 ## Desenvolvimento
 
 Requisitos: Node.js 22 ou superior e PHP >= 8.2. Instale as dependências e inicie o ambiente:
@@ -37,6 +39,7 @@ As rotas ficam em `app/`, a estrutura visual em `components/` e o conteúdo edit
 | --- | --- |
 | `site/home.mjs` | Hero, introduções, chamadas e textos específicos da home |
 | `site/capabilities.mjs` | Os quatro cards de serviços da home (`capabilities`) |
+| `site/contact.mjs` | Textos, rótulos e mensagens do formulário de contato |
 | `site/projects.mjs` | Cases, capas, links, ordem e visibilidade |
 | `site/case-notes.mjs` | Decisões, tecnologias, estágio e limites dos cases |
 | `site/services.mjs` | Páginas de serviços e perguntas frequentes |
@@ -79,7 +82,7 @@ O JSON pode conter apenas os campos que você quer substituir. Objetos são comb
 
 Para obter o formato completo, execute `npm run content:export -- /tmp/conteudo.json`. A fonte externa é consultada uma vez na preparação do build/dev, validada e salva em um snapshot local ignorado pelo Git. HTML, metadados e scripts usam esse mesmo conteúdo. A publicação continua estática: mudanças no CMS exigem novo build e publicação. No desenvolvimento, alterações no arquivo JSON configurado também reiniciam a prévia automaticamente. Erros na fonte interrompem a geração, sem publicar silenciosamente conteúdo antigo.
 
-Valide o adaptador com `npm run test:content`.
+Valide o adaptador com `npm run test:content`. Os rótulos das opções do formulário podem mudar; seus valores seguem o contrato de `lib/contact-contract.mjs` e do backend PHP. Interesses inválidos em chamadas de projetos, serviços ou soluções interrompem o build.
 
 `npm run build` executa o Next, gera `out/` e prepara `dist/` com os arquivos estáticos, backend PHP, sitemap, robots, 404 e regras Apache. A API tem fonte em `server/api/`; ela é copiada após a exportação e não fica em `public/`, evitando servir código PHP como asset no Next. `public/projetos.js` é gerado a partir do catálogo. Os HTMLs, `.htaccess`, `404.html` da raiz e `site/generated.json` também são saídas geradas: não os edite manualmente. `scripts/build-site.mjs` coordena a build, sem templates HTML. As datas editoriais continuam explícitas no conteúdo; não as atualize artificialmente.
 
@@ -104,7 +107,8 @@ A hospedagem mantém o certificado ativo; o HTTPS é forçado pelas regras do pr
 | `site/*.mjs` | Conteúdo editorial por área; `index.mjs` reúne a fonte local e `content.mjs` mantém compatibilidade |
 | `lib/content-source.mjs`, `lib/content.mjs` | Seleção e validação da fonte de conteúdo; interface de leitura para páginas e scripts |
 | `public/styles.css`, `public/assets/` | Design system aprovado, imagens, fontes e marca |
-| `public/site.js`, `public/internal.js` | Filtros, fichas, galerias, menu e envio assíncrono do formulário |
+| `public/site.js`, `public/internal.js` | Filtros, fichas, galerias e menu |
+| `public/contact.js`, `components/contact-section.jsx` | Formulário e envio assíncrono, com segurança e mensagens vindas do conteúdo |
 | `server/api/` | Validação, sessão/CSRF, Turnstile, métricas, limites, idempotência e envio PHP |
 | `server/composer.json`, `composer.lock` | Dependência SMTP fixa; vendor instalado fora da pasta pública |
 | `server/contact-config.example.php` | Exemplo sem segredos, para configurar somente fora da raiz pública |

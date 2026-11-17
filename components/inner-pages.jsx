@@ -1,8 +1,9 @@
 import {
-  projects, services, articles, caseNotes, updated, serviceUrl, articleUrl, absoluteAsset, ui, formatText, siteSettings,
+  projects, services, articles, caseNotes, updated, serviceUrl, articleUrl, absoluteAsset, ui, formatText, siteSettings, contactUrl,
   serviceMeta, portfolioMeta, guidesMeta, notFoundMeta, getServiceMeta, getProjectMeta, getArticleMeta,
 } from '../lib/content.mjs';
 import { ProjectCover, ProjectCard, ProjectGrid, GuideCards } from './projects.jsx';
+import { ContactCta } from './contact-cta.jsx';
 
 function Arrow() {
   return <svg aria-hidden="true"><use href="#i-up" /></svg>;
@@ -19,6 +20,7 @@ export function PageHeading({ meta }) {
   return <><Breadcrumbs items={meta.crumbs} /><div className="page-heading">
     <p className="eyebrow">{meta.label || ui.pages.defaultLabel}</p>
     <h1>{meta.h1}</h1><p className="page-lead">{meta.lead}</p>
+    {meta.type === 'service' ? <div className="hero-actions"><a className="button button-lime" href={contactUrl(meta.interest)}>{ui.contact.serviceAction} <Arrow /></a></div> : null}
     {meta.type === 'article' ? <p className="article-byline">{ui.pages.articleByline}{' '}<time dateTime={published}>{new Intl.DateTimeFormat(siteSettings.locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${published}T12:00:00Z`))}</time></p> : null}
   </div></>;
 }
@@ -53,6 +55,7 @@ export function ServicesIndex() {
       <p>{service.lead}</p><a className="text-link" href={serviceUrl(service)}>{ui.services.readMore}</a>
     </article>)}</div>
     <Section title={ui.services.portfolioTitle}><p>{ui.services.portfolioDescription}</p><a className="text-link" href="/projetos/">{ui.services.projectsLink}</a><a className="text-link" href="/guias/">{ui.services.guidesLink}</a></Section>
+    <ContactCta text={ui.contact.servicesDescription} interest="Quero ajuda para definir" />
   </InnerPage>;
 }
 
@@ -63,6 +66,7 @@ export function ServicePage({ service }) {
     <Section title={ui.services.relatedProjectsTitle}><ProjectGrid ids={service.projects} /></Section>
     <Section title={ui.services.faqTitle}><FaqList items={service.faq} /></Section>
     <Section title={ui.services.relatedServicesTitle}><ServiceLinks slugs={service.related} /><p><a className="text-link" href={articleUrl(article)}>{formatText(ui.common.namedLink, { name: article.name })}</a></p></Section>
+    <ContactCta text={service.cta} interest={service.interest} />
   </InnerPage>;
 }
 
@@ -72,6 +76,7 @@ export function ProjectsIndex() {
       <button key={id} type="button" data-portfolio-filter={id} aria-pressed={id === 'todos'}>{label}</button>
     )}</div><p className="project-count" data-portfolio-count="" aria-live="polite">{formatText(projects.length === 1 ? ui.common.projectCount.one : ui.common.projectCount.other, { count: projects.length })}</p></div>
     <div className="project-grid" data-portfolio-grid="">{projects.map(project => <ProjectCard key={project.id} project={project} />)}</div>
+    <ContactCta text={ui.contact.portfolioDescription} interest="Quero ajuda para definir" />
   </InnerPage>;
 }
 
@@ -118,6 +123,7 @@ export function ProjectPage({ project }) {
     </div>
     {project.gallery ? <ProjectGallery images={project.gallery} /> : null}
     <Section title={ui.projects.relatedTitle}><p>{ui.projects.relatedDescription}</p><ServiceLinks slugs={selectedServices} /></Section>
+    <ContactCta text={project.closing} interest={project.interest} actionLabel={project.cta} />
     <Section title={ui.projects.moreTitle}><a className="text-link" href="/projetos/">{ui.projects.moreLink}</a></Section>
   </InnerPage>;
 }
@@ -125,6 +131,7 @@ export function ProjectPage({ project }) {
 export function GuidesIndex() {
   return <InnerPage meta={guidesMeta}><GuideCards />
     <Section title={ui.guides.indexRelatedTitle}><a className="text-link" href="/projetos/">{ui.guides.projectsLink}</a><a className="text-link" href="/servicos/">{ui.guides.servicesLink}</a></Section>
+    <ContactCta text={ui.contact.guidesDescription} interest="Quero ajuda para definir" />
   </InnerPage>;
 }
 
@@ -135,6 +142,7 @@ export function GuidePage({ article }) {
     <Section title={ui.guides.relatedServicesTitle}><ServiceLinks slugs={article.related} /></Section>
     <Section title={ui.guides.examplesTitle}><ProjectGrid ids={article.projects} /></Section>
     <Section title={ui.guides.moreTitle}><a className="text-link" href={articleUrl(nextArticle)}>{formatText(ui.common.namedLink, { name: nextArticle.name })}</a></Section>
+    <ContactCta text={article.cta} interest="Site profissional" />
   </InnerPage>;
 }
 

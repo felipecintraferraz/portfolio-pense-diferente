@@ -6,9 +6,9 @@ function pageFor(path) {
   return page;
 }
 const journeys = [
-  { slug: "apresentar-meu-negocio", projects: ["linave", "autokar", "dpv"] },
-  { slug: "organizar-pedidos-e-informacoes", projects: ["nagomi"] },
-  { slug: "reduzir-tarefas-repetitivas", projects: ["garimpbot", "argosbase"] },
+  { slug: "apresentar-meu-negocio", projects: ["linave", "autokar", "dpv"], interest: "Site profissional", secondaryInterest: "Página de venda" },
+  { slug: "organizar-pedidos-e-informacoes", projects: ["nagomi"], interest: "Sistema ou plataforma" },
+  { slug: "reduzir-tarefas-repetitivas", projects: ["garimpbot", "argosbase"], interest: "Automação ou integração" },
 ];
 
 function visitPage(path) {
@@ -31,12 +31,12 @@ for (const viewport of [
       cy.intercept({ url: /^https?:\/\//, middleware: true }, (req) => {
         if (!["127.0.0.1", "localhost"].includes(new URL(req.url).hostname)) req.reply({ statusCode: 503, body: "" });
       });
-      cy.intercept("**/api/contato.php", { statusCode: 503, body: { ok: false } }).as("contact");
+      cy.intercept("GET", "**/api/contato.php", { statusCode: 200, body: { ok: true, token: "csrf-journey-test", turnstile: { enabled: false } } }).as("prepareContact");
+      cy.intercept("POST", "**/api/contato.php", { statusCode: 200, body: { ok: true, message: "Solicitação sintética aceita." } }).as("contactSubmission");
     });
 
     afterEach(() => {
-      cy.get("@contact.all").should("have.length", 0);
-      cy.get('form, a[href^="mailto:"], a[href^="tel:"], a[href*="#contato"]').should("not.exist");
+      cy.get("@contactSubmission.all").should("have.length", 0);
     });
 
     for (const journey of journeys) {
@@ -52,7 +52,8 @@ for (const viewport of [
           cy.get(`[data-solution-project="${id}"] a`).should("have.attr", "href").and("match", /^\/projetos\//);
         }
         cy.get("body").should(($body) => expect($body[0].scrollWidth).to.be.at.most(viewport.width));
-        cy.get("[data-solution-contact], [data-solution-secondary]").should("not.exist");
+        cy.get('[data-solution-contact]').should('have.attr', 'href', `/?servico=${encodeURIComponent(journey.interest)}#contato`);
+        if (journey.secondaryInterest) cy.get('[data-solution-secondary]').should('have.attr', 'href', `/?servico=${encodeURIComponent(journey.secondaryInterest)}#contato`);
         if (Cypress.expose("captureNeeds")) {
           if (viewport.width > 1280) cy.viewport(1280, viewport.height);
           cy.document().then((doc) => doc.fonts.ready);
@@ -63,6 +64,16 @@ for (const viewport of [
           cy.screenshot(`${journey.slug}-${viewport.name}-exemplo`, { capture: "viewport" });
           if (viewport.width > 1280) cy.viewport(viewport.width, viewport.height);
         }
+      });
+
+      it(`leva o assunto de ${journey.slug} ao formulário`, () => {
+        visitPage(`/solucoes/${journey.slug}/`);
+        cy.get('[data-solution-contact]').click();
+        cy.location('pathname').should('eq', '/');
+        cy.location('hash').should('eq', '#contato');
+        cy.window().its('pdContact').should('exist');
+        cy.get('#interesse').should('have.value', journey.interest);
+        cy.get('#brief-form').should('be.visible');
       });
     }
 

@@ -12,8 +12,9 @@ import services from './services.mjs';
 import caseNotes from './case-notes.mjs';
 import articles from './articles.mjs';
 import solutions from './solutions.mjs';
+import contact from './contact.mjs';
 
 export default {
   settings, media, home, capabilities, navigation, privacy, ui, pages,
-  projects, services, caseNotes, articles, solutions,
+  projects, services, caseNotes, articles, solutions, contact,
 };

@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { ProjectCard } from './projects';
+import { ContactSection } from './contact-section';
 import { projects, solutions, homeContent, capabilities, ui, formatText } from '../lib/content.mjs';
 
 function HeadingLines({ lines }) {
@@ -115,6 +116,7 @@ function HomeProjectDialogs() {
         <p id="case-intro" className="case-intro"></p>
         <div className="case-detail"><div><h3>{ui.projects.startingPointTitle}</h3><p id="case-objective"></p></div><div><h3>{ui.projects.approachTitle}</h3><p id="case-approach"></p></div></div>
         <div id="case-extra"></div>
+        <div id="case-conversation" className="case-explanation" hidden><p id="case-closing"></p><a className="button button-lime" id="case-contact" href="#contato"></a></div>
         <p id="case-private" className="private-notice" hidden>{homeContent.dialogs.project.privateNotice}</p>
         <div className="case-footer"><a className="button button-dark" id="case-url" target="_blank" rel="noopener noreferrer">{ui.projects.modalSiteLink} <svg><use href="#i-up"></use></svg></a><span id="case-domain"></span></div>
       </div>
@@ -134,6 +136,7 @@ export function HomePage() {
       <HomeHero />
       <HomeProjects />
       <HomeCapabilities />
+      <ContactSection />
     </main>
     <HomeProjectDialogs />
   </>;

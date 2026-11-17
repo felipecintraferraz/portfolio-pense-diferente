@@ -12,11 +12,15 @@ export const navigationContent = {
   topHref: '#topo',
   skipLink: { href: '#conteudo', label: 'Ir para o conteúdo' },
   menu: { label: 'Principal' },
+  contactAction: 'Falar sobre meu projeto',
   primaryLinks: [
     { href: '/projetos/', label: 'Projetos' },
     { href: '/servicos/', label: 'O que fazemos' },
+    { href: '/#contato', label: 'Vamos conversar' },
   ],
   footer: {
+    location: 'Pense Diferente · Juiz de Fora, MG',
+    contactAction: 'Conte o que você precisa resolver',
     links: [
       { href: '/guias/', label: 'Guias' },
       { href: '/privacidade.html', label: 'Política de privacidade' },
