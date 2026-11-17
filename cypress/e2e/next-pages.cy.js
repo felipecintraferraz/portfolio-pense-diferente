@@ -46,9 +46,9 @@ beforeEach(() => {
   consoleSpies = [];
   cy.viewport(1440, 1000);
   cy.on("window:before:load", watchConsole);
-  cy.intercept("POST", "**/api/metricas.php", { statusCode: 202, body: { ok: true } });
-  cy.intercept("GET", "**/api/contato.php", { statusCode: 200, body: { ok: true, token: "csrf-pages-test", turnstile: { enabled: false } } }).as("prepareContact");
-  cy.intercept("POST", "**/api/contato.php", { statusCode: 200, body: { ok: true, message: "Solicitação sintética aceita." } }).as("contactSubmission");
+  cy.intercept("POST", "**/api/metricas", { statusCode: 202, body: { ok: true } });
+  cy.intercept("GET", "**/api/contato", { statusCode: 200, body: { ok: true, token: "csrf-pages-test", turnstile: { enabled: false } } }).as("prepareContact");
+  cy.intercept("POST", "**/api/contato", { statusCode: 200, body: { ok: true, message: "Solicitação sintética aceita." } }).as("contactSubmission");
 });
 
 afterEach(() => {

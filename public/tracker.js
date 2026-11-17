@@ -20,7 +20,7 @@
     const events = queue.splice(0,12);
     const controller = new AbortController();
     pending.add(controller);
-    fetch('/api/metricas.php', {method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({page,events})}).catch(() => {}).finally(() => pending.delete(controller));
+    fetch('/api/metricas', {method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({page,events})}).catch(() => {}).finally(() => pending.delete(controller));
     if (queue.length) timer = setTimeout(flush,1200);
   }
   function event(name,target='') {

@@ -7,7 +7,7 @@ for (const viewport of [
   describe(`Fechamento das fichas de projeto — ${viewport.name}`, () => {
     beforeEach(() => {
       cy.viewport(viewport.width, viewport.height);
-      cy.intercept("POST", "**/api/metricas.php", { statusCode: 202, body: { ok: true } });
+      cy.intercept("POST", "**/api/metricas", { statusCode: 202, body: { ok: true } });
       cy.visit("/");
       cy.get("[data-privacy-reject]").click();
       cy.get("#project-grid .card-hit").should("have.length.greaterThan", 0);

@@ -31,8 +31,8 @@ for (const viewport of [
       cy.intercept({ url: /^https?:\/\//, middleware: true }, (req) => {
         if (!["127.0.0.1", "localhost"].includes(new URL(req.url).hostname)) req.reply({ statusCode: 503, body: "" });
       });
-      cy.intercept("GET", "**/api/contato.php", { statusCode: 200, body: { ok: true, token: "csrf-journey-test", turnstile: { enabled: false } } }).as("prepareContact");
-      cy.intercept("POST", "**/api/contato.php", { statusCode: 200, body: { ok: true, message: "Solicitação sintética aceita." } }).as("contactSubmission");
+      cy.intercept("GET", "**/api/contato", { statusCode: 200, body: { ok: true, token: "csrf-journey-test", turnstile: { enabled: false } } }).as("prepareContact");
+      cy.intercept("POST", "**/api/contato", { statusCode: 200, body: { ok: true, message: "Solicitação sintética aceita." } }).as("contactSubmission");
     });
 
     afterEach(() => {

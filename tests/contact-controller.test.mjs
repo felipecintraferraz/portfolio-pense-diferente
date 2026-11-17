@@ -38,7 +38,7 @@ function controller({ getResponses = [ready()], postResponses = [accepted()], tu
     return node;
   };
   const form = element('brief-form');
-  form.action = 'https://pensediferente.tec.br/api/contato.php';
+  form.action = 'https://pensediferente.tec.br/api/contato';
   form.reportValidity = () => true;
   form.reset = () => { resets++; Object.assign(values, defaults); };
   element('brief-submit').disabled = true;
@@ -114,7 +114,7 @@ test('JSON submit includes CSRF and keeps its UUID and fields after 503, resetti
   const entered = structuredClone(browser.values);
   await browser.submit();
   const first = browser.postCalls()[0];
-  assert.equal(first.url, 'https://pensediferente.tec.br/api/contato.php');
+  assert.equal(first.url, 'https://pensediferente.tec.br/api/contato');
   assert.equal(first.options.credentials, 'same-origin');
   assert.equal(first.options.headers['Content-Type'], 'application/json');
   assert.equal(first.options.headers['X-CSRF-Token'], 'synthetic-csrf-token');

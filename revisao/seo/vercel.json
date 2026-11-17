@@ -1,0 +1,10 @@
+{
+  "checks": 3581,
+  "passed": true,
+  "pages": 30,
+  "cases": 15,
+  "reachable": 30,
+  "snapshots": 4,
+  "baseUrl": "http://127.0.0.1:8081",
+  "failures": []
+}

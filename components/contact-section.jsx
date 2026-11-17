@@ -14,7 +14,7 @@ export function ContactSection() {
           <div className="contact-note"><i></i> {contact.section.note}</div>
           <a className="contact-email" href={emailHref}>{contact.email}</a>
         </div>
-        <form className="contact-form" id="brief-form" data-clarity-mask="true" action="/api/contato.php" method="post">
+        <form className="contact-form" id="brief-form" data-clarity-mask="true" action="/api/contato" method="post">
           <h3>{copy.title}</h3>
           <p className="form-intro">{copy.intro}</p>
           <label htmlFor="nome">{copy.fields.nome.label}</label>

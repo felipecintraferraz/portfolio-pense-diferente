@@ -1,0 +1,66 @@
+{
+  "baseMain": "6654c21b3dfeb85edfc5044670688d9b926f5348",
+  "branch": "vercel",
+  "node": "22.23.5",
+  "build": {
+    "command": "node scripts/build-site.mjs",
+    "passed": true
+  },
+  "serverTests": {
+    "command": "PD_TEST_DATABASE_URL=<isolated-local-postgres> node --test --test-reporter=spec tests/server-*.test.mjs",
+    "passed": true,
+    "tests": 33,
+    "skipped": 0,
+    "smtpChildTests": 6,
+    "coverage": [
+      "PostgreSQL real; concorrência, limites, deduplicação e retenção",
+      "SMTP TLS autenticado com certificado verificado, sem e-mail externo",
+      "Next de produção via HTTP real: CSRF, contato, aliases, métricas e painel",
+      "Falha antes/depois de DATA; bloqueio de reenvios incertos",
+      "Importação SQLite somente leitura, atômica e idempotente",
+      "Turnstile simulado com validação de hostname/action e rejeição de replay"
+    ]
+  },
+  "editorialPrivacyAndClientTests": {
+    "passed": true,
+    "node": "22.23.5"
+  },
+  "seo": {
+    "checks": 3581,
+    "passed": true,
+    "pages": 30,
+    "cases": 15,
+    "reachable": 30,
+    "snapshots": 4,
+    "baseUrl": "http://127.0.0.1:8081",
+    "failures": []
+  },
+  "http": {
+    "baseUrl": "http://127.0.0.1:8081",
+    "checks": 117,
+    "passed": true,
+    "failures": []
+  },
+  "limitations": [
+    "Cypress e inspeção visual em navegador não executados; specs atualizados e sintaxe validada",
+    "Sem deploy, provisionamento de banco, SMTP real, alteração DNS ou validação de Turnstile real",
+    "Importação de dados reais não executada; utilitários e testes sintéticos disponíveis"
+  ],
+  "isolation": {
+    "externalEmailsSent": 0,
+    "externalDatabaseWrites": 0,
+    "mainModified": false,
+    "legacyPrivateDirectoryAccessed": false,
+    "legacyPrivateFilesModified": false
+  },
+  "databaseMigrations": {
+    "node": "22.23.5",
+    "passed": true,
+    "applied": [
+      "001-contact.sql",
+      "002-metrics.sql",
+      "003-legacy-import.sql"
+    ],
+    "target": "isolated-local-postgres"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "baseUrl": "http://127.0.0.1:8081",
+  "checks": 117,
+  "passed": true,
+  "failures": []
+}

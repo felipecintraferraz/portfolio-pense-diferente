@@ -31,7 +31,7 @@ function expectProjectDetails(project) {
 }
 
 function expectContactForm() {
-  cy.get('#brief-form').should('have.attr', 'action', '/api/contato.php')
+  cy.get('#brief-form').should('have.attr', 'action', '/api/contato')
     .and('have.attr', 'method', 'post').and('have.attr', 'data-clarity-mask', 'true');
   cy.get('.contact-email').should('have.attr', 'href', `mailto:${contactCopy.email}`)
     .and('have.text', contactCopy.email);
@@ -47,8 +47,8 @@ for (const viewport of [
   describe(`Portfólio e contato — ${viewport.name}`, () => {
     beforeEach(() => {
       cy.viewport(viewport.width, viewport.height);
-      cy.intercept("GET", "**/api/contato.php", { statusCode: 200, body: { ok: true, token: 'csrf-contact-test', turnstile: { enabled: false } } }).as("prepareContact");
-      cy.intercept("POST", "**/api/contato.php", { statusCode: 200, body: { ok: true, message: 'Solicitação sintética aceita.' } }).as("contactSubmission");
+      cy.intercept("GET", "**/api/contato", { statusCode: 200, body: { ok: true, token: 'csrf-contact-test', turnstile: { enabled: false } } }).as("prepareContact");
+      cy.intercept("POST", "**/api/contato", { statusCode: 200, body: { ok: true, message: 'Solicitação sintética aceita.' } }).as("contactSubmission");
       cy.visit("/");
       cy.window().its("pdPrivacy").should("exist");
       cy.get("[data-privacy-reject]").click();

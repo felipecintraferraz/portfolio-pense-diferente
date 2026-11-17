@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Run against a fully staged, immutable release. This script never sends email.
 set -euo pipefail
+if [[ -f "$(dirname "$0")/../vercel.json" ]]; then
+  echo 'Esta branch usa Vercel. A ativação de releases Apache pertence à main.' >&2
+  exit 1
+fi
 pd_root="${1:?Usage: activate-release.sh DOMAIN_ROOT RELEASE_ID}"
 pd_release="${2:?Missing release ID}"
 [[ "$pd_root" = /* && "$pd_release" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$ ]]

@@ -2,7 +2,7 @@
   "name": "portfolio-pense-diferente",
   "private": true,
   "engines": {
-    "node": ">=22.0.0"
+    "node": "22.x"
   },
   "scripts": {
     "predev": "node scripts/prepare-public.mjs",
@@ -11,15 +11,23 @@
     "content:export": "node scripts/export-content.mjs",
     "test:content": "node --test tests/content-source.test.mjs",
     "test:contact-client": "node --test tests/contact-controller.test.mjs",
-    "start": "npm run preview",
-    "preview": "php -S 127.0.0.1:8081 -t dist",
+    "start": "next start",
+    "preview": "next start --hostname 127.0.0.1 --port 8081",
+    "db:migrate": "node scripts/migrate-database.mjs",
+    "metrics:password": "node scripts/setup-metrics.mjs",
+    "test:server": "node --test tests/server-*.test.mjs",
+    "test:vercel-http": "node scripts/vercel-http-check.mjs",
     "test:seo": "python3 scripts/seo-check.py",
     "test:privacy": "node --test tests/privacy-config.test.mjs",
     "test:e2e": "cypress run",
     "test:e2e:open": "cypress open"
   },
   "dependencies": {
+    "@next/env": "16.4.6",
+    "@vercel/functions": "3.11.3",
     "next": "16.4.6",
+    "nodemailer": "10.6.0",
+    "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

@@ -25,17 +25,17 @@ describe('Envio do formulário com respostas sintéticas', () => {
     cy.intercept({ url: /^https?:\/\//, middleware: true }, (request) => {
       if (!['127.0.0.1', 'localhost'].includes(new URL(request.url).hostname)) request.reply({ statusCode: 503, body: '' });
     });
-    cy.intercept('GET', '**/api/contato.php', {
+    cy.intercept('GET', '**/api/contato', {
       statusCode: 200,
       body: { ok: true, token: csrfToken, turnstile: { enabled: false } },
     }).as('prepareContact');
-    cy.intercept('POST', '**/api/metricas.php', { statusCode: 202, body: { ok: true } });
+    cy.intercept('POST', '**/api/metricas', { statusCode: 202, body: { ok: true } });
   });
 
   it('mantém o UUID no retry, preserva o rascunho em 503 e limpa apenas após sucesso', () => {
     let attempts = 0;
     let originalRequestId;
-    cy.intercept('POST', '**/api/contato.php', (request) => {
+    cy.intercept('POST', '**/api/contato', (request) => {
       attempts += 1;
       request.reply(attempts < 3
         ? { statusCode: 503, body: { ok: false, message: 'Falha sintética para testar a nova tentativa.' } }
@@ -82,8 +82,8 @@ describe('Envio do formulário com respostas sintéticas', () => {
   });
 
   it('mantém o envio bloqueado quando a preparação falha', () => {
-    cy.intercept('GET', '**/api/contato.php', { statusCode: 503, body: { ok: false } }).as('unavailableContact');
-    cy.intercept('POST', '**/api/contato.php', { statusCode: 200, body: { ok: true } }).as('contactSubmission');
+    cy.intercept('GET', '**/api/contato', { statusCode: 503, body: { ok: false } }).as('unavailableContact');
+    cy.intercept('POST', '**/api/contato', { statusCode: 200, body: { ok: true } }).as('contactSubmission');
     visitContact();
     cy.wait('@unavailableContact');
     fillContact();

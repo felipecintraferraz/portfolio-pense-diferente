@@ -6,6 +6,7 @@ import { assetUrl } from '../lib/assets.mjs';
 import { structuredData } from '../lib/seo.mjs';
 import { navigation, ui, contact, contactUrl } from '../lib/content.mjs';
 import { Fragment } from 'react';
+import { headers } from 'next/headers';
 
 export function Brand({ href = navigation.homeHref }) {
   return <a className="brand" href={href} title={navigation.brand.title}>
@@ -36,14 +37,15 @@ export function SiteFooter({ home = false }) {
     <a className="text-link light" href={home ? '#contato' : contactUrl()}>{navigation.footer.contactAction} <svg aria-hidden="true"><use href="#i-up" /></svg></a>
   </div></footer>;
 }
-export function SiteShell({ meta, home = false, children }) {
+export async function SiteShell({ meta, home = false, children }) {
+  const nonce = (await headers()).get('x-nonce');
   const settings = getPrivacySettings();
   const scripts = ['privacy-config.js', 'privacy-vendors.js', 'privacy.js', 'interface-content.js',
     ...(!meta.noindex ? ['tracker.js'] : []), ...(home ? ['projetos.js', 'contact.js', 'site.js'] : ['internal.js'])].map(assetUrl);
   return <>
     <SymbolLibrary /><SiteHeader home={home} />{children}<SiteFooter home={home} />
     <PrivacyDialog settings={settings} />
-    {!meta.noindex && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(meta) }} />}
+    {!meta.noindex && <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(meta) }} />}
     <SiteRuntime scripts={scripts} home={home} />
   </>;
 }

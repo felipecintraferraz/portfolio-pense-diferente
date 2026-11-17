@@ -1,4 +1,4 @@
-// Build the React application, then package its static export for Apache + PHP.
+// Build Next's native Node/Vercel output. No PHP/static-export packaging.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,4 +17,3 @@ function run(script, args = []) {
 
 run(path.join(root, 'scripts/prepare-public.mjs'));
 run(fileURLToPath(import.meta.resolve('next/dist/bin/next')), ['build']);
-run(path.join(root, 'scripts/export-site.mjs'));

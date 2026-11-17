@@ -1,5 +1,7 @@
 # Documentação do projeto
 
+Na branch `vercel`, a operação atual usa Next.js/Node.js e PostgreSQL. Consulte [Vercel](vercel.md), [Manutenção e publicação](manutencao-e-publicacao.md) e o [README atual](../README.md). A análise de Apache/PHP abaixo é histórica e não descreve o runtime desta branch.
+
 Análise consolidada em **5 de novembro de 2026**, referente ao commit **`d506e55`**. O repositório foi atualizado durante a leitura; os documentos desta análise foram revistos para refletir a versão expandida, com 14 projetos e backend de contato PHP/SMTP.
 
 ## Estado atual após a integração

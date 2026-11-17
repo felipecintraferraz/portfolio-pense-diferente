@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Deploy only the public app; keep unrelated files and the existing Git checkout.
 set -euo pipefail
+if [[ -f "$(dirname "$0")/../vercel.json" ]]; then
+  echo 'Esta branch usa Vercel. Veja docs/vercel.md; o deploy Apache pertence à main.' >&2
+  exit 1
+fi
 cd "$(dirname "$0")/.."
 # HTML, sitemap and routes must match the current editorial sources and flags.
 node scripts/build-site.mjs

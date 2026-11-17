@@ -35,13 +35,6 @@ function launch(command, args, env = process.env, isNext = false) {
   });
   return child;
 }
-// PHP remains outside public/: Next never exposes its source as a static asset.
-if (!process.env.PD_PHP_ORIGIN) {
-  launch('php', ['-S', '127.0.0.1:8082', '-t', 'server'], {
-    ...process.env,
-    PD_PRIVATE_DIR: process.env.PD_PRIVATE_DIR || path.join(root, '.private'),
-  });
-}
 function startNext() {
   nextProcess = launch(process.execPath, ['node_modules/next/dist/bin/next', 'dev', ...process.argv.slice(2)], {
     ...process.env, NEXT_TELEMETRY_DISABLED: '1',

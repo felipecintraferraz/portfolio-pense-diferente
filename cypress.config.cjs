@@ -5,7 +5,7 @@ const { defineConfig } = require("cypress");
 
 // Read the completed build so editorial changes do not require copying text into tests.
 // The catalog and interface data are classic scripts, not CommonJS modules.
-const catalogPath = path.join(__dirname, "dist", "projetos.js");
+const catalogPath = path.join(__dirname, "public", "projetos.js");
 const projectRecords = vm.runInNewContext(
   `${readFileSync(catalogPath, "utf8")}\nprojectData.filter(project => project.visible !== false);`,
   {},
@@ -13,7 +13,7 @@ const projectRecords = vm.runInNewContext(
 );
 const projectCases = projectRecords.map(({ id, title }) => ({ id, title }));
 const { pages } = JSON.parse(readFileSync(path.join(__dirname, "site", "generated.json"), "utf8"));
-const interfacePath = path.join(__dirname, "dist", "interface-content.js");
+const interfacePath = path.join(__dirname, "public", "interface-content.js");
 const interfaceContext = { window: {} };
 vm.runInNewContext(readFileSync(interfacePath, "utf8"), interfaceContext, { filename: interfacePath });
 const uiCopy = interfaceContext.window.pdInterfaceContent;
