@@ -1,4 +1,33 @@
-const projects = Cypress.expose("projectCases");
+const projects = Cypress.expose("projectRecords");
+const pages = Cypress.expose("pages");
+const uiCopy = Cypress.expose("uiCopy");
+
+function projectFor(id) {
+  const project = projects.find((item) => item.id === id);
+  if (!project) throw new Error(`Projeto da build ausente: ${id}`);
+  return project;
+}
+function pageFor(path) {
+  const page = pages.find((item) => item.url === path);
+  if (!page) throw new Error(`Metadados da build ausentes para ${path}`);
+  return page;
+}
+function expectProjectCopy(project) {
+  cy.get("#case-intro").should("have.text", project.summary).and("not.be.empty");
+  cy.get("#case-objective").should("have.text", project.objective).and("not.be.empty");
+  cy.get("#case-approach").should("have.text", project.approach).and("not.be.empty");
+}
+function expectProjectDetails(project) {
+  const offset = project.evolution?.length ? 1 : 0;
+  const details = project.details || [];
+  cy.get("#case-extra .case-explanation").should("have.length", offset + details.length);
+  for (const [index, [title, text]] of details.entries()) {
+    cy.get("#case-extra .case-explanation").eq(offset + index).within(() => {
+      cy.get("h3").should("have.text", title);
+      cy.get("p").should("have.text", text);
+    });
+  }
+}
 
 function expectNoContact() {
   cy.get('form, #contato, #case-contact, a[href^="mailto:"], a[href^="tel:"], a[href*="#contato"]').should("not.exist");
@@ -34,46 +63,42 @@ for (const viewport of [
       it(`mantém a ficha e o case de ${project.title} sem chamada de contato`, () => {
         cy.get(`#project-grid .card-hit[data-project="${project.id}"]`).click();
         cy.get("#case-title").should("have.text", project.title);
-        cy.get("#case-objective").should("not.be.empty");
-        cy.get("#case-approach").should("not.be.empty");
+        expectProjectCopy(project);
         expectNoContact();
-        cy.get("#case-full-page").should("have.attr", "href").and("match", /^\/projetos\//);
+        cy.get("#case-full-page").should("have.text", uiCopy.projects.fullCaseLink);
+        cy.get("#case-full-page").should("have.attr", "href").and("eq", project.casePath).and("match", /^\/projetos\//);
         cy.get("#case-full-page").click();
-        cy.get("main h1").should("have.text", project.title);
-        cy.get("main").should("contain.text", "Estágio e limites do case");
+        cy.get("main h1").should("have.text", pageFor(project.casePath).h1);
+        cy.get("main").should("contain.text", uiCopy.projects.stageTitle);
         expectNoContact();
       });
     }
 
     it("apresenta o Código DPV como uma landing page de vendas", () => {
+      const project = projectFor("dpv");
       cy.get('#project-grid .card-hit[data-project="dpv"]').click();
-      cy.get("#case-intro").should("contain.text", "landing page de vendas");
-      cy.get("#case-objective").should("contain.text", "livro de Leonardo Santos");
-      cy.get("#case-approach").should("contain.text", "dúvidas finais");
-      cy.get("#case-extra").should("contain.text", "Uma página com propósito");
+      expectProjectCopy(project);
+      expectProjectDetails(project);
     });
 
     it("apresenta o e-commerce e o preparo das mídias da Nagomi", () => {
+      const project = projectFor("nagomi");
       cy.get('#project-grid .card-hit[data-project="nagomi"]').click();
-      cy.get("#case-objective").should("contain.text", "solução completa de e-commerce");
-      cy.get("#case-approach").should("contain.text", "mídias enviadas pelo cliente")
-        .and("contain.text", "formato adequado para a produção das canecas");
+      expectProjectCopy(project);
+      expectProjectDetails(project);
       cy.get("#case-extra img").should("not.exist");
     });
 
     it("preserva os detalhes de Linave ao alternar entre fichas", () => {
+      const project = projectFor("linave");
       cy.get('#project-grid .card-hit[data-project="linave"]').click();
-      cy.get("#case-extra").should("contain.text", "CMS personalizado")
-        .and("contain.text", "cadastrar eventos e artigos")
-        .and("contain.text", "edição de textos com prévia")
-        .and("contain.text", "prepara as imagens para serem exibidas em diferentes tamanhos de tela")
-        .and("contain.text", "eventos futuros e passados")
-        .and("contain.text", "agenda personalizada também está em desenvolvimento")
-        .and("contain.text", "cortesia da Pense Diferente");
-      cy.get('#case-extra a').should("have.attr", "href", "https://links.linavevieira.med.br/")
+      expectProjectCopy(project);
+      expectProjectDetails(project);
+      cy.get('#case-extra a').should("have.attr", "href", project.relatedLink.url)
         .and("have.attr", "target", "_blank").and("have.attr", "rel", "noopener noreferrer");
       cy.get("#case-dialog .case-close").click();
       cy.get('#project-grid .card-hit[data-project="magnatas"]').click();
+      expectProjectCopy(projectFor("magnatas"));
       cy.get('#case-extra a').should("not.exist");
       expectNoContact();
     });

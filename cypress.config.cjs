@@ -3,17 +3,24 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { defineConfig } = require("cypress");
 
-// The site's catalog is a classic script, not a CommonJS module. Read only its
-// public IDs/titles so new visible projects automatically become isolated tests.
+// Read the completed build so editorial changes do not require copying text into tests.
+// The catalog and interface data are classic scripts, not CommonJS modules.
 const catalogPath = path.join(__dirname, "dist", "projetos.js");
-const projectCases = vm.runInNewContext(
-  `${readFileSync(catalogPath, "utf8")}\nprojectData.filter(project => project.visible !== false).map(({ id, title }) => ({ id, title }));`,
+const projectRecords = vm.runInNewContext(
+  `${readFileSync(catalogPath, "utf8")}\nprojectData.filter(project => project.visible !== false);`,
   {},
   { filename: catalogPath }
 );
+const projectCases = projectRecords.map(({ id, title }) => ({ id, title }));
+const { pages } = JSON.parse(readFileSync(path.join(__dirname, "site", "generated.json"), "utf8"));
+const interfacePath = path.join(__dirname, "dist", "interface-content.js");
+const interfaceContext = { window: {} };
+vm.runInNewContext(readFileSync(interfacePath, "utf8"), interfaceContext, { filename: interfacePath });
+const uiCopy = interfaceContext.window.pdInterfaceContent;
+if (!uiCopy) throw new Error("Interface da build ausente: execute npm run build antes do Cypress.");
 
 module.exports = defineConfig({
-  expose: { projectCases },
+  expose: { projectCases, projectRecords, pages, uiCopy },
   video: false,
   scrollBehavior: "center",
   e2e: {

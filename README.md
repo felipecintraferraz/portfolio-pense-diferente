@@ -29,7 +29,57 @@ Acesse `http://127.0.0.1:8081`. `npm start` também executa essa prévia. Não u
 
 ## Fonte e SEO
 
-As rotas ficam em `app/`; o conteúdo visual é JSX em `components/`. Cabeçalho, rodapé, capas, cards, breadcrumbs, chamadas para contato e os modelos de serviços, cases e guias são compartilhados. A home está dividida em componentes por seção. Edite `site/content.mjs` para os textos editoriais, `site/solutions.mjs` para os fluxos de necessidades e `site/projects.mjs` para o catálogo e sua visibilidade. `public/styles.css`, `public/assets/` e os scripts progressivos preservam a apresentação e as interações existentes.
+As rotas ficam em `app/`, a estrutura visual em `components/` e o conteúdo editável em `site/`. Os componentes leem os dados por `lib/content.mjs`; o adaptador em `lib/content-source.mjs` seleciona a fonte local ou externa. `public/styles.css`, `public/assets/` e os scripts progressivos cuidam da apresentação e das interações.
+
+### Onde editar o conteúdo
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `site/home.mjs` | Hero, introduções, chamadas e textos específicos da home |
+| `site/capabilities.mjs` | Os quatro cards de serviços da home (`capabilities`) |
+| `site/projects.mjs` | Cases, capas, links, ordem e visibilidade |
+| `site/case-notes.mjs` | Decisões, tecnologias, estágio e limites dos cases |
+| `site/services.mjs` | Páginas de serviços e perguntas frequentes |
+| `site/articles.mjs` | Guias e artigos |
+| `site/solutions.mjs` | Páginas de soluções e seus exemplos |
+| `site/interface.mjs` | Rótulos compartilhados, filtros, legendas e textos dos diálogos |
+| `site/navigation.mjs` | Marca, menu, links e rodapé |
+| `site/privacy.mjs` | Política e textos das preferências de privacidade |
+| `site/pages.mjs` | Títulos e descrições das páginas e textos de metadados |
+| `site/settings.mjs`, `site/media.mjs` | Configurações públicas, idioma e referências de mídia |
+
+Os arquivos exportam objetos e listas JavaScript sem JSX. `site/index.mjs` reúne esses dados; `site/content.mjs` mantém apenas exports de compatibilidade. Para trocar um texto, edite o módulo correspondente e execute `npm run build`. Durante `npm run dev`, alterações nos módulos de `site/` são aplicadas automaticamente. Não edite `site/generated.json`, `site/.cache/`, `public/interface-content.js` ou outros arquivos gerados.
+
+### Conteúdo de um arquivo externo ou CMS
+
+Sem configuração, o site usa os módulos locais. Para usar JSON externo, defina **uma** das opções no ambiente ou no `.env`:
+
+```dotenv
+PD_CONTENT_FILE=/caminho/para/conteudo.json
+# Alternativa: endpoint HTTP(S) que devolva JSON.
+# PD_CONTENT_URL=https://seu-cms.example/conteudo.json
+```
+
+O JSON pode conter apenas os campos que você quer substituir. Objetos são combinados com a fonte local; listas são substituídas inteiras. Exemplo:
+
+```json
+{
+  "home": {
+    "hero": {
+      "description": "O novo texto de apresentação do seu negócio."
+    }
+  },
+  "ui": {
+    "projects": {
+      "fullCaseLink": "Conheça este projeto →"
+    }
+  }
+}
+```
+
+Para obter o formato completo, execute `npm run content:export -- /tmp/conteudo.json`. A fonte externa é consultada uma vez na preparação do build/dev, validada e salva em um snapshot local ignorado pelo Git. HTML, metadados e scripts usam esse mesmo conteúdo. A publicação continua estática: mudanças no CMS exigem novo build e publicação. No desenvolvimento, alterações no arquivo JSON configurado também reiniciam a prévia automaticamente. Erros na fonte interrompem a geração, sem publicar silenciosamente conteúdo antigo.
+
+Valide o adaptador com `npm run test:content`.
 
 `npm run build` executa o Next, gera `out/` e prepara `dist/` com os arquivos estáticos, backend PHP, sitemap, robots, 404 e regras Apache. A API tem fonte em `server/api/`; ela é copiada após a exportação e não fica em `public/`, evitando servir código PHP como asset no Next. `public/projetos.js` é gerado a partir do catálogo. Os HTMLs, `.htaccess`, `404.html` da raiz e `site/generated.json` também são saídas geradas: não os edite manualmente. `scripts/build-site.mjs` coordena a build, sem templates HTML. As datas editoriais continuam explícitas no conteúdo; não as atualize artificialmente.
 
@@ -51,7 +101,8 @@ A hospedagem mantém o certificado ativo; o HTTPS é forçado pelas regras do pr
 | --- | --- |
 | `app/` | Rotas Next, metadados e geração das páginas estáticas |
 | `components/` | Componentes React da home, modelos internos, projetos, navegação e privacidade |
-| `site/content.mjs`, `site/solutions.mjs`, `site/projects.mjs` | Conteúdo editorial, jornadas, catálogo, estágio, capacidades, limites e visibilidade |
+| `site/*.mjs` | Conteúdo editorial por área; `index.mjs` reúne a fonte local e `content.mjs` mantém compatibilidade |
+| `lib/content-source.mjs`, `lib/content.mjs` | Seleção e validação da fonte de conteúdo; interface de leitura para páginas e scripts |
 | `public/styles.css`, `public/assets/` | Design system aprovado, imagens, fontes e marca |
 | `public/site.js`, `public/internal.js` | Filtros, fichas, galerias, menu e envio assíncrono do formulário |
 | `server/api/` | Validação, sessão/CSRF, Turnstile, métricas, limites, idempotência e envio PHP |

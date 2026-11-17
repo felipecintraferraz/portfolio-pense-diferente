@@ -1,13 +1,27 @@
 const origin = "https://pensediferente.tec.br";
+const pages = Cypress.expose("pages");
+const uiCopy = Cypress.expose("uiCopy");
 const routes = [
-  { path: "/", title: "Pense Diferente — Sites, automações e IA aplicada", heading: "Sites para ser" },
-  { path: "/servicos/", title: "Sites, sistemas, automações e IA: serviços | Pense Diferente", heading: "Tecnologia para o que seu negócio precisa agora." },
-  { path: "/servicos/criacao-de-sites/", title: "Criação de sites em Juiz de Fora e no Brasil | Pense Diferente", heading: "Criação de sites para apresentar bem o seu negócio." },
-  { path: "/projetos/garimpbot/", title: "GarimpBot — projeto | Pense Diferente", heading: "GarimpBot" },
-  { path: "/guias/", title: "Guias para planejar seu projeto digital | Pense Diferente", heading: "Decisões antes de construir." },
-  { path: "/guias/site-institucional-ou-landing-page/", title: "Site institucional ou landing page: como escolher | Pense Diferente", heading: "Site institucional ou landing page: como escolher para o seu negócio." },
-  { path: "/privacidade.html", title: "Privacidade — Pense Diferente", heading: "Privacidade" },
+  "/", "/servicos/", "/servicos/criacao-de-sites/", "/projetos/garimpbot/",
+  "/guias/", "/guias/site-institucional-ou-landing-page/", "/privacidade.html",
 ];
+function pageFor(path) {
+  const page = pages.find((item) => item.url === path);
+  if (!page) throw new Error(`Metadados da build ausentes para ${path}`);
+  return page;
+}
+function normalizeHeading(text) {
+  return text.replace(/\s+/g, " ").trim().replace(/\s+([.,?!:;])/g, "$1").replace(/\.$/, "");
+}
+function expectPageHeading(path) {
+  cy.get("main h1").should("have.length", 1).and(($heading) => {
+    expect(normalizeHeading($heading[0].innerText)).to.equal(normalizeHeading(pageFor(path).h1));
+  });
+}
+function projectCount(count) {
+  const template = count === 1 ? uiCopy.common.projectCount.one : uiCopy.common.projectCount.other;
+  return template.replace(/\{count\}/g, String(count));
+}
 
 let consoleSpies;
 function watchConsole(window) {
@@ -40,12 +54,12 @@ afterEach(() => {
 });
 
 describe("Páginas e navegação após a migração para Next", () => {
-  for (const route of routes) {
-    it(`preserva conteúdo e metadados em ${route.path}`, () => {
-      visitPage(route.path);
-      cy.title().should("eq", route.title);
-      cy.get('link[rel="canonical"]').should("have.attr", "href", origin + route.path);
-      cy.get("main h1").should("have.length", 1).and("contain.text", route.heading);
+  for (const path of routes) {
+    it(`preserva conteúdo e metadados em ${path}`, () => {
+      visitPage(path);
+      cy.title().should("eq", pageFor(path).title);
+      cy.get('link[rel="canonical"]').should("have.attr", "href", origin + path);
+      expectPageHeading(path);
     });
   }
 
@@ -53,10 +67,10 @@ describe("Páginas e navegação após a migração para Next", () => {
     visitPage("/");
     cy.get('.site-nav a[href="/servicos/"]').click();
     cy.location("pathname").should("eq", "/servicos/");
-    cy.get("main h1").should("contain.text", "Tecnologia para o que seu negócio precisa agora.");
+    expectPageHeading("/servicos/");
     cy.get('.site-nav a[href="/projetos/"]').click();
     cy.location("pathname").should("eq", "/projetos/");
-    cy.get("main h1").should("contain.text", "Projetos, contexto e decisões.");
+    expectPageHeading("/projetos/");
     cy.window().its("pdPrivacy").should("exist");
     cy.get(".site-footer [data-privacy-open]").click();
     cy.get("#privacy-dialog").should("be.visible").and("have.prop", "open", true);
@@ -79,11 +93,11 @@ describe("Páginas e navegação após a migração para Next", () => {
           expect($card.attr("data-categories").split(" ")).to.include("automacao");
         });
       cy.get("[data-portfolio-grid] .project-card:visible").its("length").then((count) => {
-        cy.get("[data-portfolio-count]").should("have.text", `${count} ${count === 1 ? "projeto" : "projetos"}`);
+        cy.get("[data-portfolio-count]").should("have.text", projectCount(count));
       });
       cy.get('[data-portfolio-filter="todos"]').click();
       cy.get("[data-portfolio-grid] .project-card:visible").should("have.length", total);
-      cy.get("[data-portfolio-count]").should("have.text", `${total} projetos`);
+      cy.get("[data-portfolio-count]").should("have.text", projectCount(total));
     });
   });
 
@@ -97,12 +111,12 @@ describe("Páginas e navegação após a migração para Next", () => {
         expect($card.attr("data-categories").split(" ")).to.include(filter);
       });
       cy.get("#project-grid .project-card:visible").its("length").then((count) => {
-        cy.get("#project-count").should("have.text", `${count} ${count === 1 ? "projeto" : "projetos"}`);
+        cy.get("#project-count").should("have.text", projectCount(count));
       });
     }
     cy.get('[data-filter="todos"]').click();
     cy.get("#project-grid .project-card:visible").should("have.length", total);
-    cy.get("#project-count").should("have.text", `${total} projetos`);
+    cy.get("#project-count").should("have.text", projectCount(total));
   });
 
   it("acomoda a home em uma tela de 320 pixels", () => {
@@ -117,10 +131,12 @@ describe("Páginas e navegação após a migração para Next", () => {
     cy.viewport(390, 844);
     visitPage("/projetos/");
     cy.get("[data-portfolio-controls]").should("be.visible");
-    cy.get(".menu-toggle").click().should("have.attr", "aria-expanded", "true");
+    cy.get(".menu-toggle").click().should("have.attr", "aria-expanded", "true")
+      .and("have.attr", "aria-label", uiCopy.common.menu.close);
     cy.get(".site-nav").should("be.visible");
     cy.get("body").type("{esc}");
-    cy.get(".menu-toggle").should("have.attr", "aria-expanded", "false").and("be.focused");
+    cy.get(".menu-toggle").should("have.attr", "aria-expanded", "false")
+      .and("have.attr", "aria-label", uiCopy.common.menu.open).and("be.focused");
     cy.get(".site-nav").should("not.be.visible");
   });
 
@@ -130,7 +146,7 @@ describe("Páginas e navegação após a migração para Next", () => {
     cy.get("@captureLink").click();
     cy.get(".image-dialog").should("be.visible").and("have.prop", "open", true);
     cy.get(".image-dialog img").should("have.attr", "src").and("include", "garimpbot-");
-    cy.get(".image-dialog .image-close").click();
+    cy.get(".image-dialog .image-close").should("have.attr", "aria-label", uiCopy.common.image.close).click();
     cy.get(".image-dialog").should("have.prop", "open", false);
     cy.get("@captureLink").should("be.focused");
   });

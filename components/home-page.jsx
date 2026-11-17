@@ -1,17 +1,22 @@
+import { Fragment } from 'react';
 import { ProjectCard } from './projects';
-import { projects, solutions } from '../lib/content.mjs';
+import { projects, solutions, homeContent, capabilities, ui, formatText } from '../lib/content.mjs';
+
+function HeadingLines({ lines }) {
+  return lines.map((line, index) => <Fragment key={index}>{index > 0 ? <br /> : null}{line}</Fragment>);
+}
 
 function HomeHero() {
   return (
 <section className="hero" aria-labelledby="hero-title">
       <div className="shell hero-inner">
         <div className="hero-copy">
-          <p className="eyebrow hero-label"><i></i> ESTÚDIO DE TECNOLOGIA <span></span> BRASIL</p>
-          <h1 id="hero-title">Sites para ser<br />encontrado<span className="lime">.</span><br /><em>Tecnologia para<br />ir além<span>.</span></em></h1>
-          <p className="hero-description">A Pense Diferente reúne design e desenvolvimento para criar sites, sistemas, automações e aplicações de inteligência artificial. Conheça os projetos e as capacidades do estúdio.</p>
+          <p className="eyebrow hero-label"><i></i> {homeContent.hero.label} <span></span> {homeContent.hero.location}</p>
+          <h1 id="hero-title"><HeadingLines lines={homeContent.hero.heading.primary} /><span className="lime">{homeContent.hero.heading.punctuation}</span><br /><em><HeadingLines lines={homeContent.hero.heading.secondary} /><span>{homeContent.hero.heading.punctuation}</span></em></h1>
+          <p className="hero-description">{homeContent.hero.description}</p>
           <div className="hero-actions">
-            <a className="button button-lime" href="#projetos">Explorar projetos <svg><use href="#i-down"></use></svg></a>
-            <a className="text-link light" href="#capacidades">Nossas capacidades <svg><use href="#i-up"></use></svg></a>
+            <a className="button button-lime" href={homeContent.hero.primaryAction.href}>{homeContent.hero.primaryAction.label} <svg><use href="#i-down"></use></svg></a>
+            <a className="text-link light" href={homeContent.hero.secondaryAction.href}>{homeContent.hero.secondaryAction.label} <svg><use href="#i-up"></use></svg></a>
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
@@ -47,7 +52,7 @@ function HomeHero() {
             <path d="M77 327c31 16 119 7 228-32 114-40 211-103 223-142" stroke="#d9ff91" strokeOpacity=".65" strokeDasharray="3 6"></path>
             <circle cx="507" cy="201" r="4" fill="#d1fb75"></circle><circle cx="106" cy="336" r="3.2" fill="#d1fb75"></circle>
           </svg>
-          <div className="art-caption bottom"><b></b> DESIGN, CÓDIGO E OPERAÇÃO</div>
+          <div className="art-caption bottom"><b></b> {homeContent.hero.artCaption}</div>
         </div>
       </div>
     </section>
@@ -58,63 +63,31 @@ function HomeProjects() {
   return (
 <section id="projetos" className="section projects" aria-labelledby="projects-title">
       <div className="shell">
-        <p className="eyebrow section-label">PORTFÓLIO</p>
+        <p className="eyebrow section-label">{homeContent.projects.label}</p>
         <div className="section-intro">
-          <h2 id="projects-title">Projetos<br />em campo<span>.</span></h2>
-          <p>Sites que apresentam negócios. Sistemas que conectam a operação. Conheça o problema, a solução e as possibilidades de cada projeto.</p>
+          <h2 id="projects-title"><HeadingLines lines={homeContent.projects.heading.lines} /><span>{homeContent.projects.heading.punctuation}</span></h2>
+          <p>{homeContent.projects.description}</p>
         </div>
         <div className="project-toolbar" data-home-controls="" hidden>
-          <div className="filters" aria-label="Filtrar projetos">
-            <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
-            <button type="button" data-filter="institucional" aria-pressed="false">Sites institucionais</button>
-            <button type="button" data-filter="vendas" aria-pressed="false">Páginas de venda</button>
-            <button type="button" data-filter="plataforma" aria-pressed="false">Plataformas e sistemas</button>
-            <button type="button" data-filter="automacao" aria-pressed="false">Automações e integrações</button>
-            <button type="button" data-filter="ia" aria-pressed="false">Inteligência artificial</button>
+          <div className="filters" aria-label={ui.projects.filtersLabel}>
+            {ui.projectFilters.map(([id, label]) => <button key={id} type="button" data-filter={id} aria-pressed={id === 'todos'}>{label}</button>)}
           </div>
-          <p className="project-count" id="project-count" aria-live="polite">{`${projects.length} projetos`}</p>
+          <p className="project-count" id="project-count" aria-live="polite">{formatText(projects.length === 1 ? ui.common.projectCount.one : ui.common.projectCount.other, { count: projects.length })}</p>
         </div>
         <div className="project-grid" id="project-grid">{projects.map(project => <ProjectCard key={project.id} project={project} modal />)}</div>
-        <p className="card-summary" id="project-empty" hidden>Nenhum projeto disponível nesta categoria. Experimente outro filtro.</p>
+        <p className="card-summary" id="project-empty" hidden>{homeContent.projects.empty}</p>
       </div>
     </section>
   );
 }
 
-const capabilities = [
-  {
-    title: 'Sites e presença digital', icon: 'site',
-    description: 'Design, conteúdo e desenvolvimento para apresentar negócios e ofertas.',
-    items: ['Sites institucionais e landing pages', 'SEO técnico e adaptação ao celular', 'Gestão de conteúdo e Perfil da Empresa no Google'],
-    links: [['Sites institucionais', '/servicos/criacao-de-sites/'], ['Landing pages', '/servicos/landing-pages/']],
-  },
-  {
-    title: 'Sistemas e plataformas', icon: 'ops',
-    description: 'Ferramentas sob medida para organizar dados e acompanhar a operação.',
-    items: ['Painéis administrativos e bancos de dados', 'Catálogos, pedidos e fluxos internos', 'Aplicações com regras de negócio próprias'],
-    links: [['Conhecer os sistemas', '/servicos/sistemas-sob-medida/']],
-  },
-  {
-    title: 'Automações e integrações', icon: 'integration',
-    description: 'Conexões entre ferramentas para reduzir etapas manuais e tarefas repetitivas.',
-    items: ['APIs, webhooks e integrações', 'Bots para WhatsApp e Telegram', 'Notificações e relatórios recorrentes'],
-    links: [['Conhecer as automações', '/servicos/automacoes/']],
-  },
-  {
-    title: 'Inteligência artificial aplicada', icon: 'integration',
-    description: 'IA em etapas definidas, com dados de origem e critérios de qualidade.',
-    items: ['Análise, interpretação e classificação', 'Produção e revisão de conteúdo', 'Avaliação de qualidade e validação de dados'],
-    links: [['Conhecer as aplicações de IA', '/servicos/inteligencia-artificial/']],
-  },
-];
-
 function HomeCapabilities() {
   return <section id="capacidades" className="section services" aria-labelledby="capabilities-title">
     <div className="shell">
-      <p className="eyebrow section-label">CAPACIDADES</p>
+      <p className="eyebrow section-label">{homeContent.capabilities.label}</p>
       <div className="section-intro">
-        <h2 id="capabilities-title">Design, código<br />e operação<span>.</span></h2>
-        <p>Da presença digital às rotinas de negócio, combinamos experiência visual, engenharia e integrações.</p>
+        <h2 id="capabilities-title"><HeadingLines lines={homeContent.capabilities.heading.lines} /><span>{homeContent.capabilities.heading.punctuation}</span></h2>
+        <p>{homeContent.capabilities.description}</p>
       </div>
       <div className="service-grid capability-grid">{capabilities.map(capability => <article className="service" key={capability.title}>
         <div className="service-top"><svg aria-hidden="true"><use href={`#i-${capability.icon}`} /></svg></div>
@@ -123,7 +96,7 @@ function HomeCapabilities() {
         <ul>{capability.items.map(item => <li key={item}>{item}</li>)}</ul>
         <div className="capability-links">{capability.links.map(([label, href]) => <a className="text-link light" key={href} href={href}>{label} <svg aria-hidden="true"><use href="#i-up" /></svg></a>)}</div>
       </article>)}</div>
-      <nav className="capability-paths" aria-label="Explorar aplicações">
+      <nav className="capability-paths" aria-label={homeContent.capabilities.solutionsLabel}>
         {solutions.map(solution => <a className="text-link" key={solution.slug} href={`/solucoes/${solution.slug}/`}>{solution.label} <svg aria-hidden="true"><use href="#i-up" /></svg></a>)}
       </nav>
     </div>
@@ -134,22 +107,22 @@ function HomeProjectDialogs() {
   return (<>
 <dialog id="case-dialog" className="case-dialog" aria-labelledby="case-title">
     <div className="case-content">
-      <button className="case-close" type="button" aria-label="Fechar projeto"><svg><use href="#i-close"></use></svg></button>
+      <button className="case-close" type="button" aria-label={homeContent.dialogs.project.closeLabel}><svg><use href="#i-close"></use></svg></button>
       <div id="case-cover"></div>
       <div className="case-copy">
         <p className="eyebrow" id="case-sector"></p>
         <h2 id="case-title"></h2>
         <p id="case-intro" className="case-intro"></p>
-        <div className="case-detail"><div><h3>O objetivo</h3><p id="case-objective"></p></div><div><h3>A abordagem</h3><p id="case-approach"></p></div></div>
+        <div className="case-detail"><div><h3>{ui.projects.startingPointTitle}</h3><p id="case-objective"></p></div><div><h3>{ui.projects.approachTitle}</h3><p id="case-approach"></p></div></div>
         <div id="case-extra"></div>
-        <p id="case-private" className="private-notice" hidden>Projeto particular, sem acesso público. A ficha e as capturas apresentam o funcionamento sem abrir o sistema ou seus canais privados.</p>
-        <div className="case-footer"><a className="button button-dark" id="case-url" target="_blank" rel="noopener noreferrer">Visitar site <svg><use href="#i-up"></use></svg></a><span id="case-domain"></span></div>
+        <p id="case-private" className="private-notice" hidden>{homeContent.dialogs.project.privateNotice}</p>
+        <div className="case-footer"><a className="button button-dark" id="case-url" target="_blank" rel="noopener noreferrer">{ui.projects.modalSiteLink} <svg><use href="#i-up"></use></svg></a><span id="case-domain"></span></div>
       </div>
     </div>
   </dialog>
 <dialog id="image-dialog" className="image-dialog" aria-labelledby="image-title">
-    <div className="image-dialog-heading"><h2 id="image-title">Captura do projeto</h2><button type="button" className="image-close" aria-label="Fechar imagem"><svg><use href="#i-close"></use></svg></button></div>
-    <p>Captura autêntica de projeto particular. Sem link de acesso público.</p>
+    <div className="image-dialog-heading"><h2 id="image-title">{ui.common.image.title}</h2><button type="button" className="image-close" aria-label={ui.common.image.close}><svg><use href="#i-close"></use></svg></button></div>
+    <p>{homeContent.dialogs.image.description}</p>
     <div className="image-scroll"><img id="image-expanded" alt="" /></div>
   </dialog>
   </>);

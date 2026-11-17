@@ -21,7 +21,9 @@ build/
 /.htaccess
 /404.html
 /site/generated.json
+/site/.cache/
 public/privacy-config.js
+public/interface-content.js
 public/projetos.js
 server/api/metrics-pages.php
 public/sitemap.xml

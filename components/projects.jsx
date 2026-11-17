@@ -1,4 +1,4 @@
-import { projects, articles, projectUrl, articleUrl, absoluteAsset, dimensions } from '../lib/content.mjs';
+import { projects, articles, projectUrl, articleUrl, absoluteAsset, dimensions, ui, formatText } from '../lib/content.mjs';
 
 function Arrow() {
   return <svg aria-hidden="true"><use href="#i-up" /></svg>;
@@ -17,7 +17,7 @@ export function ProjectCover({ project, lazy = true }) {
       <span key={step}><small>0{index + 1}</small>{step}</span>)}</span>}
   </span>;
   return <span className={`project-visual visual-${project.id}`}>
-    <span className="visual-index" aria-hidden="true">PD / {String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
+    <span className="visual-index" aria-hidden="true">{formatText(ui.projects.coverIndex, { number: String(projects.indexOf(project) + 1).padStart(2, '0') })}</span>
     <span className="visual-mock"><span className="mock-top" aria-hidden="true"><span className="mock-dots"><i /><i /><i /></span><span className="mock-domain">{project.domain}</span></span>
       <span className="mock-body"><span className="mock-copy" aria-hidden="true">{copy}</span>{image}</span>
     </span>
@@ -30,7 +30,7 @@ export function ProjectCard({ project, modal = false }) {
       <span aria-hidden="true"><ProjectCover project={project} /></span>
       <span className="card-copy"><span><span className="eyebrow">{project.sector}</span><span className="card-title">{project.title}</span><span className="card-summary">{project.summary}</span>{project.maturity ? <span className="card-maturity">{project.maturity}</span> : null}</span><span className="card-arrow"><Arrow /></span></span>
     </a>
-    <div className="card-links"><a href={projectUrl(project)}>Ler o case de {project.title} →</a></div>
+    <div className="card-links"><a href={projectUrl(project)}>{formatText(ui.projects.cardLink, { title: project.title })}</a></div>
   </article>;
 }
 
@@ -41,6 +41,6 @@ export function ProjectGrid({ ids }) {
 
 export function GuideCards() {
   return <div className="guide-grid">{articles.map(article => <article className="guide-card" key={article.slug}>
-    <p className="eyebrow">GUIA PARA CONTRATAR</p><h3><a href={articleUrl(article)}>{article.name} →</a></h3><p>{article.description}</p>
+    <p className="eyebrow">{ui.guides.cardEyebrow}</p><h3><a href={articleUrl(article)}>{formatText(ui.common.namedLink, { name: article.name })}</a></h3><p>{article.description}</p>
   </article>)}</div>;
 }

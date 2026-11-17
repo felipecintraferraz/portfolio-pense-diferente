@@ -162,7 +162,7 @@ def check():
                 graph[u].add(target_path)
                 if target.fragment: expect(urllib.parse.unquote(target.fragment) in docs[target_path].ids,u+': âncora inexistente '+href)
         if record['type']=='case':
-            expect('Estágio e limites do case' in html,u+': estágio ausente')
+            expect('estagio-do-projeto' in d.ids,u+': estágio ausente')
             first=re.search(r'<figure class="case-page-cover">([\s\S]*?)</figure>',html)
             if first: expect('loading="lazy"' not in first.group(1),u+': capa imediata com lazy loading')
     tree=ET.parse(DIST/'sitemap.xml'); ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}

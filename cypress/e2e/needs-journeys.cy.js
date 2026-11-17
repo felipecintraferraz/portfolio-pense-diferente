@@ -1,7 +1,14 @@
+const pages = Cypress.expose("pages");
+const uiCopy = Cypress.expose("uiCopy");
+function pageFor(path) {
+  const page = pages.find((item) => item.url === path);
+  if (!page) throw new Error(`Metadados da build ausentes para ${path}`);
+  return page;
+}
 const journeys = [
-  { slug: "apresentar-meu-negocio", title: "Seu negócio, apresentado com clareza.", projects: ["linave", "autokar", "dpv"] },
-  { slug: "organizar-pedidos-e-informacoes", title: "Cada pedido tem uma história. Organize o caminho.", projects: ["nagomi"] },
-  { slug: "reduzir-tarefas-repetitivas", title: "Abra espaço na rotina para o que pede sua atenção.", projects: ["garimpbot", "argosbase"] },
+  { slug: "apresentar-meu-negocio", projects: ["linave", "autokar", "dpv"] },
+  { slug: "organizar-pedidos-e-informacoes", projects: ["nagomi"] },
+  { slug: "reduzir-tarefas-repetitivas", projects: ["garimpbot", "argosbase"] },
 ];
 
 function visitPage(path) {
@@ -35,9 +42,9 @@ for (const viewport of [
     for (const journey of journeys) {
       it(`preserva caminhos e exemplos em ${journey.slug}`, () => {
         visitPage(`/solucoes/${journey.slug}/`);
-        cy.get("h1").should("have.length", 1).and("have.text", journey.title);
+        cy.get("h1").should("have.length", 1).and("have.text", pageFor(`/solucoes/${journey.slug}/`).h1);
         cy.get('.breadcrumbs [aria-current="page"]').should("be.visible");
-        cy.get('a[href="#caminhos"]').click();
+        cy.get('a[href="#caminhos"]').should("contain.text", uiCopy.solutions.pathsLink).click();
         cy.location("hash").should("eq", "#caminhos");
         cy.get("#caminhos-title").should("be.visible");
         cy.get(".solution-example").should("have.length", journey.projects.length);
@@ -65,7 +72,7 @@ for (const viewport of [
       cy.location("pathname").should("eq", "/projetos/nagomi/");
       cy.go("back");
       cy.get('.solution-next a[href="/solucoes/reduzir-tarefas-repetitivas/"]').click();
-      cy.get("h1").should("have.text", journeys[2].title);
+      cy.get("h1").should("have.text", pageFor(`/solucoes/${journeys[2].slug}/`).h1);
       cy.get('.solution-next a[href="/#capacidades"]').click();
       cy.location("hash").should("eq", "#capacidades");
       cy.get("#capacidades").should("be.visible");

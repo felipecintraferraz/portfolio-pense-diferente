@@ -2,6 +2,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
+import { getContentSourceConfig } from '../lib/content-source.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const children = new Set();
@@ -10,11 +11,13 @@ let stopping = false;
 let nextProcess;
 let restarting = false;
 let refreshTimer;
+let contentSourceWatcher;
 function stop(code = 0) {
   if (stopping) return;
   stopping = true;
   clearTimeout(refreshTimer);
   for (const watcher of watchers) watcher.close();
+  contentSourceWatcher?.close();
   for (const child of children) child.kill('SIGTERM');
   process.exitCode = code;
 }
@@ -55,16 +58,28 @@ function refreshEditorialData() {
       console.error('Não foi possível atualizar os dados públicos. Corrija o conteúdo e salve novamente.');
       return;
     }
+    watchExternalContent();
     restarting = true;
     nextProcess.kill('SIGTERM');
   }, 150);
 }
 watchers.push(fs.watch(path.join(root, 'site'), (_event, filename) => {
-  if (['projects.mjs', 'content.mjs', 'solutions.mjs'].includes(String(filename))) refreshEditorialData();
+  if (String(filename).endsWith('.mjs')) refreshEditorialData();
 }));
+function watchExternalContent() {
+  contentSourceWatcher?.close();
+  contentSourceWatcher = undefined;
+  const config = getContentSourceConfig(root);
+  if (config.kind === 'file') {
+    contentSourceWatcher = fs.watch(path.dirname(config.location), (_event, filename) => {
+      if (String(filename) === path.basename(config.location)) refreshEditorialData();
+    });
+  }
+}
 watchers.push(fs.watch(root, (_event, filename) => {
   if (String(filename) === '.env') refreshEditorialData();
 }));
+watchExternalContent();
 startNext();
 process.on('SIGINT', () => stop());
 process.on('SIGTERM', () => stop());

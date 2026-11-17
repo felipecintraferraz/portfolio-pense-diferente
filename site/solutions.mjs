@@ -4,47 +4,47 @@ export default [
     "slug": "apresentar-meu-negocio",
     "label": "Apresentar meu negócio",
     "eyebrow": "01 / PRESENÇA DIGITAL",
-    "title": "Seu negócio, apresentado com clareza.",
-    "description": "Sites institucionais e landing pages para apresentar seu trabalho, explicar sua oferta e facilitar o próximo contato. Conheça exemplos reais.",
-    "lead": "Você conhece bem o que faz. Seu cliente também precisa entender. Um site pode reunir sua apresentação, seus serviços e um caminho simples para conversar com você.",
-    "situationTitle": "Seu cliente encontra o que precisa saber?",
-    "situation": "Talvez as informações estejam espalhadas em redes sociais, mensagens ou materiais antigos. O primeiro passo é entender o que as pessoas procuram antes de pedir um orçamento.",
+    "title": "Seu trabalho merece ser conhecido.",
+    "description": "Um site que apresenta seu negócio com a sua identidade, explica seus serviços e ajuda o cliente a encontrar o que procura. Veja como fazemos isso.",
+    "lead": "Você sabe o que torna seu trabalho especial. Nosso papel é transformar isso em um site que ajude seu cliente a conhecer seus serviços, tirar dúvidas e entender o próximo passo.",
+    "situationTitle": "O que seu cliente precisa saber sobre você?",
+    "situation": "Talvez a resposta esteja espalhada entre redes sociais, mensagens e materiais antigos. Começamos entendendo seu negócio e as dúvidas de quem procura seus serviços. É isso que orienta o conteúdo e a estrutura do site.",
     "situations": [
-      "Explicar o que você oferece e para quem.",
-      "Reunir apresentação, serviços e formas de contato em um endereço próprio.",
-      "Dar a um produto, serviço ou campanha uma página dedicada."
+      "Mostrar com clareza o que você faz e quem pode ajudar.",
+      "Reunir sua história, seus serviços e as informações de atendimento em um endereço próprio.",
+      "Dar a um produto, serviço ou campanha o espaço que ele precisa para ser explicado."
     ],
     "options": [
       {
-        "title": "Um site para o seu negócio",
-        "text": "O site institucional apresenta quem você é, seus serviços e informações úteis para o atendimento. Faz sentido quando o visitante precisa conhecer seu trabalho como um todo."
+        "title": "Um site com a identidade do seu negócio",
+        "text": "Se o cliente precisa conhecer seu trabalho como um todo, um site institucional pode reunir sua apresentação, seus serviços e as informações que ajudam no atendimento. A organização parte do que faz diferença para o seu público."
       },
       {
-        "title": "Uma página para uma oferta",
-        "text": "A landing page concentra a leitura em um produto, serviço ou campanha. A proposta, as dúvidas e o próximo passo ficam organizados em uma única página."
+        "title": "Uma página dedicada à sua oferta",
+        "text": "Quando o foco é um produto, serviço ou campanha, uma landing page permite apresentar a proposta com mais atenção. Organizamos a leitura em torno do que a pessoa precisa entender, das dúvidas que pode ter e do próximo passo."
       }
     ],
-    "scope": "A escolha depende do seu objetivo e do conteúdo disponível. Estrutura, visual, versão para celular e caminhos de contato fazem parte dessa conversa. Nenhum formato garante posição no Google ou resultado de vendas.",
-    "examplesIntro": "Três contextos diferentes ajudam a visualizar os caminhos. Os cases mostram as decisões de cada projeto, sem atribuir a eles resultados comerciais não medidos.",
+    "scope": "O formato vem depois de entender seu objetivo. Conteúdo, visual, leitura no celular e formas de atendimento precisam fazer sentido para o seu negócio. A posição no Google e os resultados de vendas também dependem de outros fatores e não podem ser garantidos.",
+    "examplesIntro": "Uma médica, uma oficina e um autor precisam se apresentar de maneiras diferentes. Veja como as necessidades de cada um orientaram o trabalho.",
     "examples": [
       {
         "id": "linave",
-        "text": "Apresentação profissional, especialidades e informações para famílias, com caminhos de contato com o consultório. Um exemplo de site institucional com conteúdo próprio.",
-        "limit": "O case não comprova aumento de agendamentos ou aquisição de pacientes."
+        "text": "Para a Dra. Linave Vieira, reunimos a apresentação profissional, as especialidades e as informações que as famílias procuram antes de falar com o consultório. O conteúdo acompanha o cuidado e o contexto do atendimento.",
+        "limit": "O projeto mostra a apresentação da profissional. Aumento de agendamentos ou chegada de novos pacientes não foram medidos neste case."
       },
       {
         "id": "autokar",
-        "text": "Serviços e etapas de diagnóstico organizados para quem procura uma oficina em Juiz de Fora. A fachada real ajuda a situar o negócio antes do contato.",
-        "limit": "O case apresenta comunicação e estrutura, sem métricas comprovadas de contatos ou vendas."
+        "text": "Na AutoKar, quem procura a oficina precisa entender os serviços e como funciona o diagnóstico. Organizamos essas informações e trouxemos a fachada real para que o visitante reconheça o negócio em Juiz de Fora.",
+        "limit": "Apresentamos as escolhas de comunicação e estrutura. Este case não tem métricas de contatos ou vendas."
       },
       {
         "id": "dpv",
-        "text": "Uma landing page dedicada ao livro de Leonardo Santos. A capa, a proposta, o autor e as dúvidas orientam a leitura sobre a oferta.",
-        "limit": "O case descreve a página comercial, sem endossar promessas do produto ou atribuir vendas à implementação."
+        "text": "Para o livro de Leonardo Santos, criamos uma página que dá espaço à capa, à proposta, ao autor e às dúvidas de quem está conhecendo a oferta. A leitura foi organizada em torno desse produto.",
+        "limit": "O case apresenta a página criada. As promessas do produto são de seu autor, e não atribuímos resultados de vendas à implementação."
       }
     ],
-    "ctaTitle": "Como você quer apresentar seu negócio?",
-    "ctaText": "Conte o que você faz, quem procura seu trabalho e o que gostaria de mostrar melhor. Podemos começar por aí, mesmo que você ainda não tenha textos ou uma estrutura definidos.",
+    "ctaTitle": "O que você gostaria que as pessoas conhecessem melhor?",
+    "ctaText": "Pode ser a sua história, um serviço pouco conhecido ou uma oferta que precisa de mais espaço. Conte o que você faz e o que quer mostrar. Os textos e a estrutura podem ser construídos a partir daí.",
     "cta": "Conversar sobre meu site",
     "interest": "Site profissional",
     "secondaryCta": "Quero uma página para minha oferta",
@@ -54,41 +54,41 @@ export default [
     "slug": "organizar-pedidos-e-informacoes",
     "label": "Organizar pedidos e informações",
     "eyebrow": "02 / ROTINA E ORGANIZAÇÃO",
-    "title": "Cada pedido tem uma história. Organize o caminho.",
-    "description": "Entenda como organizar pedidos, informações e etapas de uma operação digital, com o exemplo real da Nagomi e um ponto de partida para seu projeto.",
-    "lead": "Quando um pedido passa por escolhas, arquivos e várias etapas, fica mais difícil acompanhar tudo em conversas soltas. Uma estrutura que reúne informações e estados torna esse percurso mais claro.",
-    "situationTitle": "O que precisa acompanhar cada pedido?",
-    "situation": "Antes de escolher um sistema, vale olhar para a rotina: como a solicitação chega, quais informações são necessárias e o que acontece até a entrega.",
+    "title": "Pedidos organizados do jeito que seu negócio funciona.",
+    "description": "Pedidos envolvem escolhas, arquivos e etapas próprias de cada negócio. Veja como podemos organizar essa rotina, com o exemplo da Nagomi.",
+    "lead": "O pedido chega por uma conversa, os arquivos ficam em outra e a equipe precisa conferir tudo de novo. Quando a operação tem etapas próprias, o sistema precisa acompanhar esse jeito de trabalhar. Começamos entendendo onde a rotina está ficando difícil.",
+    "situationTitle": "Em que momento um pedido fica difícil de acompanhar?",
+    "situation": "Olhamos para um pedido de verdade: por onde ele chega, quais informações traz, quem precisa agir e o que acontece até a entrega. Assim, a solução nasce da sua rotina, com atenção ao que precisa ser organizado.",
     "situations": [
-      "Reunir as escolhas e os arquivos que fazem parte de uma solicitação.",
-      "Deixar as etapas mais claras para quem compra e para quem executa.",
-      "Entender onde as informações se perdem ou precisam ser conferidas novamente."
+      "Manter as escolhas e os arquivos de uma solicitação junto do pedido certo.",
+      "Ajudar quem compra e quem executa a entender o que acontece em cada etapa.",
+      "Encontrar os pontos em que uma informação se perde ou precisa ser conferida novamente."
     ],
     "options": [
       {
-        "title": "Desenhar as etapas",
-        "text": "Mapear o que entra, quem precisa de cada informação e o que acontece a seguir. Isso ajuda a definir o escopo antes de construir uma ferramenta."
+        "title": "Entender seu jeito de trabalhar",
+        "text": "Antes de pensar em telas e funcionalidades, acompanhamos o caminho das informações: o que chega, quem usa e o que precisa acontecer depois. Esse olhar ajuda a definir o que a ferramenta deve resolver."
       },
       {
-        "title": "Reunir o que importa",
-        "text": "Avaliar uma loja digital ou um sistema próprio para registrar as informações necessárias ao seu processo. Campos, acessos e integrações dependem da sua operação."
+        "title": "Reunir as informações do pedido",
+        "text": "Uma loja digital ou um sistema próprio pode guardar o que hoje fica espalhado. Os campos, os acessos e as conexões com outras ferramentas são definidos a partir das necessidades da sua operação."
       },
       {
-        "title": "Preparar a próxima etapa",
-        "text": "Identificar quais dados ou arquivos precisam estar prontos para continuar o trabalho. Tratamentos específicos, como os de um produto personalizado, exigem regras próprias."
+        "title": "Deixar tudo pronto para continuar",
+        "text": "Alguns pedidos só podem avançar quando os arquivos ou os dados estão no formato certo. Produtos personalizados, por exemplo, pedem cuidados específicos. Essas regras precisam fazer parte da solução."
       }
     ],
-    "scope": "Esses são caminhos para avaliar, não um pacote pronto de funcionalidades. Pagamentos, estoque, produção e integrações precisam de definição e validação específicas para cada projeto.",
-    "examplesIntro": "Na Nagomi, a personalização de canecas reúne produto, criação da arte e preparo das mídias para produção no mesmo percurso.",
+    "scope": "O que entra no sistema é definido com você. Pagamentos, estoque, produção e conexões com outras ferramentas precisam ser detalhados e validados para a sua operação.",
+    "examplesIntro": "Na Nagomi, vender uma caneca envolve a escolha do produto, a criação da arte e o preparo para a produção. A solução foi desenvolvida para acompanhar esse percurso.",
     "examples": [
       {
         "id": "nagomi",
-        "text": "A experiência apresentada no portfólio organiza a escolha da caneca, a criação da arte e o acompanhamento do pedido. O sistema também trata as mídias enviadas pelo cliente e as prepara em formato adequado para a produção das canecas.",
-        "limit": "O case registra a experiência do projeto. Não atesta a disponibilidade atual de cada etapa de pedido, pagamento ou produção, nem comprova ganhos de prazo ou produtividade."
+        "text": "Na Nagomi, organizamos a escolha da caneca, a criação da arte e o acompanhamento do pedido. O sistema também trata as mídias enviadas pelo cliente e as prepara no formato necessário para produzir as canecas.",
+        "limit": "O case mostra o que foi desenvolvido para essa operação. A disponibilidade atual das etapas de pedido, pagamento e produção precisa ser conferida com a loja. Ganhos de prazo ou produtividade não foram medidos aqui."
       }
     ],
-    "ctaTitle": "Conte como um pedido acontece hoje.",
-    "ctaText": "Por onde ele chega? Quais informações precisa reunir? Em qual etapa fica mais difícil acompanhar? Não precisa trazer um desenho pronto do sistema.",
+    "ctaTitle": "Como um pedido passa pela sua equipe hoje?",
+    "ctaText": "Conte por onde ele chega, quais informações precisam acompanhá-lo e onde fica mais difícil seguir adiante. Você não precisa desenhar um sistema antes de explicar o problema.",
     "cta": "Conversar sobre minha operação",
     "interest": "Sistema ou plataforma"
   },
@@ -96,46 +96,46 @@ export default [
     "slug": "reduzir-tarefas-repetitivas",
     "label": "Reduzir tarefas repetitivas",
     "eyebrow": "03 / AUTOMAÇÃO E IA APLICADA",
-    "title": "Abra espaço na rotina para o que pede sua atenção.",
-    "description": "Conheça caminhos para reduzir tarefas repetitivas com automação e IA aplicada, a partir das evidências reais de GarimpBot e Argos.base.",
-    "lead": "Consultar informações, conferir dados e preparar a mesma entrega várias vezes pode ocupar boa parte do dia. O ponto de partida é descobrir quais etapas têm regras claras e quais precisam do seu julgamento.",
-    "situationTitle": "O que você faz de novo toda semana?",
-    "situation": "Uma rotina concreta ajuda mais do que uma lista de tecnologias. Podemos olhar para as informações de entrada, as conferências necessárias e o destino de cada entrega.",
+    "title": "Sua rotina pode ficar mais simples.",
+    "description": "Entendemos as tarefas que se repetem no seu negócio para avaliar onde automação e IA podem ajudar. Veja os exemplos de GarimpBot e Argos.base.",
+    "lead": "Buscar a mesma informação, conferir os mesmos dados e preparar entregas parecidas pode tomar boa parte do dia. Olhamos para essas tarefas com você para entender o que pode ser automatizado e onde sua análise continua fazendo diferença.",
+    "situationTitle": "Qual tarefa sempre volta para a sua lista?",
+    "situation": "Pode ser uma consulta diária, uma publicação ou um relatório semanal. Começamos por uma tarefa concreta: de onde vêm as informações, o que precisa ser conferido e quem vai usar o resultado.",
     "situations": [
-      "Consultar fontes e reunir informações de forma recorrente.",
-      "Preparar publicações a partir de dados que precisam ser conferidos.",
-      "Acompanhar mudanças e organizar análises ou relatórios periódicos."
+      "Consultar fontes e reunir informações que você precisa acompanhar com frequência.",
+      "Preparar publicações usando dados que exigem conferência.",
+      "Perceber mudanças e organizar análises ou relatórios periódicos."
     ],
     "options": [
       {
-        "title": "Conectar etapas com regras claras",
-        "text": "Avaliar coleta de dados, verificações e entregas que possam seguir um fluxo definido. A automação precisa considerar falhas, repetição e recuperação."
+        "title": "Automatizar o que tem regras claras",
+        "text": "Buscas, conferências e entregas podem seguir uma sequência definida. Para isso funcionar na sua rotina, também precisamos prever o que fazer quando uma fonte falha, uma tarefa se repete ou uma etapa precisa ser retomada."
       },
       {
-        "title": "Usar IA onde ela faz sentido",
-        "text": "Geração de texto e interpretação de indicadores podem apoiar partes do trabalho. Dados verificados, limites de uso e critérios de revisão devem orientar a solução."
+        "title": "Usar IA em uma tarefa definida",
+        "text": "A IA pode ajudar a escrever textos ou interpretar indicadores. Escolhemos onde ela pode contribuir e definimos quais dados serão usados, quais limites respeitar e o que precisa de revisão."
       },
       {
-        "title": "Começar por uma rotina delimitada",
-        "text": "Escolher um fluxo para validar antes de ampliar. Fontes disponíveis, permissões, custos de APIs e acompanhamento da operação entram nessa decisão."
+        "title": "Começar por algo que você consiga avaliar",
+        "text": "Escolhemos uma rotina para testar antes de ampliar a solução. O acesso às fontes, as permissões, os custos de APIs e o acompanhamento do trabalho entram nessa escolha."
       }
     ],
-    "scope": "Cada integração depende do acesso e das regras do serviço envolvido. Os exemplos abaixo são projetos particulares demonstráveis, não ferramentas abertas ao público nem garantia de economia de tempo ou retorno financeiro.",
-    "examplesIntro": "GarimpBot e Argos.base mostram duas aplicações diferentes. As capturas nos cases são evidências dos projetos reais; os sistemas e seus canais continuam privados.",
+    "scope": "O acesso e as regras de cada serviço orientam o que é possível conectar. GarimpBot e Argos.base são projetos particulares que podemos apresentar por demonstrações e capturas; os sistemas não são abertos ao público. Economia de tempo e retorno financeiro precisam ser avaliados em cada operação.",
+    "examplesIntro": "No GarimpBot, o desafio está no preparo de ofertas. No Argos.base, no acompanhamento de indicadores. Cada projeto pede fontes, conferências e formas de entrega diferentes. Você pode conhecer o trabalho pelas capturas reais dos cases, sem acessar os sistemas ou seus canais privados.",
     "examples": [
       {
         "id": "garimpbot",
-        "text": "Seleciona ofertas da Amazon Brasil, confere dados do produto e prepara publicações no WhatsApp. A geração de headlines por IA é separada das validações e da avaliação editorial.",
-        "limit": "Solução particular demonstrável pelas capturas fornecidas. Não se afirma homologação para operações de terceiros."
+        "text": "No GarimpBot, a rotina envolve encontrar ofertas da Amazon Brasil, conferir os dados dos produtos e preparar publicações no WhatsApp. A IA gera opções de chamada, enquanto as validações e a avaliação editorial continuam como etapas separadas.",
+        "limit": "As capturas mostram o funcionamento deste projeto particular. O case não representa uma solução homologada para outras operações."
       },
       {
         "id": "argosbase",
-        "text": "Reúne indicadores de interesse de busca, mantém histórico e entrega análises no Telegram. A interpretação por IA acompanha evidências calculadas; gráficos e PDFs pertencem aos fechamentos periódicos.",
-        "limit": "Os indicadores representam interesse relativo, não volume absoluto de buscas, vendas ou garantia de conversão. O fluxo diário é em texto, sem PDF."
+        "text": "No Argos.base, reunimos indicadores de interesse de busca, guardamos o histórico e organizamos análises para entrega no Telegram. A IA interpreta os indicadores a partir das evidências calculadas; gráficos e PDFs ficam nos fechamentos periódicos.",
+        "limit": "Os indicadores mostram interesse relativo, e não números absolutos de buscas ou vendas. Eles não garantem conversão. A entrega diária é em texto; os PDFs ficam nos fechamentos periódicos."
       }
     ],
-    "ctaTitle": "Qual tarefa você gostaria de deixar de repetir?",
-    "ctaText": "Conte o que faz hoje, com quais ferramentas e com que frequência. A partir dessa rotina, podemos avaliar o que faz sentido automatizar e o que deve continuar sob sua revisão.",
+    "ctaTitle": "O que você gostaria de deixar de repetir?",
+    "ctaText": "Conte o que faz hoje, as ferramentas que usa e com que frequência essa tarefa aparece. É a partir desse trabalho real que podemos avaliar onde automatizar e onde manter sua revisão.",
     "cta": "Conversar sobre automação",
     "interest": "Automação ou integração"
   }

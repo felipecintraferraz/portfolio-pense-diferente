@@ -1,10 +1,13 @@
 "use strict";
+const copy = window.pdInterfaceContent;
+const formatCopy = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""));
+const escapeMarkup = (value) => String(value).replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character]));
 // Internal behavior loads no catalog or contact/challenge API. The privacy manager controls analytics.
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.site-nav');
 function setMenu(open) {
   toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  toggle.setAttribute('aria-label', open ? copy.common.menu.close : copy.common.menu.open);
   toggle.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
   nav.classList.toggle('is-open', open);
 }
@@ -21,7 +24,7 @@ if (cards.length) {
     for (const card of cards) card.hidden = filter !== 'todos' && !card.dataset.categories.split(' ').includes(filter);
     for (const item of filters) item.setAttribute('aria-pressed', String(item === button));
     const count = cards.filter(card => !card.hidden).length;
-    document.querySelector('[data-portfolio-count]').textContent = `${count} ${count === 1 ? 'projeto' : 'projetos'}`;
+    document.querySelector('[data-portfolio-count]').textContent = formatCopy(count === 1 ? copy.common.projectCount.one : copy.common.projectCount.other, { count });
   });
 }
 // Image links remain directly usable without JavaScript and with modified clicks.
@@ -34,8 +37,8 @@ document.addEventListener('click', event => {
   if (!imageDialog) {
     imageDialog = document.createElement('dialog');
     imageDialog.className = 'image-dialog';
-    imageDialog.setAttribute('aria-label', 'Captura do projeto');
-    imageDialog.innerHTML = '<div class="image-dialog-heading"><p>Captura do projeto</p><button class="image-close" type="button" aria-label="Fechar imagem">×</button></div><div class="image-scroll"><img alt=""></div>';
+    imageDialog.setAttribute('aria-label', copy.common.image.title);
+    imageDialog.innerHTML = `<div class="image-dialog-heading"><p>${escapeMarkup(copy.common.image.title)}</p><button class="image-close" type="button" aria-label="${escapeMarkup(copy.common.image.close)}">×</button></div><div class="image-scroll"><img alt=""></div>`;
     imageDialog.querySelector('button').addEventListener('click', () => imageDialog.close());
     imageDialog.addEventListener('click', e => { if (e.target === imageDialog) imageDialog.close(); });
     imageDialog.addEventListener('close', () => imageTrigger?.focus({preventScroll:true}));

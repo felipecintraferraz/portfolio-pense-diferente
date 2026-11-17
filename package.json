@@ -8,6 +8,8 @@
     "predev": "node scripts/prepare-public.mjs",
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build-site.mjs",
+    "content:export": "node scripts/export-content.mjs",
+    "test:content": "node --test tests/content-source.test.mjs",
     "start": "npm run preview",
     "preview": "php -S 127.0.0.1:8081 -t dist",
     "test:seo": "python3 scripts/seo-check.py",

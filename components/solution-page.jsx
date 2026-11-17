@@ -1,4 +1,4 @@
-import { projects, solutions } from '../lib/content.mjs';
+import { projects, solutions, ui, formatText } from '../lib/content.mjs';
 import { ProjectCover } from './projects';
 
 function Icon({ name = 'up' }) {
@@ -13,9 +13,9 @@ export default function SolutionPage({ solution }) {
   return (
     <main id="conteudo" className="page-main solution-page">
       <div className="shell">
-        <nav className="breadcrumbs" aria-label="Você está aqui">
+        <nav className="breadcrumbs" aria-label={ui.common.breadcrumbs}>
           <ol>
-            <li><a href="/">Início</a></li>
+            <li><a href="/">{ui.common.home}</a></li>
             <li><span aria-current="page">{solution.label}</span></li>
           </ol>
         </nav>
@@ -25,23 +25,23 @@ export default function SolutionPage({ solution }) {
           <p className="page-lead">{solution.lead}</p>
           <div className="solution-actions">
             <a className="button button-lime" href="#caminhos">
-              Ver caminhos possíveis <Icon name="down" />
+              {ui.solutions.pathsLink} <Icon name="down" />
             </a>
-            <a className="text-link light" href="#exemplos">Conhecer exemplos reais <Icon name="down" /></a>
+            <a className="text-link light" href="#exemplos">{ui.solutions.examplesLink} <Icon name="down" /></a>
           </div>
-          <p className="solution-welcome">Você não precisa saber qual tecnologia usar para começar.</p>
+          <p className="solution-welcome">{ui.solutions.welcome}</p>
         </header>
         <section className="content-section solution-situation" aria-labelledby="situacao-title">
           <div>
-            <p className="eyebrow">A SUA SITUAÇÃO</p>
+            <p className="eyebrow">{ui.solutions.situationLabel}</p>
             <h2 id="situacao-title">{solution.situationTitle}</h2>
             <p>{solution.situation}</p>
           </div>
           <ul>{solution.situations.map((text) => <li key={text}>{text}</li>)}</ul>
         </section>
         <section id="caminhos" className="content-section" aria-labelledby="caminhos-title">
-          <p className="eyebrow">CAMINHOS POSSÍVEIS</p>
-          <h2 id="caminhos-title">Uma solução que começa pela sua necessidade.</h2>
+          <p className="eyebrow">{ui.solutions.pathsLabel}</p>
+          <h2 id="caminhos-title">{ui.solutions.pathsTitle}</h2>
           <div className="solution-options">
             {solution.options.map((option, i) => (
               <article key={option.title} className="solution-option">
@@ -54,8 +54,8 @@ export default function SolutionPage({ solution }) {
           <p className="solution-scope">{solution.scope}</p>
         </section>
         <section id="exemplos" className="content-section" aria-labelledby="exemplos-title">
-          <p className="eyebrow">DO PORTFÓLIO</p>
-          <h2 id="exemplos-title">Exemplos de soluções desenvolvidas.</h2>
+          <p className="eyebrow">{ui.solutions.examplesLabel}</p>
+          <h2 id="exemplos-title">{ui.solutions.examplesTitle}</h2>
           <p>{solution.examplesIntro}</p>
           <div className="solution-examples">
             {examples.map(({ id, project, text, limit }) => (
@@ -63,27 +63,27 @@ export default function SolutionPage({ solution }) {
                 <figure>
                   <ProjectCover project={project} />
                   <figcaption>{project.private
-                    ? "Composição do portfólio. Capturas reais disponíveis no case, sem acesso ao sistema privado."
-                    : "Composição do portfólio com a imagem do projeto, não uma captura integral do site."}</figcaption>
+                    ? ui.solutions.privateCoverCaption
+                    : ui.solutions.publicCoverCaption}</figcaption>
                 </figure>
                 <div className="solution-example-copy">
                   <p className="eyebrow">{project.sector}</p>
                   <h3>{project.title}</h3>
                   <p>{text}</p>
                   <p className="solution-limit">{limit}</p>
-                  <a className="text-link light" href={project.casePath}>Conhecer o case de {project.title} <Icon /></a>
+                  <a className="text-link light" href={project.casePath}>{formatText(ui.solutions.projectLink, { title: project.title })} <Icon /></a>
                 </div>
               </article>
             ))}
           </div>
         </section>
-        <nav className="solution-next" aria-label="Explorar outras necessidades">
-          <h2>Quer olhar por outro caminho?</h2>
+        <nav className="solution-next" aria-label={ui.solutions.nextLabel}>
+          <h2>{ui.solutions.nextTitle}</h2>
           <div className="related-links">
             {solutions.filter((item) => item.slug !== solution.slug).map((item) => (
               <a className="text-link light" key={item.slug} href={`/solucoes/${item.slug}/`}>{item.label} <Icon /></a>
             ))}
-            <a className="text-link light" href="/#capacidades">Conhecer nossas capacidades <Icon /></a>
+            <a className="text-link light" href="/#capacidades">{ui.solutions.capabilitiesLink} <Icon /></a>
           </div>
         </nav>
       </div>

@@ -43,7 +43,10 @@ Para validar envio sem usar credenciais ou destinatários reais, prefira `tests/
 | --- | --- |
 | Rotas e metadados | `app/` e `lib/`; revisar canonical, dados estruturados e geração por slug |
 | Home, navegação e modelos de páginas | `components/`; preservar classes, IDs, âncoras e contratos dos scripts |
-| Serviços, guias e notas dos cases | `site/content.mjs`; preservar datas editoriais e relações entre páginas |
+| Serviços, guias e notas dos cases | `site/services.mjs`, `site/articles.mjs` e `site/case-notes.mjs`; preservar datas editoriais e relações entre páginas |
+| Hero, introduções e cards da home | `site/home.mjs` e `site/capabilities.mjs` |
+| Navegação, legendas e rótulos compartilhados | `site/navigation.mjs` e `site/interface.mjs` |
+| Metadados, idioma e mídia | `site/pages.mjs`, `site/settings.mjs` e `site/media.mjs` |
 | Aparência, responsividade e movimento | `public/styles.css`; conferir foco, grades, diálogos e movimento reduzido |
 | Projetos, visibilidade, estágio e capturas | `site/projects.mjs` e `public/assets/`; revisar filtros e evidência editorial |
 | Filtros, galerias e interface de contato | `public/site.js`, `public/internal.js` e runtime cliente; preservar ordem e inicialização após hidratação |
@@ -51,9 +54,9 @@ Para validar envio sem usar credenciais ou destinatários reais, prefira `tests/
 | Dependências SMTP | `server/composer.json` e lockfile; revisar implantação do vendor privado |
 | Origem, SMTP e segredo HMAC | Configuração privada real; usar somente o exemplo versionado como referência |
 | Exportação, roteamento, CSP e cache | `scripts/export-site.mjs`; regenerar e validar no servidor compatível |
-| Política e gerenciador de privacidade | `components/privacy-page.jsx`, `components/privacy-dialog.jsx` e scripts em `public/` |
+| Textos de privacidade | `site/privacy.mjs`; a estrutura permanece em `components/privacy-page.jsx` e `components/privacy-dialog.jsx` |
 
-`dist/` e `out/` são saídas geradas. `public/projetos.js`, `site/generated.json`, `.htaccess` e `404.html` também são gerados; não faça correções diretamente nesses arquivos. `scripts/build-site.mjs` coordena a build Next e a preparação da publicação, sem templates HTML.
+`dist/` e `out/` são saídas geradas. `public/projetos.js`, `public/interface-content.js`, `site/.cache/`, `site/generated.json`, `.htaccess` e `404.html` também são gerados; não faça correções diretamente nesses arquivos. `scripts/build-site.mjs` coordena a build Next e a preparação da publicação, sem templates HTML. A fonte padrão fica nos módulos de `site/`. `PD_CONTENT_FILE` ou `PD_CONTENT_URL` permite substituir dados por JSON externo durante a preparação, sem alterar componentes. O [mapa de conteúdo e exemplos](../README.md#onde-editar-o-conteúdo) descreve o formato e a atualização.
 
 ## Atualizar o catálogo
 
